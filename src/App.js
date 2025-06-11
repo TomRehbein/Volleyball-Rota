@@ -57,8 +57,8 @@ function App() {
       ],
     },
     player6: {
-      name: "MBh",
-      color: "red",
+      name: "Lib",
+      color: "orange",
       defaultPosition: { x: 50, y: 80 },
       animationPositions: [
         { x: 50, y: 75, startTime: 500, duration: 500 },

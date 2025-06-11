@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AnimationField.css";
 
 import PlayerDot from "../playerDot/PlayerDot";
@@ -6,11 +6,11 @@ import PlayerDot from "../playerDot/PlayerDot";
 const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
   const [dots, setDots] = useState(dotsData);
   const [isRunning, setIsRunning] = useState(false);
-  const [startTime, setStartTime] = useState(null);
+  // const [startTime, setStartTime] = useState(null);
 
   useEffect(() => {
     if (isRunning) return;
-    setStartTime(Date.now());
+    // setStartTime(Date.now());
     setIsRunning(true);
   }, [dots, isRunning]);
 

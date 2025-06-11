@@ -1,0 +1,15 @@
+.animation-field {
+    position: relative;
+    background-color: #f9fafb;
+    border: 2px solid black;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.animation-field .animation-field-line {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background-color: black;
+}

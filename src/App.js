@@ -4,7 +4,7 @@ import "./App.css";
 import AnimationField from "./components/animationField/AnimationField";
 
 function App() {
-  const dotsData = useState({
+  const [dotsData] = useState({
     player1: {
       name: "Zh",
       color: "green",

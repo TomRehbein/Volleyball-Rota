@@ -62,6 +62,7 @@ function App() {
       defaultPosition: { x: 50, y: 80 },
       animationPositions: [
         { x: 50, y: 75, startTime: 500, duration: 500 },
+        { x: 50, y: 55, startTime: 2000, duration: 500 },
         { x: 35, y: 35, startTime: 2700, duration: 800 },
         { x: 50, y: 75, startTime: 3700, duration: 800 },
       ],

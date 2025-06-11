@@ -1,22 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./AnimationField.css";
 
 import PlayerDot from "../playerDot/PlayerDot";
 
 const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
   const [dots, setDots] = useState(dotsData);
-  const [isRunning, setIsRunning] = useState(false);
+  const [resetKey, setResetKey] = useState(0); // Schlüssel zum Forcieren eines Re-renders
   // const [startTime, setStartTime] = useState(null);
 
-  useEffect(() => {
-    if (isRunning) return;
-    // setStartTime(Date.now());
-    setIsRunning(true);
-  }, [dots, isRunning]);
-
   const resetAnimation = () => {
-    setIsRunning(false);
-    setDots({ ...dots });
+    setDots(dotsData);
+    setResetKey((prev) => prev + 1);
   };
 
   return (
@@ -44,7 +38,7 @@ const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
           <div className="animation-field-dots-container">
             {Object.entries(dots).map(([key, dot]) => (
               <PlayerDot
-                key={key}
+                key={`${key}-${resetKey}`}
                 name={dot.name}
                 color={dot.color}
                 animations={dot.animationPositions}

@@ -3,7 +3,7 @@ import "./AnimationField.css";
 
 import PlayerDot from "../playerDot/PlayerDot";
 
-const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
+const AnimationField = ({ dotsData = {}}) => {
   const [dots, setDots] = useState(dotsData);
   const [resetKey, setResetKey] = useState(0); 
 
@@ -16,23 +16,12 @@ const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
     <div className="animation-field-container">
       <div
         className="animation-field-full"
-        style={{
-          width: `${width}px`,
-          height: `${height}px`,
-        }}
       >
         <div
           className="animation-field"
-          style={{
-            width: `${width - 150}px`,
-            height: `${height - 75}px`,
-          }}
         >
           <div
             className="animation-field-line"
-            style={{
-              top: `${height / 3}px`,
-            }}
           ></div>
           <div className="animation-field-dots-container">
             {Object.entries(dots).map(([key, dot]) => (

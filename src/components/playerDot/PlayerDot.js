@@ -88,7 +88,7 @@ function PlayerDot({
 
   return (
     <div
-      className="player-dot"
+      className={`player-dot ${name.toLowerCase() === "" ? "ball" : ""}`}
       style={{
         left: `${position.x}%`,
         top: `${position.y}%`,
@@ -96,11 +96,6 @@ function PlayerDot({
         boxShadow: isAnimating
           ? "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
           : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-        width:
-          name.toLowerCase() === "" ? "32px" : isAnimating ? "50px" : "48px",
-        height:
-          name.toLowerCase() === "" ? "32px" : isAnimating ? "50px" : "48px",
-        zIndex: name.toLowerCase() === "" ? 10 : 1,
       }}
     >
       {name}

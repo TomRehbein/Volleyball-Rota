@@ -6,7 +6,7 @@ import AnimationField from "./components/animationField/AnimationField";
 function App() {
   const [dotsData] = useState({
     player1: {
-      name: "Zh",
+      name: "1 Z",
       color: "green",
       defaultPosition: { x: 80, y: 75 },
       animationPositions: [
@@ -16,7 +16,7 @@ function App() {
       ],
     },
     player2: {
-      name: "OHv",
+      name: "2 OH",
       color: "blue",
       defaultPosition: { x: 95, y: 33 },
       animationPositions: [
@@ -27,7 +27,7 @@ function App() {
       ],
     },
     player3: {
-      name: "MBv",
+      name: "3 MB",
       color: "red",
       defaultPosition: { x: 55, y: 10 },
       animationPositions: [
@@ -37,7 +37,7 @@ function App() {
       ],
     },
     player4: {
-      name: "Zv",
+      name: "4 Z",
       color: "green",
       defaultPosition: { x: 45, y: 5 },
       animationPositions: [
@@ -47,7 +47,7 @@ function App() {
       ],
     },
     player5: {
-      name: "OHh",
+      name: "5 OH",
       color: "blue",
       defaultPosition: { x: 20, y: 75 },
       animationPositions: [
@@ -57,7 +57,7 @@ function App() {
       ],
     },
     player6: {
-      name: "Lib",
+      name: "6 Lib",
       color: "orange",
       defaultPosition: { x: 50, y: 80 },
       animationPositions: [

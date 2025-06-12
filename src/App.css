@@ -33,6 +33,10 @@
   color: white;
 }
 
+.animation-grid-item:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 850px) {
   .animation-grid {
     grid-template-columns: 1fr;

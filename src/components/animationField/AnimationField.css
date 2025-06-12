@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
   .animation-field-full {
     padding: 0 2rem 2rem 2rem;
   }

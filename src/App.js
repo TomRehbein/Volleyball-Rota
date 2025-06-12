@@ -22,7 +22,7 @@ function App() {
       animationPositions: [
         { x: 95, y: 40, startTime: 500, duration: 1000 },
         { x: 90, y: 5, startTime: 2500, duration: 1000 },
-        { x: 75, y: 20, startTime: 3000, duration: 500 },
+        { x: 75, y: 20, startTime: 3000, duration: 600 },
         { x: 80, y: 5, startTime: 3700, duration: 800 },
       ],
     },

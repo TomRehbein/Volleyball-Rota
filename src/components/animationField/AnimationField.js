@@ -5,8 +5,7 @@ import PlayerDot from "../playerDot/PlayerDot";
 
 const AnimationField = ({ dotsData = {}, width = 650, height = 600 }) => {
   const [dots, setDots] = useState(dotsData);
-  const [resetKey, setResetKey] = useState(0); // Schlüssel zum Forcieren eines Re-renders
-  // const [startTime, setStartTime] = useState(null);
+  const [resetKey, setResetKey] = useState(0); 
 
   const resetAnimation = () => {
     setDots(dotsData);

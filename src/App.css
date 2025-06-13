@@ -85,5 +85,10 @@
 @media (max-width: 850px) {
   .animation-grid {
     grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .animation-grid-item {
+    padding: 0;
   }
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AnimationField.css";
 
 import PlayerDot from "../playerDot/PlayerDot";
@@ -6,6 +6,10 @@ import PlayerDot from "../playerDot/PlayerDot";
 const AnimationField = ({ dotsData = {}}) => {
   const [dots, setDots] = useState(dotsData);
   const [resetKey, setResetKey] = useState(0); 
+
+  useEffect(() => {
+    setDots(dotsData);
+  }, [dotsData]);
 
   const resetAnimation = () => {
     setDots(dotsData);

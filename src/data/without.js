@@ -7,7 +7,7 @@ const data = [
       player1: {
         name: "1 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 80, y: 110 },
         animationPositions: [{ x: 80, y: 70, startTime: 1500, duration: 500 }],
       },
@@ -28,7 +28,7 @@ const data = [
       player4: {
         name: "4 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 45, y: 5 },
         animationPositions: [{ x: 50, y: 5, startTime: 1000, duration: 1000 }],
       },
@@ -48,7 +48,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 80, y: 105 },
         animationPositions: [
@@ -65,7 +65,7 @@ const data = [
       player1: {
         name: "1 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 80, y: 75 },
         animationPositions: [
           { x: 80, y: 70, startTime: 1000, duration: 500 },
@@ -99,7 +99,7 @@ const data = [
       player4: {
         name: "4 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 5, y: 10 },
         animationPositions: [
           { x: 65, y: 15, startTime: 1000, duration: 1000 },
@@ -132,7 +132,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 50, y: -20 },
         animationPositions: [
@@ -166,7 +166,7 @@ const data = [
       player3: {
         name: "3 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 50, y: 5 },
         animationPositions: [{ x: 50, y: 5, startTime: 1000, duration: 1000 }],
       },
@@ -187,13 +187,13 @@ const data = [
       player6: {
         name: "6 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 50, y: 80 },
         animationPositions: [{ x: 50, y: 75, startTime: 1000, duration: 500 }],
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 80, y: 105 },
         animationPositions: [
@@ -233,7 +233,7 @@ const data = [
       player3: {
         name: "3 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 65, y: 15 },
         animationPositions: [
           { x: 40, y: 10, startTime: 3200, duration: 800 },
@@ -265,7 +265,7 @@ const data = [
       player6: {
         name: "6 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 50, y: 80 },
         animationPositions: [
           { x: 50, y: 75, startTime: 1000, duration: 500 },
@@ -276,7 +276,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 50, y: -20 },
         animationPositions: [
@@ -303,7 +303,7 @@ const data = [
       player2: {
         name: "2 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 55, y: 5 },
         animationPositions: [{ x: 50, y: 5, startTime: 1000, duration: 1000 }],
       },
@@ -324,7 +324,7 @@ const data = [
       player5: {
         name: "5 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 20, y: 75 },
         animationPositions: [{ x: 20, y: 70, startTime: 1000, duration: 500 }],
       },
@@ -337,7 +337,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 80, y: 105 },
         animationPositions: [
@@ -365,7 +365,7 @@ const data = [
       player2: {
         name: "2 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 95, y: 10 },
         animationPositions: [
           { x: 65, y: 15, startTime: 1000, duration: 1000 },
@@ -399,7 +399,7 @@ const data = [
       player5: {
         name: "5 S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 20, y: 75 },
         animationPositions: [
           { x: 20, y: 70, startTime: 1000, duration: 500 },
@@ -421,7 +421,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 50, y: -20 },
         animationPositions: [
@@ -441,7 +441,7 @@ const data = [
       player1: {
         name: "S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 80, y: 110 },
         animationPositions: [
           { x: 80, y: 70, startTime: 1500, duration: 500 },
@@ -519,7 +519,7 @@ const data = [
       player4: {
         name: "S",
         color: "red",
-        textColor: "black",
+        textColor: "white",
         defaultPosition: { x: 45, y: 5 },
         animationPositions: [
           { x: 50, y: 5, startTime: 1000, duration: 1000 },
@@ -609,7 +609,7 @@ const data = [
       },
       ball: {
         name: "",
-        color: "white",
+        color: "black",
         textColor: "white",
         defaultPosition: { x: 80, y: 105 },
         animationPositions: [

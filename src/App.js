@@ -2,43 +2,48 @@ import React, { useEffect, useState } from "react";
 import "./App.css";
 import without from "./data/without.js";
 import onlyLib from "./data/only_lib.js";
-import ohLibS from "./data/oh-lib-s.js";
+import ohLibS from "./data/oh-lib-s_S2.js";
 
 import AnimationField from "./components/animationField/AnimationField";
 
 function App() {
-  const [availableOptions] = useState([{ title: "ohne" }, { title: "nur Libero" }/*, { title: "5OH 6Lib 1S" }*/]);
+  const [availableOptions] = useState([
+    { title: "ohne Spezialisierung - Set von 3" },
+    { title: "nur Libero auf 6 - Set von 3" },
+    { title: "5OH 6Lib 1S - Set von 2" },
+  ]);
   const [selectedOption, setSelectedOption] = useState(availableOptions[0]);
   const [animationData, setAnimationData] = useState(without);
 
   useEffect(() => {
     switch (selectedOption.title) {
-      case "ohne":
-        setAnimationData(without)
+      case "ohne Spezialisierung - Set von 3":
+        setAnimationData(without);
         break;
-      case "nur Libero":
+      case "nur Libero auf 6 - Set von 3":
         setAnimationData(onlyLib);
         break;
-      case "5OH 6Lib 1S":
+      case "5OH 6Lib 1S - Set von 2":
         setAnimationData(ohLibS);
         break;
       default:
     }
-
   }, [selectedOption, selectedOption.title]);
 
   const handleOptionChange = (event) => {
     const selectedOption = event.target.value;
-    const option = availableOptions.find(opt => opt.title === selectedOption);
+    const option = availableOptions.find((opt) => opt.title === selectedOption);
     setSelectedOption(option);
-  }
+  };
 
   return (
     <div className="App">
-      <h1 className="App-header">4-2 Rotation mit Zuspiel von der 3</h1>
+      <h1 className="App-header">4-2 Rotation</h1>
 
       <div className="dropdown-container">
-        <label htmlFor="option-select" className="dropdown-label">Hinterfeld Spezialisierung auswählen:</label>
+        <label htmlFor="option-select" className="dropdown-label">
+          Hinterfeld Spezialisierung auswählen:
+        </label>
         <select
           id="option-select"
           className="dropdown-select"
@@ -46,40 +51,20 @@ function App() {
           onChange={handleOptionChange}
         >
           {availableOptions.map((option, index) => (
-            <option key={index} value={option.title}>{option.title}</option>
+            <option key={index} value={option.title}>
+              {option.title}
+            </option>
           ))}
         </select>
       </div>
 
       <div className="animation-grid">
-        <div className="animation-grid-item">
-          <h2>S auf 1 - Aufschlag</h2>
-          <AnimationField dotsData={animationData[0]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>S auf 1 - Annahme</h2>
-          <AnimationField dotsData={animationData[1]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>OH auf 1 - Aufschlag</h2>
-          <AnimationField dotsData={animationData[2]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>OH auf 1 - Annahme</h2>
-          <AnimationField dotsData={animationData[3]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>MB auf 1 - Aufschlag</h2>
-          <AnimationField dotsData={animationData[4]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>Lib auf 1 - Annahme</h2>
-          <AnimationField dotsData={animationData[5]} />
-        </div>
-        <div className="animation-grid-item">
-          <h2>Volle Rotation</h2>
-          <AnimationField dotsData={animationData[6]} />
-        </div>
+        {animationData.map((data, idx) => (
+          <div className="animation-grid-item" key={idx}>
+            <h2>{data?.meta?.title ?? "Title"}</h2>
+            <AnimationField dotsData={data} />
+          </div>
+        ))}
       </div>
     </div>
   );

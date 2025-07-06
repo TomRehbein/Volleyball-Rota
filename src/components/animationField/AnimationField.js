@@ -3,9 +3,9 @@ import "./AnimationField.css";
 
 import PlayerDot from "../playerDot/PlayerDot";
 
-const AnimationField = ({ dotsData = {}}) => {
+const AnimationField = ({ dotsData = {} }) => {
   const [dots, setDots] = useState(dotsData);
-  const [resetKey, setResetKey] = useState(0); 
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
     setDots(dotsData);
@@ -18,21 +18,16 @@ const AnimationField = ({ dotsData = {}}) => {
 
   return (
     <div className="animation-field-container">
-      <div
-        className="animation-field-full"
-      >
-        <div
-          className="animation-field"
-        >
-          <div
-            className="animation-field-line"
-          ></div>
+      <div className="animation-field-full">
+        <div className="animation-field">
+          <div className="animation-field-line"></div>
           <div className="animation-field-dots-container">
-            {Object.entries(dots).map(([key, dot]) => (
+            {Object.entries(dots.data).map(([key, dot]) => (
               <PlayerDot
                 key={`${key}-${resetKey}`}
                 name={dot.name}
                 color={dot.color}
+                textColor={dot.textColor ?? "#ffffff"}
                 animations={dot.animationPositions}
                 defaultPosition={dot.defaultPosition}
               />

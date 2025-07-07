@@ -1,12 +1,11 @@
-.App {
+.Animation {
   text-align: center;
-  padding: 1.5rem;
   margin: 0 auto;
   background-color: #282c34;
   min-height: 100vh;
 }
 
-.App-header {
+.Animation-header {
   display: flex;
   flex-direction: column;
   align-items: center;

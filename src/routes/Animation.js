@@ -37,8 +37,8 @@ function Animation() {
   };
 
   return (
-    <div className="App">
-      <h1 className="App-header">4-2 Rotation</h1>
+    <div className="Animation">
+      <h1 className="Animation-header">4-2 Rotation</h1>
 
       <div className="dropdown-container">
         <label htmlFor="option-select" className="dropdown-label">

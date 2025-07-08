@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import "./App.css";
 import Layout from "./routes/Layout";
 import Animation from "./routes/Animation";
-import Board from "./routes/Board";
+import Court from "./routes/Court";
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Animation />} />
           <Route path="animation" element={<Animation />} />
-          <Route path="board" element={<Board />} />
+          <Route path="Court" element={<Court />} />
         </Route>
       </Routes>
     </BrowserRouter>

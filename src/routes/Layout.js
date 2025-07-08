@@ -6,14 +6,14 @@ function Layout() {
     <div className="Layout">
       <nav>
         <ul>
-          <li>
+          {/* <li>
             <Link to="/">Home</Link>
-          </li>
+          </li> */}
           <li>
             <Link to="/animation">Animation</Link>
           </li>
           <li>
-            <Link to="/board">Board</Link>
+            <Link to="/Court">Court</Link>
           </li>
         </ul>
       </nav>

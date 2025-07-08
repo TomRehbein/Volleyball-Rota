@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./AnimationField.css";
 
-import PlayerDot from "../playerDot/PlayerDot";
+import AnimatedPlayerDot from "../animatedPlayerDot/AnimatedPlayerDot";
 
 const AnimationField = ({ dotsData = {} }) => {
   const [dots, setDots] = useState(dotsData);
@@ -23,7 +23,7 @@ const AnimationField = ({ dotsData = {} }) => {
           <div className="animation-field-line"></div>
           <div className="animation-field-dots-container">
             {Object.entries(dots.data).map(([key, dot]) => (
-              <PlayerDot
+              <AnimatedPlayerDot
                 key={`${key}-${resetKey}`}
                 name={dot.name}
                 color={dot.color}

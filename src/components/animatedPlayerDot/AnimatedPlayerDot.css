@@ -1,0 +1,33 @@
+.player-dot {
+  width: 2.5rem;
+  height: 2.5rem;
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.75rem;
+  transform: translate(-50%, -50%);
+}
+
+.ball {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: #ffffff !important;
+  z-index: 10;
+}
+
+@media (max-width: 850px) {
+  .player-dot {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.625rem;
+  }
+
+  .ball {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

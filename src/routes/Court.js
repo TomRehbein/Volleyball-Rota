@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import "./Court.css"; // Assuming you have a CSS file for styling
 
+// TODO:
+// 1. volleyball-court styles does not work for small phones (80vw and 70vh)
+// 2. moving dots on the phone does not work
+// 3. add another div around the court background, where the dots and ball can move around
+// 4. add by default all standard players to each team (2xS, 2xOH, 2xMB, 2xLib, 1xDia) and give them the color from the colorMap
+// 5. remove add player button
+
 const VolleyballCourt = () => {
   const [players, setPlayers] = useState([]);
   const [ballPosition, setBallPosition] = useState({ x: 200, y: 300 });

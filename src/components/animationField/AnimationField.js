@@ -28,7 +28,7 @@ const AnimationField = ({ dotsData = {} }) => {
                                 name={dot.name}
                                 color={dot.color}
                                 textColor={dot.textColor ?? "#ffffff"}
-                                animations={dot.keyframes}
+                                keyframes={dot.keyframes}
                                 defaultPosition={dot.defaultPosition}
                             />
                         ))}

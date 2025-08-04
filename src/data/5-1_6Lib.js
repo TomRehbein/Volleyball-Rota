@@ -216,7 +216,7 @@ const data = [
                 defaultPosition: { x: 80, y: 75 },
                 keyframes: [
                     { x: 80, y: 70, startTime: 1000, duration: 500 },
-                    { x: 20, y: 80, startTime: 2000, duration: 800 },
+                    { x: 20, y: 70, curveX: 50, curveY: 100, startTime: 2000, duration: 800 },
                     { x: 10, y: 40, startTime: 3200, duration: 800 },
                     { x: 20, y: 70, startTime: 4200, duration: 800 },
                 ],

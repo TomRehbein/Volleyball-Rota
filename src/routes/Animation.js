@@ -3,7 +3,7 @@ import "./Animation.css";
 import without from "../data/without.js";
 import onlyLib from "../data/only_lib.js";
 import ohLibS from "../data/oh-lib-s_S2.js";
-import fiveOne from "../data/5-1.js";
+import fiveOne from "../data/5-1_6Lib.js";
 
 import AnimationField from "../components/animationField/AnimationField.js";
 
@@ -11,10 +11,10 @@ function Animation() {
     const [availableOptions] = useState([
         { title: "4-2 | ohne Spezialisierung | Set von 3" },
         { title: "4-2 | nur Libero auf 6 | Set von 3" },
-        { title: "4-2 | 5OH 6Lib 1S | Set von 2" },
-        { title: "5-1 | 2OH + Lib in receive" },
+        { title: "4-2 | (5)A (6)L (1)S | Set von 2" },
+        { title: "5-1 | A1 A2 L in Annahme | (6) Lib | Set von 2" },
     ]);
-    const [selectedOption, setSelectedOption] = useState(availableOptions[0]);
+    const [selectedOption, setSelectedOption] = useState(availableOptions[3]);
     const [animationData, setAnimationData] = useState(without);
 
     useEffect(() => {

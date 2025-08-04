@@ -9,12 +9,12 @@ function Layout() {
                     {/* <li>
             <Link to="/">Home</Link>
           </li> */}
-                    {/* <li> */}
-                    {/*     <Link to="/animation">Animation</Link> */}
-                    {/* </li> */}
-                    {/* <li> */}
-                    {/*   <Link to="/Court">Court</Link> */}
-                    {/* </li> */}
+                    <li>
+                        <Link to="/animation">Animation</Link>
+                    </li>
+                    <li>
+                        <Link to="/Court">Court</Link>
+                    </li>
                 </ul>
             </nav>
 

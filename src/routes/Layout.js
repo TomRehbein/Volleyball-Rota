@@ -15,6 +15,9 @@ function Layout() {
                     <li>
                         <Link to="/Court">Court</Link>
                     </li>
+                    <li>
+                        <Link to="/Quiz">Quiz</Link>
+                    </li>
                 </ul>
             </nav>
 

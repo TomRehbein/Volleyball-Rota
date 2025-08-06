@@ -3,6 +3,7 @@ import "./App.css";
 import Layout from "./routes/Layout";
 import Animation from "./routes/Animation";
 import Court from "./routes/Court";
+import Quiz from "./routes/Quiz";
 
 function App() {
     return (
@@ -12,6 +13,7 @@ function App() {
                     <Route index element={<Animation />} />
                     <Route path="animation" element={<Animation />} />
                     <Route path="Court" element={<Court />} />
+                    <Route path="Quiz" element={<Quiz />} />
                 </Route>
             </Routes>
         </BrowserRouter>

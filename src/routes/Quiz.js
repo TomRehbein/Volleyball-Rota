@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import "./Quiz.css";
 import fourTwoQuizData from "../data/quiz/4-2.js";
+import fiveOneQuizData from "../data/quiz/5-1.js";
 
 function Quiz() {
     const [availableQuizData] = useState([
         { title: "4-2", quizData: fourTwoQuizData },
+        { title: "5-1", quizData: fiveOneQuizData },
     ]);
     const [selectedQuizData, setSelectedQuizData] = useState(availableQuizData[0]);
     const [activeQuiz, setActiveQuiz] = useState(selectedQuizData.quizData.data.quiz[0] || {})

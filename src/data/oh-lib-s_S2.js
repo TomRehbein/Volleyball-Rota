@@ -8,8 +8,8 @@ const data = [
                 name: "1 S",
                 color: "red",
                 textColor: "white",
-                defaultPosition: { x: 80, y: 110 },
-                keyframes: [{ x: 80, y: 70, startTime: 1500, duration: 500 }],
+                defaultPosition: { x: 50, y: 110 },
+                keyframes: [{ x: 50, y: 75, startTime: 1500, duration: 500 }],
             },
             player2: {
                 name: "2 OH",
@@ -40,10 +40,10 @@ const data = [
                 keyframes: [],
             },
             player6: {
-                name: "6 Lib",
+                name: "6 MB",
                 color: "black",
                 textColor: "white",
-                defaultPosition: { x: 50, y: 75 },
+                defaultPosition: { x: 80, y: 70 },
                 keyframes: [],
             },
             ball: {
@@ -63,14 +63,15 @@ const data = [
         },
         data: {
             player1: {
-                name: "1 S",
+                name: "1 Lib",
                 color: "red",
                 textColor: "white",
                 defaultPosition: { x: 80, y: 75 },
                 keyframes: [
                     { x: 80, y: 70, startTime: 1000, duration: 500 },
-                    { x: 55, y: 80, startTime: 3200, duration: 800 },
-                    { x: 80, y: 70, startTime: 4200, duration: 800 },
+                    { x: 50, y: 55, startTime: 2500, duration: 500 },
+                    { x: 35, y: 35, startTime: 3200, duration: 800 },
+                    { x: 50, y: 75, startTime: 4200, duration: 800 },
                 ],
             },
             player2: {
@@ -119,15 +120,15 @@ const data = [
                 ],
             },
             player6: {
-                name: "6 Lib",
+                name: "6 MB",
                 color: "black",
                 textColor: "white",
                 defaultPosition: { x: 50, y: 80 },
                 keyframes: [
                     { x: 50, y: 75, startTime: 1000, duration: 500 },
-                    { x: 50, y: 55, startTime: 2500, duration: 500 },
-                    { x: 35, y: 35, startTime: 3200, duration: 800 },
-                    { x: 50, y: 75, startTime: 4200, duration: 800 },
+                    { x: 80, y: 70, startTime: 2000, duration: 500 },
+                    { x: 55, y: 80, startTime: 3200, duration: 800 },
+                    { x: 80, y: 70, startTime: 4200, duration: 800 },
                 ],
             },
             ball: {

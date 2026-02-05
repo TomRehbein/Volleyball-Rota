@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./Animation.css";
 import without from "../data/without.js";
 import onlyLib from "../data/only_lib.js";
-import ohLibS from "../data/oh-lib-s_S2.js";
+import ohLibMb from "../data/oh-lib-mb_S2.js";
 import fiveOne from "../data/5-1_6Lib.js";
 
 import AnimationField from "../components/animationField/AnimationField.js";
@@ -26,7 +26,7 @@ function Animation() {
                 setAnimationData(onlyLib);
                 break;
             case availableOptions[2].title:
-                setAnimationData(ohLibS);
+                setAnimationData(ohLibMb);
                 break;
             case availableOptions[3].title:
                 setAnimationData(fiveOne);

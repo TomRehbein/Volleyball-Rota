@@ -11,7 +11,7 @@ function Animation() {
     const [availableOptions] = useState([
         { title: "4-2 | ohne Spezialisierung | Set von 3" },
         { title: "4-2 | nur Libero auf 6 | Set von 3" },
-        { title: "4-2 | (5)A (6)L (1)S | Set von 2" },
+        { title: "4-2 | (5)A (6)L (1)MB | Set von 2" },
         { title: "5-1 | A1 A2 L in Annahme | (6) Lib | Set von 2" },
     ]);
     const [selectedOption, setSelectedOption] = useState(availableOptions[2]);

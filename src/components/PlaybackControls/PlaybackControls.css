@@ -1,0 +1,54 @@
+.playback {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 0.75rem auto;
+}
+
+.playback__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playback__button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: #6b6b6b;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.playback__button--primary {
+  background: #3b82f6;
+}
+
+.playback__button:focus-visible,
+.playback__scrubber:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.playback__speed {
+  flex: 1;
+  font-size: 1rem;
+}
+
+.playback__speed[aria-pressed="true"] {
+  background: #1f2430;
+}
+
+.playback__scrubber {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: #3b82f6;
+}

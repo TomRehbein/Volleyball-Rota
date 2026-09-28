@@ -1,0 +1,47 @@
+.court {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.court__free-zone {
+  fill: bisque;
+}
+
+.court__field {
+  fill: #b47d49;
+  stroke: #000;
+  stroke-width: 0.8;
+}
+
+.court__attack-line {
+  stroke: #fff;
+  stroke-width: 0.5;
+}
+
+.court__net {
+  stroke: #1f2430;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.court__token circle {
+  filter: drop-shadow(0 0.4px 0.6px rgb(0 0 0 / 0.35));
+}
+
+.court__token text {
+  font-family: system-ui, sans-serif;
+  font-size: 3.4px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__ball {
+  fill: #fff;
+  stroke: #1f2430;
+  stroke-width: 0.6;
+}

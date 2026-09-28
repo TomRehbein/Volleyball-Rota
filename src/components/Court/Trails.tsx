@@ -11,7 +11,8 @@ interface TrailsProps {
   focusRole?: Role;
 }
 
-const TRAIL_MS = 450;
+/** Length of the tail; playback runs this long past the last move so every tail shrinks away. */
+export const TRAIL_MS = 450;
 const TRAIL_STEP_MS = 30;
 
 /** Short fading tail behind moving players, used while the full paths are hidden. */

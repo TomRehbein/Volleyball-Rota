@@ -15,6 +15,7 @@ import { SceneSwitcher } from "../../components/SceneSwitcher/SceneSwitcher";
 import { ScenePager } from "../../components/ScenePager/ScenePager";
 import { SceneCaption } from "../../components/SceneCaption/SceneCaption";
 import { RoleLegend } from "../../components/RoleLegend/RoleLegend";
+import { TRAIL_MS } from "../../components/Court/Trails";
 import { useSceneKeyboard } from "./useSceneKeyboard";
 import { useDocumentTitle } from "./useDocumentTitle";
 import { useFocusRole } from "./useFocusRole";
@@ -56,7 +57,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
 
   const markers = useMemo(() => markersOf(scene), [scene]);
   const learnTimes = useMemo(() => (view.learn ? keyContacts(scene).map((c) => c.at) : undefined), [scene, view.learn]);
-  const timeline = useTimeline(sceneDuration(scene), {
+  const timeline = useTimeline(sceneDuration(scene) + TRAIL_MS, {
     autoplay: true,
     resetKey: `${system.id}/${scene.id}`,
     stops: learnTimes,

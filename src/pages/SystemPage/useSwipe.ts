@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 const MIN_DISTANCE_PX = 50;
 /** Horizontal distance must dominate vertical distance by this factor, so vertical scrolling never triggers a swipe. */
@@ -9,7 +9,13 @@ interface SwipeHandlers {
   onSwipeRight?: () => void;
 }
 
-export const useSwipe = (ref: RefObject<HTMLElement | null>, { onSwipeLeft, onSwipeRight }: SwipeHandlers): void => {
+export const useSwipe = (ref: RefObject<HTMLElement | null>, handlers: SwipeHandlers): void => {
+  /** Latest handlers, read on pointerup: the listeners stay attached, so a re-render mid-swipe keeps the gesture. */
+  const handlersRef = useRef(handlers);
+  useEffect(() => {
+    handlersRef.current = handlers;
+  });
+
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
@@ -24,6 +30,7 @@ export const useSwipe = (ref: RefObject<HTMLElement | null>, { onSwipeLeft, onSw
       const dy = event.clientY - start.y;
       start = undefined;
       if (Math.abs(dx) < MIN_DISTANCE_PX || Math.abs(dx) < DIRECTION_RATIO * Math.abs(dy)) return;
+      const { onSwipeLeft, onSwipeRight } = handlersRef.current;
       (dx < 0 ? onSwipeLeft : onSwipeRight)?.();
     };
     const onCancel = (): void => {
@@ -38,5 +45,5 @@ export const useSwipe = (ref: RefObject<HTMLElement | null>, { onSwipeLeft, onSw
       element.removeEventListener("pointerup", onUp);
       element.removeEventListener("pointercancel", onCancel);
     };
-  }, [ref, onSwipeLeft, onSwipeRight]);
+  }, [ref]);
 };

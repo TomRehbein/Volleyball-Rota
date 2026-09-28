@@ -56,7 +56,7 @@ export const Tokens = ({ scene, timeline, focusRole }: TokensProps) => {
           <g key={i} ref={setRef("root")} className={focusClass("court__token", focusRole, player.role)}>
             <circle className="court__token-body" r={PLAYER_RADIUS} fill={style.color} />
             <circle className="court__token-ring" r={PLAYER_RADIUS - 1.3} />
-            <text className="court__token-label" fill={style.textColor} x={-0.6} y={0.5}>
+            <text className="court__token-label" fill={style.textColor}>
               {style.label}
             </text>
             <g ref={setRef("badge")} className="court__badge" transform={`translate(${BADGE_OFFSET} ${-BADGE_OFFSET})`}>

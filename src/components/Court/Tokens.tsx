@@ -40,7 +40,8 @@ export const Tokens = ({ scene, timeline, focusRole }: TokensProps) => {
         if (ref.badgeText && position !== undefined) ref.badgeText.textContent = String(position);
       });
     },
-    [scene],
+    // focusRole re-renders the class attribute and drops the classes set here, so repaint when it changes.
+    [scene, focusRole],
   );
   useFrame(timeline, paint);
 

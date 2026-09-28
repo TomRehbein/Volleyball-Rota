@@ -56,8 +56,11 @@ const drawMoves = (scene: Scene): DrawnMove[] =>
 export const PlayerPaths = ({ scene, timeline, focusRole }: PlayerPathsProps) => {
   const moves = useMemo(() => drawMoves(scene), [scene]);
   const refs = useRef<MoveRefs[]>([]);
-  /** Last painted stage per move, so finished and upcoming paths are only touched when they change. */
-  const stages = useMemo(() => new Array<Stage | undefined>(moves.length), [moves]);
+  /**
+   * Last painted stage per move, so finished and upcoming paths are only touched when they change.
+   * Reset on focusRole: its re-render rewrites the class attribute and drops `court__path--upcoming`.
+   */
+  const stages = useMemo(() => new Array<Stage | undefined>(moves.length), [moves, focusRole]);
 
   const paint = useCallback(
     (t: number) => {

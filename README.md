@@ -4,10 +4,17 @@ Animierte Laufwege für Volleyball-Spielsysteme (4-2, 5-1, …). Spieler:innen w
 
 Bedienung:
 
-- Tastatur: `←` / `→` vorherige / nächste Szene, `Leertaste` Play/Pause.
+- Tastatur: `←` / `→` vorherige / nächste Szene, `Leertaste` Play/Pause, `,` / `.` 100 ms zurück / vor.
 - Touch: Wischen auf dem Feld wechselt die Szene.
-- Laufwege: Button rechts in der Steuerleiste blendet die Laufwege ein (standardmäßig aus, Auswahl wird pro Gerät gespeichert).
-- Rolle hervorheben: Rolle in der Legende antippen. Andere Spieler werden abgeblendet, bei eingeblendeten Laufwegen bleiben nur die der Rolle sichtbar. Die Auswahl steht in der URL (`?rolle=OH`) und lässt sich teilen.
+- Über dem Feld steht, was gerade passiert (z. B. „Annahme“, „S auf 6 - Aufschlag · Zuspiel“). Striche auf der Zeitleiste markieren die Ballkontakte.
+- Ansicht (Chips unter der Steuerleiste, pro Gerät gespeichert):
+  - **Laufwege**: Wege als Kurven mit Pfeil. Linienart = Zweck: durchgezogen = Laufweg, dick = Anlauf, gestrichelt = Sicherung, gepunktet = Rückweg. Der noch kommende Teil ist kräftig, der gelaufene blass. Gestrichelte Kreise zeigen die Startposition mit Positionsnummer, volle Kreise das Ziel.
+  - **Zonen**: Raster der Positionen 1–6.
+  - **Überlappung**: Rund um jeden Aufschlag Linien zwischen den Nachbarn, die in Reihenfolge stehen müssen (grün = ok, rot = Überlappung). Gilt nur für die annehmende Mannschaft.
+  - **Lernmodus**: Hält an jedem Ballkontakt an, davor Zeitlupe. „Abspielen“ läuft bis zum nächsten Kontakt.
+- Spieler: Buchstabe = Rolle, Badge = Position (in der vollen Rotation live), gestrichelter Innenring = Hinterfeld, Keil = Blickrichtung zum Ball. Auf der Bank (Wechselzone links) blass.
+- Rolle hervorheben: Rolle in der Legende antippen. Andere Spieler werden abgeblendet, ihre Laufwege bleiben als dünne Andeutung. Die Auswahl steht in der URL (`?rolle=OH`) und lässt sich teilen.
+- Farben: Okabe-Ito (farbenblind-tauglich), Hell-/Dunkel-Modus folgt dem System.
 - Offline: Die App ist eine PWA („Zum Home-Bildschirm“) und funktioniert nach dem ersten Aufruf ohne Netz.
 
 ## Entwicklung
@@ -31,10 +38,10 @@ npx @vite-pwa/assets-generator --preset minimal-2023 public/icon.svg
 
 ```
 src/
-├── model/        Typen (Scene, Track, Move …), Rollen-Farben/-Labels, Phasen-Labels, Szenen-Gruppierung
-├── systems/      Spielsysteme als Daten, eine Datei pro System + Registry (index.ts)
-├── engine/       positionAt (Position zum Zeitpunkt t), useTimeline (Play/Pause/Seek)
-├── components/   Court (SVG-Feld + Laufwege), PlaybackControls, SceneNavigator (Desktop), SceneSwitcher (Mobile), …
+├── model/        Typen (Scene, Move, Contact …), Rollen, Phasen/Aktionen, Regeln (Überlappung, Zonen)
+├── systems/      Spielsysteme als Daten (defineScene), SPOT/BEAT, volle Rotation, Registry (index.ts)
+├── engine/       Pfade (Spline), Tempo/Easing, positionAt, Ballflug, useTimeline (Play/Seek/Lernmodus)
+├── components/   Court (Feld, Laufwege, Tokens, Ball, Overlays), PlaybackControls, SceneCaption, ViewToggles, …
 ├── pages/        SystemPage: Layout, Tastatur/Swipe, Rollen-Fokus, URL → System/Szene
 └── app/          Router, Root-Layout, URL-Helfer
 ```
@@ -42,9 +49,14 @@ src/
 ## Neue Szene / neues System hinzufügen
 
 1. Neues System: Datei in `src/systems/` anlegen (`GameSystem` mit `id`, `name`, `description`, `scenes`) und in `src/systems/index.ts` zu `SYSTEMS` hinzufügen.
-2. Neue Szene: Objekt in `scenes` ergänzen. `id` ist URL-sicher (`s-auf-2-serve`), `group` bündelt Szenen im Navigator (z. B. `"S auf 2"`), `phase` ist `serve`, `receive` oder `rotation`.
-3. „Volle Rotation“: Mit `withFullRotation({ … })` (`src/systems/fullRotation.ts`) wird sie automatisch aus den Aufschlag-/Annahme-Szenen erzeugt (Reihenfolge der Gruppen = Rotationsreihenfolge, Libero-Wechsel über die Bank). Alle Systeme nutzen das.
-4. `npm test` prüft u. a. eindeutige IDs, sechs Spieler auf Position 1–6, gültige Timings, Moves ohne Bewegung und plausible Koordinaten.
+2. Neue Szene: `defineScene({ … })` in `scenes` ergänzen. `id` ist URL-sicher (`s-auf-2-serve`), `group` bündelt Szenen im Navigator (z. B. `"S auf 2"`), `phase` ist `serve`, `receive` oder `defense`.
+3. „Volle Rotation“: Mit `withFullRotation({ … })` (`src/systems/fullRotation.ts`) wird sie automatisch aus den Aufschlag-/Annahme-Szenen erzeugt (Reihenfolge der Gruppen = Rotationsreihenfolge). Beim Rotieren gehen alle erst in ihre Zone und rücken dann gemeinsam eine Zone im Uhrzeigersinn weiter; Libero-Wechsel laufen über die Bank in der Wechselzone.
+4. `npm test` prüft u. a.:
+   - eindeutige IDs, sechs Spieler auf Position 1–6
+   - kein Move überlappt den nächsten, niemand läuft schneller als ein Sprint (6,5 m/s)
+   - keine Zusammenstöße in gespielten Szenen
+   - Passer, Zuspieler und Abwehrspieler stehen beim Ballkontakt
+   - Rotationsordnung der annehmenden Mannschaft beim gegnerischen Aufschlag
 
 ### Aufschlag-Szenen (neue Rotationsregel)
 
@@ -52,20 +64,44 @@ Die aufschlagende Mannschaft ist beim Aufschlag nicht an die Rotationsordnung ge
 
 ### Koordinaten
 
-Prozent der eigenen Feldhälfte, gesehen von hinter der eigenen Grundlinie:
+Prozent der eigenen Feldhälfte (100 Einheiten = 9 m), gesehen von hinter der eigenen Grundlinie:
 
 - `x`: 0 = linke Seitenlinie, 100 = rechte Seitenlinie
 - `y`: 0 = Netz, 100 = eigene Grundlinie
 - `y < 0` = gegnerische Seite, `y > 100` = hinter der Grundlinie (z. B. Aufschlag)
 
+Wiederkehrende Punkte stehen als `SPOT` in `src/systems/spots.ts` (z. B. `SPOT.setterTarget`, `SPOT.attackLeft`, `SPOT.coverLeftInside`), die Zeitpunkte eines Ballwechsels als `BEAT` (`serve`, `pass`, `set`, `attack`, `land`) bzw. `DEFENSE_BEAT`.
+
 ### Bewegungen (`moves`)
 
-- Jeder Track hat eine `start`-Position und eine Liste von Moves `{ to, at, duration, via? }` (Zeiten in ms ab Szenenbeginn).
-- Ein Move startet dort, wo der Token zum Zeitpunkt `at` gerade ist – nicht zwingend am Ziel des vorherigen Moves.
-- Startet ein Move, während ein früherer noch läuft, unterbricht er ihn.
-- `via` ist ein Kontrollpunkt für eine Kurve (quadratische Bézierkurve); ohne `via` läuft der Token gerade mit Ease-in-out.
-- Der Ball ist ein optionaler Track `ball` mit denselben Regeln.
+```ts
+{ to: SPOT.attackLeft, arrive: BEAT.attack, pace: "run", kind: "approach" }
+{ to: SPOT.setterTarget, via: [{ x: 100, y: 50 }], at: 800, pace: "sprint" }
+```
+
+- Jeder Spieler hat eine `start`-Position und Moves in zeitlicher Reihenfolge; ein Move startet am Ziel des vorherigen.
+- Timing: entweder `at` (Start) oder `arrive` (Ankunft). Die Dauer ergibt sich aus Weglänge und `pace` (`walk` 1,5 · `jog` 3 · `run` 4,5 · `sprint` 6 m/s Spitze, Standard `run`); `duration` nur als Ausnahme.
+- `via`: Wegpunkte, durch die eine glatte Kurve läuft (Catmull-Rom). Mehrere Etappen einer Aktion also als ein Move mit `via` schreiben – dann gibt es kein Stop-and-go.
+- `ease`: `smooth` (Standard: beschleunigen, laufen, bremsen), `in` (endet in voller Fahrt, z. B. Absprung), `out`, `linear`.
+- `kind`: `move` (Standard), `approach` (Anlauf), `cover` (Sicherung), `return` (Rückweg) – bestimmt die Linienart.
+
+### Ball (`ball`)
+
+Der Ball wird als Folge von Kontakten beschrieben und fliegt geradlinig mit Höhenbogen von Kontakt zu Kontakt:
+
+```ts
+ball: [
+  { action: "serve", at: BEAT.serve, point: SPOT.opponentServe },
+  { action: "pass", at: BEAT.pass, by: 6 },
+  { action: "set", at: BEAT.set, by: 1 },
+  { action: "attack", at: BEAT.attack, by: 4 },
+  { action: "land", at: BEAT.land, point: LANDING.attack },
+]
+```
+
+- `by`: Position des Spielers, der den Ball spielt – der Ball ist dann genau bei ihm. `point`: fester Punkt (Gegner, Boden).
+- Aktionen: `serve`, `pass`, `set`, `attack`, `dig`, `block`, `land`. Der letzte Kontakt ist `land`.
 
 ### Farben und Labels
 
-Farben, Kürzel und Namen der Rollen (`S`, `OH`, `MB`, `OPP`, `L`) kommen zentral aus `src/model/roles.ts`. Die Szenendaten enthalten nur die Rolle.
+Farben, Kürzel und Namen der Rollen (`S`, `OH`, `MB`, `OPP`, `L`) kommen zentral aus `src/model/roles.ts`, die Namen der Ballaktionen aus `src/model/actions.ts`. Die Szenendaten enthalten nur Rolle und Aktion.

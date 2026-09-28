@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Volleyball Rota
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Animierte Laufwege für Volleyball-Spielsysteme (4-2, 5-1, …). Spieler:innen wählen ihr System und sehen Szene für Szene, wo sie bei Aufschlag und Annahme stehen und wohin sie laufen. Jede Szene hat eine eigene URL, z. B. `/5-1-libero/s-auf-3-receive`, und lässt sich direkt teilen.
 
-## Available Scripts
+Tastatur: `←` / `→` vorherige / nächste Szene, `Leertaste` Play/Pause.
 
-In the project directory, you can run:
+## Entwicklung
 
-### `npm start`
+```sh
+npm install
+npm run dev     # Dev-Server auf http://localhost:5173
+npm test        # Vitest
+npm run build   # Typecheck + Produktions-Build nach dist/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Stack: React 19, Vite, TypeScript (strict), react-router, Vitest. Deployment als Azure Static Web App (SPA-Fallback in `public/staticwebapp.config.json`).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Projektstruktur
 
-### `npm test`
+```
+src/
+├── model/        Typen (Scene, Track, Move …), Rollen-Farben/-Labels, Phasen-Labels
+├── systems/      Spielsysteme als Daten, eine Datei pro System + Registry (index.ts)
+├── engine/       positionAt (Position zum Zeitpunkt t), useTimeline (Play/Pause/Seek)
+├── components/   Court (SVG-Feld), PlaybackControls, SceneNavigator, ScenePager, …
+├── pages/        SystemPage: Layout, Tastatursteuerung, URL → System/Szene
+└── app/          Router, Root-Layout, URL-Helfer
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Neue Szene / neues System hinzufügen
 
-### `npm run build`
+1. Neues System: Datei in `src/systems/` anlegen (`GameSystem` mit `id`, `name`, `description`, `scenes`) und in `src/systems/index.ts` zu `SYSTEMS` hinzufügen.
+2. Neue Szene: Objekt in `scenes` ergänzen. `id` ist URL-sicher (`s-auf-2-serve`), `group` bündelt Szenen im Navigator (z. B. `"S auf 2"`), `phase` ist `serve`, `receive` oder `rotation`.
+3. `npm test` prüft u. a. eindeutige IDs, sechs Spieler auf Position 1–6 und gültige Timings.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Koordinaten
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Prozent der eigenen Feldhälfte, gesehen von hinter der eigenen Grundlinie:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `x`: 0 = linke Seitenlinie, 100 = rechte Seitenlinie
+- `y`: 0 = Netz, 100 = eigene Grundlinie
+- `y < 0` = gegnerische Seite, `y > 100` = hinter der Grundlinie (z. B. Aufschlag)
 
-### `npm run eject`
+### Bewegungen (`moves`)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Jeder Track hat eine `start`-Position und eine Liste von Moves `{ to, at, duration, via? }` (Zeiten in ms ab Szenenbeginn).
+- Ein Move startet dort, wo der Token zum Zeitpunkt `at` gerade ist – nicht zwingend am Ziel des vorherigen Moves.
+- Startet ein Move, während ein früherer noch läuft, unterbricht er ihn.
+- `via` ist ein Kontrollpunkt für eine Kurve (quadratische Bézierkurve); ohne `via` läuft der Token gerade mit Ease-in-out.
+- Der Ball ist ein optionaler Track `ball` mit denselben Regeln.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Farben und Labels
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Farben, Kürzel und Namen der Rollen (`S`, `OH`, `MB`, `OPP`, `L`) kommen zentral aus `src/model/roles.ts`. Die Szenendaten enthalten nur die Rolle.

@@ -40,6 +40,8 @@ export interface Scene {
   /** URL-safe, unique within its system, e.g. "s1-serve". */
   id: string;
   title: string;
+  /** Scenes sharing a group are shown together in the navigator, e.g. "S auf 1". */
+  group: string;
   phase: Phase;
   players: PlayerTrack[];
   ball?: Track;

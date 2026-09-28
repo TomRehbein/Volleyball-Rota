@@ -8,6 +8,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "s-auf-1-serve",
       title: "S auf 1 - Aufschlag",
+      group: "S auf 1",
       phase: "serve",
       players: [
         {
@@ -47,6 +48,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "s-auf-1-receive",
       title: "S auf 1 - Annahme",
+      group: "S auf 1",
       phase: "receive",
       players: [
         {
@@ -113,6 +115,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "oh-auf-1-serve",
       title: "OH auf 1 - Aufschlag",
+      group: "OH auf 1",
       phase: "serve",
       players: [
         {
@@ -162,6 +165,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "oh-auf-1-receive",
       title: "OH auf 1 - Annahme",
+      group: "OH auf 1",
       phase: "receive",
       players: [
         {
@@ -227,6 +231,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "mb-auf-1-serve",
       title: "MB auf 1 - Aufschlag",
+      group: "MB auf 1",
       phase: "serve",
       players: [
         {
@@ -276,6 +281,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "mb-auf-1-receive",
       title: "MB auf 1 - Annahme",
+      group: "MB auf 1",
       phase: "receive",
       players: [
         {
@@ -342,6 +348,7 @@ export const fourTwoLibero: GameSystem = {
     {
       id: "rotation",
       title: "Volle Rotation",
+      group: "Volle Rotation",
       phase: "rotation",
       players: [
         {

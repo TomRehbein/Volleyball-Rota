@@ -37,6 +37,12 @@ describe.each(SYSTEMS.map((s) => [s.id, s] as const))("system %s", (_id, system)
     }
   });
 
+  it("has a non-empty group per scene and unique group+phase pairs", () => {
+    for (const scene of system.scenes) expect(scene.group.trim(), scene.id).not.toBe("");
+    const keys = system.scenes.map((s) => `${s.group}|${s.phase}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
   it("has valid move timings", () => {
     for (const { label, track } of tracksOf(system)) {
       for (const move of track.moves) {

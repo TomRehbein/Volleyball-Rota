@@ -3,8 +3,6 @@
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
-  max-width: 500px;
-  margin: 0.75rem auto;
 }
 
 .playback__row {
@@ -31,19 +29,14 @@
   background: #3b82f6;
 }
 
-.playback__button:focus-visible,
-.playback__scrubber:focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 2px;
-}
-
 .playback__speed {
   flex: 1;
   font-size: 1rem;
 }
 
 .playback__speed[aria-pressed="true"] {
-  background: #1f2430;
+  background: #fff;
+  color: #1f2430;
 }
 
 .playback__scrubber {

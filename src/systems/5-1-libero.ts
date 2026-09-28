@@ -8,6 +8,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-1-serve",
       title: "S auf 1 - Aufschlag",
+      group: "S auf 1",
       phase: "serve",
       players: [
         {
@@ -47,6 +48,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-1-receive",
       title: "S auf 1 - Annahme",
+      group: "S auf 1",
       phase: "receive",
       players: [
         {
@@ -115,6 +117,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-6-serve",
       title: "S auf 6 - Aufschlag",
+      group: "S auf 6",
       phase: "serve",
       players: [
         {
@@ -164,6 +167,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-6-receive",
       title: "S auf 6 - Annahme",
+      group: "S auf 6",
       phase: "receive",
       players: [
         {
@@ -233,6 +237,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-5-serve",
       title: "S auf 5 - Aufschlag",
+      group: "S auf 5",
       phase: "serve",
       players: [
         {
@@ -282,6 +287,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-5-receive",
       title: "S auf 5 - Annahme",
+      group: "S auf 5",
       phase: "receive",
       players: [
         {
@@ -351,6 +357,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-4-serve",
       title: "S auf 4 - Aufschlag",
+      group: "S auf 4",
       phase: "serve",
       players: [
         {
@@ -390,6 +397,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-4-receive",
       title: "S auf 4 - Annahme",
+      group: "S auf 4",
       phase: "receive",
       players: [
         {
@@ -459,6 +467,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-3-serve",
       title: "S auf 3 - Aufschlag",
+      group: "S auf 3",
       phase: "serve",
       players: [
         {
@@ -508,6 +517,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-3-receive",
       title: "S auf 3 - Annahme",
+      group: "S auf 3",
       phase: "receive",
       players: [
         {
@@ -577,6 +587,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-2-serve",
       title: "S auf 2 - Aufschlag",
+      group: "S auf 2",
       phase: "serve",
       players: [
         {
@@ -626,6 +637,7 @@ export const fiveOneLibero: GameSystem = {
     {
       id: "s-auf-2-receive",
       title: "S auf 2 - Annahme",
+      group: "S auf 2",
       phase: "receive",
       players: [
         {

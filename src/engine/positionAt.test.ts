@@ -85,6 +85,7 @@ describe("durations", () => {
     const scene: Scene = {
       id: "test",
       title: "Test",
+      group: "Test",
       phase: "serve",
       players: [{ role: "S", position: 1, ...linear }],
       ball: { start: { x: 0, y: 0 }, moves: [{ to: { x: 1, y: 1 }, at: 1500, duration: 1000 }] },

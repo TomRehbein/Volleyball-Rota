@@ -14,4 +14,5 @@ export const ROLES: Record<Role, RoleStyle> = {
   MB: { label: "M", name: "Mitte", color: "#009e73", textColor: "#111827" },
   OPP: { label: "D", name: "Diagonal", color: "#cc79a7", textColor: "#111827" },
   L: { label: "L", name: "Libero", color: "#f0e442", textColor: "#111827" },
+  U: { label: "U", name: "Universal", color: "#0072b2", textColor: "#ffffff" },
 };

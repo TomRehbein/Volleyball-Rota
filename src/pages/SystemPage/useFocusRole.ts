@@ -13,7 +13,15 @@ export const useFocusRole = (): [Role | undefined, (role: Role | undefined) => v
 
   const setRole = useCallback(
     (role: Role | undefined) =>
-      setParams(role ? { [ROLE_PARAM]: role } : {}, { replace: true, preventScrollReset: true }),
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          if (role) next.set(ROLE_PARAM, role);
+          else next.delete(ROLE_PARAM);
+          return next;
+        },
+        { replace: true, preventScrollReset: true },
+      ),
     [setParams],
   );
 

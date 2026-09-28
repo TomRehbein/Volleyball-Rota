@@ -1,13 +1,14 @@
 import { useId } from "react";
 import { useNavigate } from "react-router";
 import type { GameSystem, Role } from "../../model/types";
+import { getSystem } from "../../systems";
 import { scenePath, systemPath } from "../../app/paths";
 import "./SystemSelect.css";
 
 interface SystemSelectProps {
   systems: readonly GameSystem[];
   current: GameSystem;
-  /** Kept when switching systems if the target system has a scene with the same id. */
+  /** Kept when switching systems if the target system has a scene with the same id (variants likewise). */
   sceneId: string;
   role?: Role;
 }
@@ -17,10 +18,10 @@ export const SystemSelect = ({ systems, current, sceneId, role }: SystemSelectPr
   const navigate = useNavigate();
 
   const onChange = (systemId: string): void => {
-    const target = systems.find((s) => s.id === systemId);
+    const target = getSystem(systemId, current.selected);
     if (!target) return;
     const scene = target.scenes.find((s) => s.id === sceneId) ?? target.scenes[0];
-    navigate(scene ? scenePath(target.id, scene.id, role) : systemPath(target.id));
+    navigate(scene ? scenePath(target, scene.id, role) : systemPath(target.id));
   };
 
   return (

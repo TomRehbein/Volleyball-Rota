@@ -22,6 +22,8 @@ import { useFocusRole } from "./useFocusRole";
 import { useSwipe } from "./useSwipe";
 import { useViewOptions } from "./useViewOptions";
 import { ViewToggles } from "../../components/ViewToggles/ViewToggles";
+import { VariantPicker } from "../../components/VariantPicker/VariantPicker";
+import { VARIANT_AXES } from "../../systems/variants";
 import "./SystemPage.css";
 
 interface SystemPageProps {
@@ -41,6 +43,13 @@ const keyContacts = (scene: Scene): Chapter[] =>
 /** Ticks on the scrubber: chapters in long scenes, ball touches otherwise. */
 const markersOf = (scene: Scene): readonly Chapter[] => scene.chapters ?? keyContacts(scene);
 
+/** Explanations of the chosen variants, e.g. what "Kurze 6" means. */
+const variantHints = ({ variants, selected }: GameSystem): string[] =>
+  VARIANT_AXES.flatMap((axis) => {
+    const option = variants?.[axis]?.find((o) => o.id === selected?.[axis]);
+    return option ? [`${option.label}: ${option.hint}`] : [];
+  });
+
 export const SystemPage = ({ system, scene }: SystemPageProps) => {
   const navigate = useNavigate();
   const courtRef = useRef<HTMLDivElement>(null);
@@ -52,14 +61,14 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
   const index = system.scenes.indexOf(scene);
   const prev = system.scenes[index - 1];
   const next = system.scenes[index + 1];
-  const prevPath = prev && scenePath(system.id, prev.id, role);
-  const nextPath = next && scenePath(system.id, next.id, role);
+  const prevPath = prev && scenePath(system, prev.id, role);
+  const nextPath = next && scenePath(system, next.id, role);
 
   const markers = useMemo(() => markersOf(scene), [scene]);
   const learnTimes = useMemo(() => (view.learn ? keyContacts(scene).map((c) => c.at) : undefined), [scene, view.learn]);
   const timeline = useTimeline(sceneDuration(scene) + TRAIL_MS, {
     autoplay: true,
-    resetKey: `${system.id}/${scene.id}`,
+    resetKey: scenePath(system, scene.id),
     stops: learnTimes,
     slowMotion: learnTimes,
   });
@@ -79,6 +88,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
 
       <main className="system-page">
         <section className="system-page__stage" aria-labelledby="scene-title">
+          <VariantPicker system={system} scene={scene} role={role} />
           <h2 id="scene-title" className="system-page__title">
             {scene.title}
           </h2>
@@ -102,7 +112,12 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
         <div className="system-page__sidebar">
           <SceneNavigator system={system} activeSceneId={scene.id} role={role} />
           <RoleLegend roles={roles} focusRole={focusRole} onFocusRole={setRole} />
-          <p className="system-page__description">{system.description}</p>
+          <div className="system-page__description">
+            <p>{system.description}</p>
+            {variantHints(system).map((hint) => (
+              <p key={hint}>{hint}</p>
+            ))}
+          </div>
         </div>
       </main>
     </>

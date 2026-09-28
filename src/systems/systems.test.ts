@@ -1,9 +1,10 @@
 import { describe, it, expect } from "vitest";
 import type { GameSystem, PlayerTrack, Point, Scene } from "../model/types";
-import { SYSTEMS, DEFAULT_SYSTEM_ID, getSystem } from "./index";
+import { ALL_SYSTEMS, SYSTEMS, DEFAULT_SYSTEM_ID, getSystem } from "./index";
 import { positionAt, preparedMoves, sceneDuration } from "../engine/positionAt";
 import { METERS_PER_UNIT } from "../engine/motion";
 import { courtPositionAt, isInOrder, OVERLAP_PAIRS } from "../model/rules";
+import { systemLabel } from "./testing";
 
 const SAMPLE_STEP_MS = 20;
 /** Loose plausibility box for players: bench at x = -7, server behind the endline up to y = 110. */
@@ -41,7 +42,7 @@ describe("systems registry", () => {
   });
 });
 
-describe.each(SYSTEMS.map((s) => [s.id, s] as const))("system %s", (_id, system) => {
+describe.each(ALL_SYSTEMS.map((s) => [systemLabel(s), s] as const))("system %s", (_id, system) => {
   it("has at least one scene", () => {
     expect(system.scenes.length).toBeGreaterThan(0);
   });

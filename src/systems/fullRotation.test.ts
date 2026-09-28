@@ -3,7 +3,8 @@ import type { CourtPosition } from "../model/types";
 import { positionAt } from "../engine/positionAt";
 import { courtPositionAt } from "../model/rules";
 import { BENCH, rotate, rotationSteps } from "./fullRotation";
-import { SYSTEMS } from "./index";
+import { ALL_SYSTEMS } from "./index";
+import { systemLabel } from "./testing";
 
 const HOME_POSITIONS: readonly CourtPosition[] = [1, 2, 3, 4, 5, 6];
 
@@ -14,7 +15,7 @@ describe("rotate", () => {
   });
 });
 
-describe.each(SYSTEMS.map((s) => [s.id, s] as const))("full rotation of %s", (_id, system) => {
+describe.each(ALL_SYSTEMS.map((s) => [systemLabel(s), s] as const))("full rotation of %s", (_id, system) => {
   const rotation = system.scenes.find((s) => s.phase === "rotation");
   const rallies = system.scenes.filter((s) => s.phase === "serve" || s.phase === "receive");
   const steps = rotationSteps(rallies);
@@ -33,8 +34,9 @@ describe.each(SYSTEMS.map((s) => [s.id, s] as const))("full rotation of %s", (_i
         expect(player && positionAt(player, offset), `${scene.id} home ${home}`).toEqual(expected);
       });
       const libero = rotation?.players.find((p) => p.role === "L");
+      if (!libero) continue;
       const expectedLibero = scene.players.find((p) => p.role === "L")?.start ?? BENCH;
-      expect(libero && positionAt(libero, offset), `${scene.id} libero`).toEqual(expectedLibero);
+      expect(positionAt(libero, offset), `${scene.id} libero`).toEqual(expectedLibero);
     }
   });
 

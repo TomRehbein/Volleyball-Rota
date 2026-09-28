@@ -23,7 +23,7 @@ export const SceneNavigator = ({ system, activeSceneId, role }: SceneNavigatorPr
               return (
                 <li key={scene.id}>
                   <Link
-                    to={scenePath(system.id, scene.id, role)}
+                    to={scenePath(system, scene.id, role)}
                     className={`scene-nav__link${active ? " scene-nav__link--active" : ""}`}
                     aria-current={active ? "page" : undefined}
                     aria-label={`${group} – ${PHASE_LABELS[scene.phase]}`}

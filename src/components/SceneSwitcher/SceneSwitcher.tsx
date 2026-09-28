@@ -39,7 +39,7 @@ export const SceneSwitcher = ({ system, scene, role }: SceneSwitcherProps) => {
             target && (
               <li key={group}>
                 <Link
-                  to={scenePath(system.id, target.id, role)}
+                  to={scenePath(system, target.id, role)}
                   className={`scene-switcher__chip${active ? " scene-switcher__chip--active" : ""}`}
                   aria-current={active ? "true" : undefined}
                 >
@@ -58,7 +58,7 @@ export const SceneSwitcher = ({ system, scene, role }: SceneSwitcherProps) => {
             return (
               <li key={s.id}>
                 <Link
-                  to={scenePath(system.id, s.id, role)}
+                  to={scenePath(system, s.id, role)}
                   className={`scene-switcher__phase${active ? " scene-switcher__phase--active" : ""}`}
                   aria-current={active ? "page" : undefined}
                 >

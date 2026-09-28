@@ -8,7 +8,8 @@ export interface Point {
   y: number;
 }
 
-export type Role = "S" | "OH" | "MB" | "OPP" | "L";
+/** `U` = universal player in systems without fixed positions (6-0). */
+export type Role = "S" | "OH" | "MB" | "OPP" | "L" | "U";
 
 /** Court position 1–6 (1 = right back, rotating counter-clockwise to 6 = middle back). */
 export type CourtPosition = 1 | 2 | 3 | 4 | 5 | 6;
@@ -88,6 +89,22 @@ export interface Scene {
   chapters?: readonly Chapter[];
 }
 
+/** Independent choices within a system, also the URL query parameter: serve receive formation and defense. */
+export type VariantAxis = "annahme" | "abwehr";
+
+export interface VariantOption {
+  /** URL-safe, unique within its axis, e.g. "w". */
+  id: string;
+  /** Chip label, e.g. "W-Form". */
+  label: string;
+  /** One-line explanation for players. */
+  hint: string;
+}
+
+export type VariantOptions = Partial<Record<VariantAxis, readonly [VariantOption, ...VariantOption[]]>>;
+
+export type VariantSelection = Partial<Record<VariantAxis, string>>;
+
 export interface GameSystem {
   /** URL-safe, globally unique, e.g. "5-1-libero-pos6". */
   id: string;
@@ -96,4 +113,8 @@ export interface GameSystem {
   /** One-line explanation for players. */
   description: string;
   scenes: Scene[];
+  /** Choosable variants per axis; the first option is the default. */
+  variants?: VariantOptions;
+  /** The option per axis these scenes show. */
+  selected?: VariantSelection;
 }

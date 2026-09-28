@@ -1,13 +1,14 @@
-import { Navigate, useParams } from "react-router";
+import { Navigate, useParams, useSearchParams } from "react-router";
 import { getSystem } from "../../systems";
-import { DEFAULT_PATH, scenePath } from "../../app/paths";
+import { DEFAULT_PATH, scenePath, variantsFromParams } from "../../app/paths";
 import { SystemPage } from "./SystemPage";
 import { useFocusRole } from "./useFocusRole";
 
 export const SystemRoute = () => {
   const { systemId = "", sceneId } = useParams();
+  const [params] = useSearchParams();
   const [role] = useFocusRole();
-  const system = getSystem(systemId);
+  const system = getSystem(systemId, variantsFromParams(params));
   if (!system) return <Navigate to={DEFAULT_PATH} replace />;
 
   const scene = system.scenes.find((s) => s.id === sceneId);
@@ -15,5 +16,5 @@ export const SystemRoute = () => {
 
   const first = system.scenes[0];
   if (!first) return <p className="app__empty">Dieses System enthält noch keine Szenen.</p>;
-  return <Navigate to={scenePath(system.id, first.id, role)} replace />;
+  return <Navigate to={scenePath(system, first.id, role)} replace />;
 };

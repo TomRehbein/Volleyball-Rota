@@ -1,9 +1,10 @@
 # Volleyball Rota
 
-Animierte Laufwege für Volleyball-Spielsysteme (4-2, 5-1, …). Spieler:innen wählen ihr System und sehen Szene für Szene, wo sie bei Aufschlag und Annahme stehen und wohin sie laufen. Jede Szene hat eine eigene URL, z. B. `/5-1-libero/s-auf-3-receive`, und lässt sich direkt teilen.
+Animierte Laufwege für Volleyball-Spielsysteme (6-0, 4-2, 5-1, 6-2). Spieler:innen wählen ihr System und sehen Szene für Szene, wo sie bei Aufschlag und Annahme stehen und wohin sie laufen. Jede Szene hat eine eigene URL, z. B. `/5-1-libero/s-auf-3-receive`, und lässt sich direkt teilen.
 
 Bedienung:
 
+- Varianten: Systeme mit mehreren Spielweisen zeigen Chips für **Annahme** (z. B. W-Form, 4er, 3er) und **Abwehr** (lange / kurze 6). Die Auswahl steht in der URL (`?annahme=4er&abwehr=kurze-6`, nur Abweichungen vom Standard).
 - Tastatur: `←` / `→` vorherige / nächste Szene, `Leertaste` Play/Pause, `,` / `.` 100 ms zurück / vor.
 - Touch: Wischen auf dem Feld wechselt die Szene.
 - Über dem Feld steht, was gerade passiert (z. B. „Annahme“, „S auf 6 - Aufschlag · Zuspiel“). Striche auf der Zeitleiste markieren die Ballkontakte.
@@ -48,7 +49,8 @@ src/
 
 ## Neue Szene / neues System hinzufügen
 
-1. Neues System: Datei in `src/systems/` anlegen (`GameSystem` mit `id`, `name`, `description`, `scenes`) und in `src/systems/index.ts` zu `SYSTEMS` hinzufügen.
+1. Neues System: Datei in `src/systems/` anlegen (`GameSystem` mit `id`, `name`, `description`, `scenes`) und in `src/systems/index.ts` zu `FAMILIES` hinzufügen.
+   - Mit Varianten: `withVariants({ …, variants: { annahme: [...], abwehr: [...] }, build })` (`src/systems/variants.ts`, Beispiel `6-0.ts`). `build` bekommt die gewählte Option je Achse und liefert die Szenen; die erste Option ist der Standard. Jede Kombination wird vorab erzeugt und getestet.
 2. Neue Szene: `defineScene({ … })` in `scenes` ergänzen. `id` ist URL-sicher (`s-auf-2-serve`), `group` bündelt Szenen im Navigator (z. B. `"S auf 2"`), `phase` ist `serve`, `receive` oder `defense`.
 3. „Volle Rotation“: Mit `withFullRotation({ … })` (`src/systems/fullRotation.ts`) wird sie automatisch aus den Aufschlag-/Annahme-Szenen erzeugt (Reihenfolge der Gruppen = Rotationsreihenfolge). Beim Rotieren gehen alle erst in ihre Zone und rücken dann gemeinsam eine Zone im Uhrzeigersinn weiter; Libero-Wechsel laufen über die Bank in der Wechselzone.
 4. `npm test` prüft u. a.:

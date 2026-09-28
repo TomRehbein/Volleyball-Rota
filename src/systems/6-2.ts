@@ -7,9 +7,9 @@ import { fiveOneLibero } from "./5-1-libero";
  * Both setters are named, since "S auf 1" alone is ambiguous with two of them.
  */
 const SETTER_BACK_ROW_GROUPS: ReadonlyMap<string, string> = new Map([
-  ["S auf 1", "S auf 1 + 4"],
-  ["S auf 6", "S auf 6 + 3"],
-  ["S auf 5", "S auf 5 + 2"],
+  ["S auf 1", "S auf 1 & 4"],
+  ["S auf 6", "S auf 6 & 3"],
+  ["S auf 5", "S auf 5 & 2"],
 ]);
 
 /** The 5-1 diagonal becomes the second setter: attacks on the right while in the front row, sets once in the back row. */

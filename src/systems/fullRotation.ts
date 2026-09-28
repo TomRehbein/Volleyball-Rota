@@ -1,12 +1,42 @@
-import type { CourtPosition, GameSystem, Move, PlayerTrack, Point, Role, Scene, Track } from "../model/types";
+import type {
+  Contact,
+  CourtPosition,
+  GameSystem,
+  Move,
+  Pace,
+  PlayerTrack,
+  Point,
+  PositionChange,
+  Role,
+  Scene,
+  Track,
+} from "../model/types";
 import { groupScenes } from "../model/scenes";
 import { positionAt, sceneDuration, trackDuration } from "../engine/positionAt";
+import { resolveMove } from "./defineScene";
 
-/** Off-court spot for the libero or the player the libero replaces. */
-export const BENCH: Point = { x: -30, y: 50 };
-const TRANSITION_MS = 1000;
+/** Off-court spot for the libero or the player the libero replaces: in the substitution zone next to the left sideline. */
+export const BENCH: Point = { x: -7, y: 62 };
+
+/** Centre of each court zone; the rotation moves every player one zone clockwise along this ring. */
+export const ZONE_CENTER: Record<CourtPosition, Point> = {
+  1: { x: 83, y: 83 },
+  2: { x: 83, y: 17 },
+  3: { x: 50, y: 17 },
+  4: { x: 17, y: 17 },
+  5: { x: 17, y: 83 },
+  6: { x: 50, y: 83 },
+};
+
+/** Walking from the end of one scene into the formation of the next. */
+const TRANSITION_MS = 2000;
+/** Rotating: back to the own zone, one zone clockwise, then into the new formation. */
+const TO_ZONE_MS = 2000;
+const RING_MS = 1600;
+const ROTATE_TRANSITION_MS = TO_ZONE_MS + RING_MS + TRANSITION_MS;
 const PAUSE_MS = 500;
 const HOME_POSITIONS: readonly CourtPosition[] = [1, 2, 3, 4, 5, 6];
+const PACES: readonly Pace[] = ["walk", "jog", "run", "sprint"];
 
 export interface RotationStep {
   scene: Scene;
@@ -39,7 +69,8 @@ export const rotationSteps = (scenes: readonly Scene[]): RotationStep[] => {
   let offset = 0;
   pairs.forEach((pair, turns) => {
     for (const scene of pair) {
-      if (steps.length > 0) offset += TRANSITION_MS;
+      const previous = steps.at(-1);
+      if (previous) offset += previous.turns === turns ? TRANSITION_MS : ROTATE_TRANSITION_MS;
       steps.push({ scene, turns, offset });
       offset += sceneDuration(scene) + PAUSE_MS;
     }
@@ -51,14 +82,31 @@ interface TrackBuilder {
   start: Point;
   moves: Move[];
   current: Point;
+  positions: PositionChange[];
 }
 
-const builder = (start: Point): TrackBuilder => ({ start, moves: [], current: start });
+const builder = (start: Point, position: CourtPosition | undefined): TrackBuilder => ({
+  start,
+  moves: [],
+  current: start,
+  positions: [{ at: 0, ...(position && { position }) }],
+});
 
-const walkTo = (track: TrackBuilder, to: Point, at: number): void => {
+/** Walks to `to` between `from` and `arrive` at the slowest pace that makes it in time. */
+const walkTo = (track: TrackBuilder, to: Point, from: number, arrive: number): void => {
   if (track.current.x === to.x && track.current.y === to.y) return;
-  track.moves.push({ to, at, duration: TRANSITION_MS });
+  const window = arrive - from;
+  const pace = PACES.find((p) => resolveMove(track.current, { to, arrive, pace: p }).at >= from);
+  track.moves.push(
+    pace ? resolveMove(track.current, { to, arrive, pace }) : resolveMove(track.current, { to, at: from, duration: window }),
+  );
   track.current = to;
+};
+
+const setPosition = (track: TrackBuilder, at: number, position: CourtPosition | undefined): void => {
+  const last = track.positions.at(-1);
+  if (last?.position === position) return;
+  track.positions.push({ at, ...(position && { position }) });
 };
 
 const play = (track: TrackBuilder, source: Track, offset: number): void => {
@@ -66,7 +114,7 @@ const play = (track: TrackBuilder, source: Track, offset: number): void => {
   track.current = positionAt(source, trackDuration(source));
 };
 
-const benched: Track = { start: BENCH, moves: [] };
+const benched: PlayerTrack = { role: "L", start: BENCH, moves: [] };
 
 /** Builds a "Volle Rotation" scene from a system's serve/receive scenes. */
 export const fullRotation = (scenes: readonly Scene[]): Scene => {
@@ -83,55 +131,87 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
     return role;
   };
 
+  const liberoIn = (step: RotationStep): PlayerTrack => step.scene.players.find((p) => p.role === "L") ?? benched;
+
   const players = HOME_POSITIONS.map((home) => {
     const role = roleOf(home);
     /** The player's own track, or the bench while the libero takes their spot. */
-    const trackIn = (step: RotationStep): Track => {
+    const trackIn = (step: RotationStep): PlayerTrack => {
       const slot = slotOf(step, home);
       if (slot.role === "L") return benched;
       if (slot.role !== role) throw new Error(`Scene "${step.scene.id}": expected ${role} on position ${slot.position}, got ${slot.role}`);
       return slot;
     };
-    return { role, trackIn, track: builder(trackIn(first).start) };
+    const firstTrack = trackIn(first);
+    return { role, trackIn, track: builder(firstTrack.start, firstTrack.position) };
   });
 
-  const liberoIn = (step: RotationStep): Track => step.scene.players.find((p) => p.role === "L") ?? benched;
   const hasLibero = steps.some((step) => liberoIn(step) !== benched);
-  const libero = builder(liberoIn(first).start);
-  const ball = first.scene.ball && builder(first.scene.ball.start);
+  const firstLibero = liberoIn(first);
+  const libero = { role: "L" as const, trackIn: liberoIn, track: builder(firstLibero.start, firstLibero.position) };
+  const everyone = hasLibero ? [...players, libero] : players;
 
-  const walkAll = (step: RotationStep): void => {
-    const at = step.offset - TRANSITION_MS;
-    for (const player of players) walkTo(player.track, player.trackIn(step).start, at);
-    walkTo(libero, liberoIn(step).start, at);
-    if (ball && step.scene.ball) walkTo(ball, step.scene.ball.start, at);
+  /** Index in the generated scene of the player who is on `position` in `step`. */
+  const indexOf = (step: RotationStep, scenePlayer: PlayerTrack): number =>
+    everyone.findIndex((player) => player.trackIn(step) === scenePlayer);
+
+  const contacts: Contact[] = [];
+
+  const enter = (step: RotationStep, previous: RotationStep | undefined): void => {
+    const end = step.offset;
+    let from = end - TRANSITION_MS;
+    if (previous && previous.turns !== step.turns) {
+      // Rotate: everyone on court goes back to their zone, then all move one zone clockwise together.
+      const start = end - ROTATE_TRANSITION_MS;
+      for (const player of everyone) {
+        const position = player.trackIn(previous).position;
+        if (position === undefined) continue;
+        const next = rotate(position, 1);
+        walkTo(player.track, ZONE_CENTER[position], start, start + TO_ZONE_MS);
+        walkTo(player.track, ZONE_CENTER[next], start + TO_ZONE_MS, start + TO_ZONE_MS + RING_MS);
+        setPosition(player.track, start + TO_ZONE_MS, next);
+      }
+      from = start + TO_ZONE_MS + RING_MS;
+    }
+    for (const player of everyone) {
+      walkTo(player.track, player.trackIn(step).start, from, end);
+      setPosition(player.track, end, player.trackIn(step).position);
+    }
   };
 
-  for (const step of steps) {
-    if (step !== first) walkAll(step);
-    for (const player of players) play(player.track, player.trackIn(step), step.offset);
-    play(libero, liberoIn(step), step.offset);
-    if (ball && step.scene.ball) play(ball, step.scene.ball, step.offset);
-  }
-
-  // Finish by walking into the serve formation of the next rotation.
-  walkAll({
-    scene: first.scene,
-    turns: last.turns + 1,
-    offset: last.offset + sceneDuration(last.scene) + PAUSE_MS + TRANSITION_MS,
+  steps.forEach((step, i) => {
+    if (i > 0) enter(step, steps[i - 1]);
+    for (const player of everyone) play(player.track, player.trackIn(step), step.offset);
+    for (const contact of step.scene.contacts ?? []) {
+      const scenePlayer = contact.player === undefined ? undefined : step.scene.players[contact.player];
+      const index = scenePlayer ? indexOf(step, scenePlayer) : -1;
+      const shifted = { at: contact.at + step.offset, action: contact.action, point: contact.point };
+      contacts.push(index >= 0 ? { ...shifted, player: index } : shifted);
+    }
   });
 
-  const toTrack = ({ start, moves }: TrackBuilder): Track => ({ start, moves });
+  // Finish by rotating into the serve formation of the next round.
+  enter(
+    {
+      scene: first.scene,
+      turns: last.turns + 1,
+      offset: last.offset + sceneDuration(last.scene) + PAUSE_MS + ROTATE_TRANSITION_MS,
+    },
+    last,
+  );
+
   return {
     id: "rotation",
     title: "Volle Rotation",
     group: "Volle Rotation",
     phase: "rotation",
-    players: [
-      ...players.map(({ role, track }) => ({ role, ...toTrack(track) })),
-      ...(hasLibero ? [{ role: "L" as const, ...toTrack(libero) }] : []),
-    ],
-    ...(ball && { ball: toTrack(ball) }),
+    players: everyone.map(({ role, track }) => ({
+      role,
+      start: track.start,
+      moves: track.moves,
+      positions: track.positions,
+    })),
+    contacts,
   };
 };
 

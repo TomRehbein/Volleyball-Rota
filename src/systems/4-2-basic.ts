@@ -1,285 +1,275 @@
 import type { GameSystem } from "../model/types";
+import { defineScene } from "./defineScene";
 import { withFullRotation } from "./fullRotation";
+import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 
 export const fourTwoBasic: GameSystem = withFullRotation({
   id: "4-2-basic",
   name: "4-2",
   description: "Jeder verteidigt auf seiner Position · Zuspiel von 3",
   scenes: [
-    {
+    defineScene({
       id: "s-auf-1-serve",
       title: "S auf 1 - Aufschlag",
       group: "S auf 1",
       phase: "serve",
       players: [
         {
-          role: "S", position: 1, start: { x: 80, y: 110 },
+          role: "S", position: 1, start: SPOT.serveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
+            { to: SPOT.backRight, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
-        { role: "OH", position: 2, start: { x: 80, y: 5 }, moves: [] },
-        { role: "MB", position: 3, start: { x: 20, y: 5 }, moves: [] },
-        { role: "S", position: 4, start: { x: 50, y: 5 }, moves: [] },
-        { role: "OH", position: 5, start: { x: 20, y: 70 }, moves: [] },
-        { role: "L", position: 6, start: { x: 50, y: 75 }, moves: [] },
+        { role: "OH", position: 2, start: SPOT.netRight },
+        { role: "MB", position: 3, start: SPOT.netLeft },
+        { role: "S", position: 4, start: SPOT.netMiddle },
+        { role: "OH", position: 5, start: SPOT.backLeft },
+        { role: "L", position: 6, start: SPOT.backMiddle },
       ],
-      ball: {
-        start: { x: 80, y: 105 },
-        moves: [
-          { to: { x: 50, y: -50 }, at: 1000, duration: 1000 },
-        ],
-      },
-    },
-    {
+      ball: [
+        { action: "serve", at: BEAT.serve, by: 1 },
+        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
+      ],
+    }),
+    defineScene({
       id: "s-auf-1-receive",
       title: "S auf 1 - Annahme",
       group: "S auf 1",
       phase: "receive",
       players: [
         {
-          role: "S", position: 1, start: { x: 80, y: 75 },
+          role: "S", position: 1, start: SPOT.receiveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 55, y: 80 }, at: 3200, duration: 800 },
-            { to: { x: 80, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverDeep, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "OH", position: 2, start: { x: 95, y: 33 },
           moves: [
-            { to: { x: 95, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 90, y: 5 }, at: 3000, duration: 1000 },
-            { to: { x: 75, y: 20 }, at: 3500, duration: 600 },
-            { to: { x: 80, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachRight, at: BEAT.serve, pace: "walk" },
+            { to: { x: 90, y: 10 }, at: BEAT.set, pace: "sprint", kind: "approach" },
+            { to: SPOT.coverRightNet, at: BEAT.set + 900, pace: "sprint", kind: "cover" },
+            { to: SPOT.netRight, at: BEAT.land + 100, pace: "run", kind: "return" },
           ],
         },
         {
           role: "MB", position: 3, start: { x: 8, y: 33 },
           moves: [
-            { to: { x: 5, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 10, y: 10 }, at: 3000, duration: 1000 },
-            { to: { x: 20, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.attackLeft, arrive: BEAT.attack, pace: "run", kind: "approach" },
+            { to: SPOT.netLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "S", position: 4, start: { x: 5, y: 10 },
           moves: [
-            { to: { x: 65, y: 15 }, at: 1000, duration: 1000 },
-            { to: { x: 40, y: 10 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.setterTarget, at: BEAT.serve, pace: "sprint" },
+            { to: SPOT.coverLeftNet, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.netMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "OH", position: 5, start: { x: 20, y: 75 },
+          role: "OH", position: 5, start: SPOT.receiveLeft,
           moves: [
-            { to: { x: 20, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 10, y: 40 }, at: 3200, duration: 800 },
-            { to: { x: 20, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "L", position: 6, start: { x: 50, y: 80 },
+          role: "L", position: 6, start: SPOT.receiveMiddle,
           moves: [
-            { to: { x: 50, y: 75 }, at: 1000, duration: 500 },
-            { to: { x: 50, y: 55 }, at: 2500, duration: 500 },
-            { to: { x: 35, y: 35 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 75 }, at: 4200, duration: 800 },
+            { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
+            { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
+            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
       ],
-      ball: {
-        start: { x: 50, y: -20 },
-        moves: [
-          { to: { x: 50, y: 70 }, at: 1000, duration: 1000 },
-          { to: { x: 60, y: 15 }, at: 2000, duration: 1000 },
-          { to: { x: 10, y: 5 }, at: 3000, duration: 1000 },
-          { to: { x: 10, y: -100 }, at: 4000, duration: 1000 },
-        ],
-      },
-    },
-    {
+      ball: [
+        { action: "serve", at: BEAT.serve, point: SPOT.opponentServe },
+        { action: "pass", at: BEAT.pass, by: 6 },
+        { action: "set", at: BEAT.set, by: 4 },
+        { action: "attack", at: BEAT.attack, by: 3 },
+        { action: "land", at: BEAT.land, point: LANDING.attack },
+      ],
+    }),
+    defineScene({
       id: "a-auf-1-serve",
       title: "A auf 1 - Aufschlag",
       group: "A auf 1",
       phase: "serve",
       players: [
         {
-          role: "OH", position: 1, start: { x: 80, y: 110 },
+          role: "OH", position: 1, start: SPOT.serveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
+            { to: SPOT.backRight, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
-        { role: "MB", position: 2, start: { x: 80, y: 5 }, moves: [] },
-        { role: "S", position: 3, start: { x: 50, y: 5 }, moves: [] },
-        { role: "OH", position: 4, start: { x: 20, y: 5 }, moves: [] },
-        { role: "L", position: 5, start: { x: 20, y: 70 }, moves: [] },
-        { role: "S", position: 6, start: { x: 50, y: 75 }, moves: [] },
+        { role: "MB", position: 2, start: SPOT.netRight },
+        { role: "S", position: 3, start: SPOT.netMiddle },
+        { role: "OH", position: 4, start: SPOT.netLeft },
+        { role: "L", position: 5, start: SPOT.backLeft },
+        { role: "S", position: 6, start: SPOT.backMiddle },
       ],
-      ball: {
-        start: { x: 80, y: 105 },
-        moves: [
-          { to: { x: 50, y: -50 }, at: 1000, duration: 1000 },
-        ],
-      },
-    },
-    {
+      ball: [
+        { action: "serve", at: BEAT.serve, by: 1 },
+        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
+      ],
+    }),
+    defineScene({
       id: "a-auf-1-receive",
       title: "A auf 1 - Annahme",
       group: "A auf 1",
       phase: "receive",
       players: [
         {
-          role: "OH", position: 1, start: { x: 80, y: 75 },
+          role: "OH", position: 1, start: SPOT.receiveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 55, y: 80 }, at: 3200, duration: 800 },
-            { to: { x: 80, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverDeep, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "MB", position: 2, start: { x: 95, y: 33 },
           moves: [
-            { to: { x: 95, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 90, y: 5 }, at: 3000, duration: 1000 },
-            { to: { x: 75, y: 20 }, at: 3500, duration: 600 },
-            { to: { x: 80, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachRight, at: BEAT.serve, pace: "walk" },
+            { to: { x: 90, y: 10 }, at: BEAT.set, pace: "sprint", kind: "approach" },
+            { to: SPOT.coverRightNet, at: BEAT.set + 900, pace: "sprint", kind: "cover" },
+            { to: SPOT.netRight, at: BEAT.land + 100, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "S", position: 3, start: { x: 65, y: 15 },
+          role: "S", position: 3, start: SPOT.setterTarget,
           moves: [
-            { to: { x: 40, y: 10 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.coverLeftNet, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.netMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "OH", position: 4, start: { x: 5, y: 33 },
           moves: [
-            { to: { x: 5, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 10, y: 10 }, at: 3000, duration: 1000 },
-            { to: { x: 20, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.attackLeft, arrive: BEAT.attack, pace: "run", kind: "approach" },
+            { to: SPOT.netLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "L", position: 5, start: { x: 20, y: 75 },
+          role: "L", position: 5, start: SPOT.receiveLeft,
           moves: [
-            { to: { x: 20, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 10, y: 40 }, at: 3200, duration: 800 },
-            { to: { x: 20, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "S", position: 6, start: { x: 50, y: 80 },
+          role: "S", position: 6, start: SPOT.receiveMiddle,
           moves: [
-            { to: { x: 50, y: 75 }, at: 1000, duration: 500 },
-            { to: { x: 50, y: 55 }, at: 2500, duration: 500 },
-            { to: { x: 35, y: 35 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 75 }, at: 4200, duration: 800 },
+            { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
+            { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
+            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
       ],
-      ball: {
-        start: { x: 50, y: -20 },
-        moves: [
-          { to: { x: 50, y: 70 }, at: 1000, duration: 1000 },
-          { to: { x: 60, y: 15 }, at: 2000, duration: 1000 },
-          { to: { x: 10, y: 5 }, at: 3000, duration: 1000 },
-          { to: { x: 10, y: -100 }, at: 4000, duration: 1000 },
-        ],
-      },
-    },
-    {
+      ball: [
+        { action: "serve", at: BEAT.serve, point: SPOT.opponentServe },
+        { action: "pass", at: BEAT.pass, by: 6 },
+        { action: "set", at: BEAT.set, by: 3 },
+        { action: "attack", at: BEAT.attack, by: 4 },
+        { action: "land", at: BEAT.land, point: LANDING.attack },
+      ],
+    }),
+    defineScene({
       id: "m-auf-1-serve",
       title: "M auf 1 - Aufschlag",
       group: "M auf 1",
       phase: "serve",
       players: [
         {
-          role: "MB", position: 1, start: { x: 80, y: 110 },
+          role: "MB", position: 1, start: SPOT.serveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
+            { to: SPOT.backRight, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
-        { role: "S", position: 2, start: { x: 50, y: 5 }, moves: [] },
-        { role: "OH", position: 3, start: { x: 80, y: 5 }, moves: [] },
-        { role: "MB", position: 4, start: { x: 20, y: 5 }, moves: [] },
-        { role: "S", position: 5, start: { x: 20, y: 70 }, moves: [] },
-        { role: "OH", position: 6, start: { x: 50, y: 75 }, moves: [] },
+        { role: "S", position: 2, start: SPOT.netMiddle },
+        { role: "OH", position: 3, start: SPOT.netRight },
+        { role: "MB", position: 4, start: SPOT.netLeft },
+        { role: "S", position: 5, start: SPOT.backLeft },
+        { role: "OH", position: 6, start: SPOT.backMiddle },
       ],
-      ball: {
-        start: { x: 80, y: 105 },
-        moves: [
-          { to: { x: 50, y: -50 }, at: 1000, duration: 1000 },
-        ],
-      },
-    },
-    {
+      ball: [
+        { action: "serve", at: BEAT.serve, by: 1 },
+        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
+      ],
+    }),
+    defineScene({
       id: "m-auf-1-receive",
       title: "M auf 1 - Annahme",
       group: "M auf 1",
       phase: "receive",
       players: [
         {
-          role: "L", position: 1, start: { x: 80, y: 75 },
+          role: "L", position: 1, start: SPOT.receiveRight,
           moves: [
-            { to: { x: 80, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 55, y: 80 }, at: 3200, duration: 800 },
-            { to: { x: 80, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverDeep, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "S", position: 2, start: { x: 95, y: 10 },
           moves: [
-            { to: { x: 65, y: 15 }, at: 1000, duration: 1000 },
-            { to: { x: 40, y: 10 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.setterTarget, at: BEAT.serve, pace: "jog" },
+            { to: SPOT.coverLeftNet, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.netMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
           role: "OH", position: 3, start: { x: 90, y: 33 },
           moves: [
-            { to: { x: 95, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 90, y: 5 }, at: 3000, duration: 1000 },
-            { to: { x: 75, y: 20 }, at: 3500, duration: 600 },
-            { to: { x: 80, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachRight, at: BEAT.serve, pace: "walk" },
+            { to: { x: 90, y: 10 }, at: BEAT.set, pace: "sprint", kind: "approach" },
+            { to: SPOT.coverRightNet, at: BEAT.set + 900, pace: "sprint", kind: "cover" },
+            { to: SPOT.netRight, at: BEAT.land + 100, pace: "run", kind: "return" },
           ],
         },
         {
           role: "MB", position: 4, start: { x: 5, y: 33 },
           moves: [
-            { to: { x: 5, y: 40 }, at: 1000, duration: 1000 },
-            { to: { x: 10, y: 10 }, at: 3000, duration: 1000 },
-            { to: { x: 20, y: 5 }, at: 4200, duration: 800 },
+            { to: SPOT.approachLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.attackLeft, arrive: BEAT.attack, pace: "run", kind: "approach" },
+            { to: SPOT.netLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "S", position: 5, start: { x: 20, y: 75 },
+          role: "S", position: 5, start: SPOT.receiveLeft,
           moves: [
-            { to: { x: 20, y: 70 }, at: 1000, duration: 500 },
-            { to: { x: 10, y: 40 }, at: 3200, duration: 800 },
-            { to: { x: 20, y: 70 }, at: 4200, duration: 800 },
+            { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
+            { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "OH", position: 6, start: { x: 50, y: 80 },
+          role: "OH", position: 6, start: SPOT.receiveMiddle,
           moves: [
-            { to: { x: 50, y: 75 }, at: 1000, duration: 500 },
-            { to: { x: 50, y: 55 }, at: 2500, duration: 500 },
-            { to: { x: 35, y: 35 }, at: 3200, duration: 800 },
-            { to: { x: 50, y: 75 }, at: 4200, duration: 800 },
+            { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
+            { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
+            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
       ],
-      ball: {
-        start: { x: 50, y: -20 },
-        moves: [
-          { to: { x: 50, y: 70 }, at: 1000, duration: 1000 },
-          { to: { x: 60, y: 15 }, at: 2000, duration: 1000 },
-          { to: { x: 10, y: 5 }, at: 3000, duration: 1000 },
-          { to: { x: 10, y: -100 }, at: 4000, duration: 1000 },
-        ],
-      },
-    },
+      ball: [
+        { action: "serve", at: BEAT.serve, point: SPOT.opponentServe },
+        { action: "pass", at: BEAT.pass, by: 6 },
+        { action: "set", at: BEAT.set, by: 2 },
+        { action: "attack", at: BEAT.attack, by: 4 },
+        { action: "land", at: BEAT.land, point: LANDING.attack },
+      ],
+    }),
   ],
 });

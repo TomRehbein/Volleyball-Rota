@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { PlayerTrack, Point, Role, Scene, Track } from "../../model/types";
 import { ROLES } from "../../model/roles";
 import { positionAt, trackDuration } from "../../engine/positionAt";
+import { ballAt } from "../../engine/ball";
 import type { Timeline } from "../../engine/useTimeline";
 import "./Court.css";
 
@@ -42,20 +43,22 @@ const focusClass = (base: string, focusRole: Role | undefined, role: Role): stri
 export const Court = ({ scene, timeline, focusRole, showPaths = false }: CourtProps) => {
   const tokenRefs = useRef<(SVGGElement | null)[]>([]);
   const { getTime, subscribe } = timeline;
+  const ballIndex = scene.players.length;
   const paths = useMemo(() => (showPaths ? scene.players.map(pathPoints) : []), [scene, showPaths]);
 
   useEffect(() => {
-    const tracks: readonly Track[] = scene.ball ? [...scene.players, scene.ball] : scene.players;
     const apply = (t: number): void => {
-      tracks.forEach((track, i) => {
+      scene.players.forEach((track, i) => {
         tokenRefs.current[i]?.setAttribute("transform", translate(positionAt(track, t)));
       });
+      const ball = tokenRefs.current[ballIndex];
+      const state = scene.contacts && ballAt(scene.contacts, t);
+      ball?.setAttribute("visibility", state ? "visible" : "hidden");
+      if (state) ball?.setAttribute("transform", translate({ x: state.ground.x, y: state.ground.y - state.height * 2.5 }));
     };
     apply(getTime());
     return subscribe(apply);
-  }, [scene, getTime, subscribe]);
-
-  const ballIndex = scene.players.length;
+  }, [scene, getTime, subscribe, ballIndex]);
 
   return (
     <svg
@@ -97,13 +100,13 @@ export const Court = ({ scene, timeline, focusRole, showPaths = false }: CourtPr
         </g>
       ))}
 
-      {scene.ball && (
+      {scene.contacts && (
         <g
           ref={(el) => {
             tokenRefs.current[ballIndex] = el;
           }}
           className="court__token"
-          transform={translate(positionAt(scene.ball, 0))}
+          visibility="hidden"
         >
           <circle className="court__ball" r={BALL_RADIUS} />
         </g>

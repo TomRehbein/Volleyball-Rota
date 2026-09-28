@@ -13,28 +13,61 @@ export type Role = "S" | "OH" | "MB" | "OPP" | "L";
 /** Court position 1–6 (1 = right back, rotating counter-clockwise to 6 = middle back). */
 export type CourtPosition = 1 | 2 | 3 | 4 | 5 | 6;
 
+/** Top speed of a move, see `PACE_SPEED`. */
+export type Pace = "walk" | "jog" | "run" | "sprint";
+
+/** Speed profile: `smooth` accelerates and stops, `in` ends at full speed (e.g. into a jump), `out` starts at full speed. */
+export type Ease = "smooth" | "in" | "out" | "linear";
+
+/** What a move is for; drives the line style of the drawn path. */
+export type MoveKind = "move" | "approach" | "cover" | "return";
+
 export interface Move {
   to: Point;
-  /** Optional quadratic Bézier control point for a curved path. */
-  via?: Point;
+  /** Waypoints the curve passes through on the way to `to`. */
+  via?: readonly Point[];
   /** Start time in ms, relative to scene start. */
   at: number;
   /** Duration in ms. */
   duration: number;
+  /** Defaults to `smooth`. */
+  ease?: Ease;
+  /** Defaults to `move`. */
+  kind?: MoveKind;
 }
 
 export interface Track {
   start: Point;
-  moves: Move[];
+  moves: readonly Move[];
+}
+
+export interface PositionChange {
+  at: number;
+  /** Undefined while the player is off court (bench). */
+  position?: CourtPosition;
 }
 
 export interface PlayerTrack extends Track {
   role: Role;
-  /** Court position at scene start; omitted for off-court players (e.g. libero in a full-rotation scene). */
+  /** Court position at scene start; omitted when it changes during the scene (see `positions`). */
   position?: CourtPosition;
+  /** Court position over time, e.g. in a full-rotation scene. */
+  positions?: readonly PositionChange[];
 }
 
-export type Phase = "serve" | "receive" | "rotation";
+export type BallAction = "serve" | "pass" | "set" | "attack" | "dig" | "block" | "land";
+
+/** A ball touch. The ball flies in a straight line (plus height arc) from one contact to the next. */
+export interface Contact {
+  at: number;
+  action: BallAction;
+  /** Ground position of the ball at the contact. */
+  point: Point;
+  /** Index into `scene.players`; undefined for the opponent or the floor. */
+  player?: number;
+}
+
+export type Phase = "serve" | "receive" | "defense" | "rotation";
 
 export interface Scene {
   /** URL-safe, unique within its system, e.g. "s1-serve". */
@@ -44,7 +77,8 @@ export interface Scene {
   group: string;
   phase: Phase;
   players: PlayerTrack[];
-  ball?: Track;
+  /** Ball contacts in chronological order; the last one should be `land`. */
+  contacts?: readonly Contact[];
 }
 
 export interface GameSystem {

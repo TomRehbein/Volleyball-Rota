@@ -70,7 +70,6 @@ export const Ball = ({ contacts, timeline }: BallProps) => {
       <ellipse ref={shadowRef} className="court__ball-shadow" rx={BALL_RADIUS} ry={BALL_RADIUS * 0.6} visibility="hidden" />
       <g ref={ballRef} className="court__ball" visibility="hidden">
         <circle r={BALL_RADIUS} />
-        <path d={`M${-BALL_RADIUS} 0 Q0 -1.3 ${BALL_RADIUS} 0 M0 ${-BALL_RADIUS} Q1.3 0 0 ${BALL_RADIUS}`} />
       </g>
     </g>
   );

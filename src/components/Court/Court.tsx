@@ -2,7 +2,6 @@ import type { Role, Scene } from "../../model/types";
 import type { FrameSource } from "../../engine/useFrame";
 import { CourtFloor } from "./CourtFloor";
 import { OverlapOverlay } from "./OverlapOverlay";
-import { Ghosts } from "./Ghosts";
 import { PlayerPaths } from "./PlayerPaths";
 import { Trails } from "./Trails";
 import { Tokens } from "./Tokens";
@@ -13,7 +12,7 @@ import "./Court.css";
 export interface CourtView {
   /** Highlights this role (token + path) and dims everyone else. */
   focusRole?: Role;
-  /** Draws every move as a curve with arrow head, plus start/end markers. */
+  /** Draws each move as a curve with arrow head shortly before and while it is run. */
   showPaths?: boolean;
   /** Overlays the six court zones. */
   showZones?: boolean;
@@ -28,7 +27,6 @@ interface CourtProps extends CourtView {
 
 export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones = false, showOverlap = false }: CourtProps) => {
   const hasLibero = scene.players.some((p) => p.role === "L");
-  const hasGhosts = showPaths && scene.phase !== "rotation";
 
   return (
     <svg
@@ -39,7 +37,6 @@ export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones
     >
       <CourtFloor showZones={showZones} showSubstitutionZone={hasLibero} />
       {showOverlap && <OverlapOverlay scene={scene} timeline={timeline} />}
-      {hasGhosts && <Ghosts scene={scene} focusRole={focusRole} />}
       {showPaths ? (
         <PlayerPaths scene={scene} timeline={timeline} focusRole={focusRole} />
       ) : (

@@ -8,11 +8,11 @@ Bedienung:
 - Touch: Wischen auf dem Feld wechselt die Szene.
 - Über dem Feld steht, was gerade passiert (z. B. „Annahme“, „S auf 6 - Aufschlag · Zuspiel“). Striche auf der Zeitleiste markieren die Ballkontakte.
 - Ansicht (Chips unter der Steuerleiste, pro Gerät gespeichert):
-  - **Laufwege**: Wege als Kurven mit Pfeil. Linienart = Zweck: durchgezogen = Laufweg, dick = Anlauf, gestrichelt = Sicherung, gepunktet = Rückweg. Der noch kommende Teil ist kräftig, der gelaufene blass. Gestrichelte Kreise zeigen die Startposition mit Positionsnummer, volle Kreise das Ziel.
+  - **Laufwege**: Jeder Weg erscheint kurz bevor er gelaufen wird (blass) und verschwindet hinter dem Spieler, sobald er gelaufen ist. Linienart = Zweck: durchgezogen = Laufweg, dick = Anlauf, gestrichelt = Sicherung, gepunktet = Rückweg.
   - **Zonen**: Raster der Positionen 1–6.
   - **Überlappung**: Rund um jeden Aufschlag Linien zwischen den Nachbarn, die in Reihenfolge stehen müssen (grün = ok, rot = Überlappung). Gilt nur für die annehmende Mannschaft.
   - **Lernmodus**: Hält an jedem Ballkontakt an, davor Zeitlupe. „Abspielen“ läuft bis zum nächsten Kontakt.
-- Spieler: Buchstabe = Rolle, Badge = Position (in der vollen Rotation live), gestrichelter Innenring = Hinterfeld, Keil = Blickrichtung zum Ball. Auf der Bank (Wechselzone links) blass.
+- Spieler: Buchstabe = Rolle, kleine Zahl = Position (in der vollen Rotation live), gestrichelter Innenring = Hinterfeld. Auf der Bank (Wechselzone links) blass.
 - Rolle hervorheben: Rolle in der Legende antippen. Andere Spieler werden abgeblendet, ihre Laufwege bleiben als dünne Andeutung. Die Auswahl steht in der URL (`?rolle=OH`) und lässt sich teilen.
 - Farben: Okabe-Ito (farbenblind-tauglich), Hell-/Dunkel-Modus folgt dem System.
 - Offline: Die App ist eine PWA („Zum Home-Bildschirm“) und funktioniert nach dem ersten Aufruf ohne Netz.

@@ -27,11 +27,10 @@ interface MoveRefs {
   arrow: SVGPolygonElement | null;
 }
 
-type Stage = "before" | "active" | "after";
+type Stage = "hidden" | "upcoming" | "active";
 
-/** In long generated scenes only moves near the current time are drawn, otherwise the court drowns in lines. */
-const WINDOW_BEFORE_MS = 2500;
-const WINDOW_AFTER_MS = 1200;
+/** A path appears this long before its move starts and disappears once the move is done. */
+const LOOKAHEAD_MS = 1500;
 
 const ARROW_SIZE = { move: 1.3, approach: 1.7, cover: 1.2, return: 1.1 } as const;
 
@@ -51,40 +50,38 @@ const drawMoves = (scene: Scene): DrawnMove[] =>
   );
 
 /**
- * Movement paths as real curves with an arrow head. The part still ahead is drawn strong, the part already run faint,
- * so paused frames read as "from here to there". Line style encodes the kind of move.
+ * Movement paths as curves with an arrow head, only for moves that are about to start or running – the part already
+ * run disappears. Keeps the court readable; line style encodes the kind of move.
  */
 export const PlayerPaths = ({ scene, timeline, focusRole }: PlayerPathsProps) => {
   const moves = useMemo(() => drawMoves(scene), [scene]);
   const refs = useRef<MoveRefs[]>([]);
   /** Last painted stage per move, so finished and upcoming paths are only touched when they change. */
   const stages = useMemo(() => new Array<Stage | undefined>(moves.length), [moves]);
-  const windowed = scene.phase === "rotation";
 
   const paint = useCallback(
     (t: number) => {
       moves.forEach(({ move, d }, i) => {
         const ref = refs.current[i];
-        if (!ref?.ahead) return;
-        if (windowed) {
-          const visible = t >= move.at - WINDOW_BEFORE_MS && t <= move.end + WINDOW_AFTER_MS;
-          ref.group?.setAttribute("visibility", visible ? "visible" : "hidden");
-          if (!visible) return;
-        }
-        const stage: Stage = t < move.at ? "before" : t < move.end ? "active" : "after";
+        if (!ref?.group || !ref.ahead) return;
+        const stage: Stage =
+          t < move.at - LOOKAHEAD_MS || t >= move.end ? "hidden" : t < move.at ? "upcoming" : "active";
         if (stage === "active") {
           const from = distanceAlong(move, t);
           ref.ahead.setAttribute("d", subPathData(move.path, from, move.path.length));
           ref.ahead.style.strokeDashoffset = from.toFixed(2);
-        } else if (stages[i] !== stage) {
-          ref.ahead.setAttribute("d", stage === "before" ? d : "");
+        } else if (stages[i] !== stage && stage === "upcoming") {
+          ref.ahead.setAttribute("d", d);
           ref.ahead.style.strokeDashoffset = "0";
         }
-        if (stages[i] !== stage) ref.arrow?.classList.toggle("court__arrow--done", stage === "after");
+        if (stages[i] !== stage) {
+          ref.group.setAttribute("visibility", stage === "hidden" ? "hidden" : "visible");
+          ref.group.classList.toggle("court__path--upcoming", stage === "upcoming");
+        }
         stages[i] = stage;
       });
     },
-    [moves, stages, windowed],
+    [moves, stages],
   );
   useFrame(timeline, paint);
 
@@ -99,10 +96,10 @@ export const PlayerPaths = ({ scene, timeline, focusRole }: PlayerPathsProps) =>
           <g
             key={i}
             ref={setRef("group")}
+            visibility="hidden"
             className={`${focusClass("court__path", focusRole, role)} court__path--${move.kind}`}
             stroke={color}
           >
-            <path className="court__path-run" d={d} />
             <path ref={setRef("ahead")} className="court__path-ahead" d={d} />
             {arrow && <polygon ref={setRef("arrow")} className="court__arrow" points={arrow} fill={color} />}
           </g>

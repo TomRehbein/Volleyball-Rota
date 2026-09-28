@@ -14,19 +14,10 @@ import type {
 import { groupScenes } from "../model/scenes";
 import { positionAt, sceneDuration, trackDuration } from "../engine/positionAt";
 import { resolveMove } from "./defineScene";
+import { ZONE_CENTER } from "../model/rules";
 
 /** Off-court spot for the libero or the player the libero replaces: in the substitution zone next to the left sideline. */
-export const BENCH: Point = { x: -7, y: 62 };
-
-/** Centre of each court zone; the rotation moves every player one zone clockwise along this ring. */
-export const ZONE_CENTER: Record<CourtPosition, Point> = {
-  1: { x: 83, y: 83 },
-  2: { x: 83, y: 17 },
-  3: { x: 50, y: 17 },
-  4: { x: 17, y: 17 },
-  5: { x: 17, y: 83 },
-  6: { x: 50, y: 83 },
-};
+export const BENCH: Point = { x: -6, y: 62 };
 
 /** Walking from the end of one scene into the formation of the next. */
 const TRANSITION_MS = 2000;

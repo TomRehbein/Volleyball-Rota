@@ -7,10 +7,11 @@ export interface RoleStyle {
   textColor: string;
 }
 
+/** Okabe-Ito colours: distinguishable with every common colour vision deficiency; the letter is the second cue. */
 export const ROLES: Record<Role, RoleStyle> = {
-  S: { label: "S", name: "Zuspiel", color: "#dc2626", textColor: "#ffffff" },
-  OH: { label: "A", name: "Außenangriff", color: "#2563eb", textColor: "#ffffff" },
-  MB: { label: "M", name: "Mitte", color: "#16a34a", textColor: "#ffffff" },
-  OPP: { label: "D", name: "Diagonal", color: "#ea580c", textColor: "#ffffff" },
-  L: { label: "L", name: "Libero", color: "#111827", textColor: "#ffffff" },
+  S: { label: "S", name: "Zuspiel", color: "#d55e00", textColor: "#111827" },
+  OH: { label: "A", name: "Außenangriff", color: "#56b4e9", textColor: "#111827" },
+  MB: { label: "M", name: "Mitte", color: "#009e73", textColor: "#111827" },
+  OPP: { label: "D", name: "Diagonal", color: "#cc79a7", textColor: "#111827" },
+  L: { label: "L", name: "Libero", color: "#f0e442", textColor: "#111827" },
 };

@@ -1,5 +1,15 @@
 import type { CourtPosition, PlayerTrack, Point } from "./types";
 
+/** Centre of each court zone; the rotation moves every player one zone clockwise along this ring. */
+export const ZONE_CENTER: Record<CourtPosition, Point> = {
+  1: { x: 83, y: 83 },
+  2: { x: 83, y: 17 },
+  3: { x: 50, y: 17 },
+  4: { x: 17, y: 17 },
+  5: { x: 17, y: 83 },
+  6: { x: 50, y: 83 },
+};
+
 /**
  * Neighbours that must keep their order at the moment of the serve (receiving team only):
  * front-row players in front of their back-row partner, and left before right within a row.

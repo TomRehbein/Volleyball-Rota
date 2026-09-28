@@ -21,7 +21,7 @@ export const RoleLegend = ({ roles, focusRole, onFocusRole }: RoleLegendProps) =
               aria-pressed={pressed}
               onClick={() => onFocusRole(pressed ? undefined : role)}
             >
-              <span className="role-legend__dot" style={{ background: ROLES[role].color }} aria-hidden="true">
+              <span className="role-legend__dot" style={{ background: ROLES[role].color, color: ROLES[role].textColor }} aria-hidden="true">
                 {ROLES[role].label}
               </span>
               {ROLES[role].name}

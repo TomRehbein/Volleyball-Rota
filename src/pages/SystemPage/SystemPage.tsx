@@ -17,7 +17,8 @@ import { useSceneKeyboard } from "./useSceneKeyboard";
 import { useDocumentTitle } from "./useDocumentTitle";
 import { useFocusRole } from "./useFocusRole";
 import { useSwipe } from "./useSwipe";
-import { useShowPaths } from "./useShowPaths";
+import { useViewOptions } from "./useViewOptions";
+import { ViewToggles } from "../../components/ViewToggles/ViewToggles";
 import "./SystemPage.css";
 
 interface SystemPageProps {
@@ -34,7 +35,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
   const navigate = useNavigate();
   const courtRef = useRef<HTMLDivElement>(null);
   const [role, setRole] = useFocusRole();
-  const [showPaths, toggleShowPaths] = useShowPaths();
+  const [view, toggleView] = useViewOptions();
   const roles = rolesIn(scene);
   const focusRole = role && roles.includes(role) ? role : undefined;
 
@@ -65,29 +66,17 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
             {scene.title}
           </h2>
           <div ref={courtRef} className="system-page__court">
-            <Court scene={scene} timeline={timeline} focusRole={focusRole} showPaths={showPaths} />
+            <Court
+              scene={scene}
+              timeline={timeline}
+              focusRole={focusRole}
+              showPaths={view.paths}
+              showZones={view.zones}
+              showOverlap={view.overlap}
+            />
           </div>
-          <PlaybackControls timeline={timeline}>
-            <button
-              type="button"
-              className="playback__button playback__toggle"
-              onClick={toggleShowPaths}
-              aria-pressed={showPaths}
-              aria-label="Laufwege anzeigen"
-              title="Laufwege anzeigen"
-            >
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                <path
-                  d="M4 19c5 0 4-7 8-7s3-7 8-7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                  strokeDasharray="3 3.5"
-                />
-              </svg>
-            </button>
-          </PlaybackControls>
+          <PlaybackControls timeline={timeline} />
+          <ViewToggles options={view} onToggle={toggleView} />
           <SceneSwitcher system={system} scene={scene} role={role} />
           <ScenePager prevPath={prevPath} nextPath={nextPath} />
         </section>

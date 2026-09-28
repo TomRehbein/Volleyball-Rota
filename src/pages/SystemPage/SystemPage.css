@@ -131,6 +131,7 @@
   .court {
     width: auto;
     height: calc(100dvh - 4.5rem);
+    max-height: none;
   }
 
   .system-page .scene-switcher {

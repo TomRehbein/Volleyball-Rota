@@ -11,8 +11,8 @@
   padding: 0 0.75rem;
   border: none;
   border-radius: 0.375rem;
-  background: #6b6b6b;
-  color: #fff;
+  background: var(--color-button);
+  color: var(--color-button-text);
   font-size: 1.125rem;
   font-weight: 600;
   cursor: pointer;
@@ -20,7 +20,8 @@
 }
 
 .playback__button--primary {
-  background: #3b82f6;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .playback__speed {
@@ -33,7 +34,7 @@
   flex: 1;
   min-width: 0;
   height: 44px;
-  accent-color: #3b82f6;
+  accent-color: var(--color-accent);
 }
 
 .playback__toggle {
@@ -43,6 +44,6 @@
 }
 
 .playback__toggle[aria-pressed="true"] {
-  background: #fff;
-  color: #1f2430;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }

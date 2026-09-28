@@ -1,75 +1,332 @@
 .court {
+  --court-free: #252a35;
+  --court-floor: #3a4356;
+  --court-floor-opponent: #323a4b;
+  --court-line: #e8ecf2;
+  --court-net: #0d1017;
+  --court-zone: rgb(232 236 242 / 0.14);
+  --court-ink: #0d1017;
+  --court-ghost-fill: rgb(255 255 255 / 0.06);
+  --court-ok: #4ade80;
+  --court-fault: #f87171;
+
   display: block;
   width: 100%;
   height: auto;
+  max-height: calc(100dvh - 11rem);
   margin: 0 auto;
+  border-radius: var(--radius);
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
 }
 
+@media (prefers-color-scheme: light) {
+  .court {
+    --court-free: #cfd8e3;
+    --court-floor: #e8d9bd;
+    --court-floor-opponent: #dccdb1;
+    --court-line: #ffffff;
+    --court-net: #1f2430;
+    --court-zone: rgb(31 36 48 / 0.16);
+    --court-ghost-fill: rgb(31 36 48 / 0.05);
+    --court-ok: #15803d;
+    --court-fault: #dc2626;
+  }
+}
+
+/* Floor */
+
 .court__free-zone {
-  fill: bisque;
+  fill: var(--court-free);
 }
 
 .court__field {
-  fill: #b47d49;
-  stroke: #000;
-  stroke-width: 0.8;
+  fill: var(--court-floor);
 }
 
-.court__attack-line {
-  stroke: #fff;
-  stroke-width: 0.5;
+.court__field--opponent {
+  fill: var(--court-floor-opponent);
+}
+
+.court__lines {
+  fill: none;
+  stroke: var(--court-line);
+  stroke-width: 0.6;
+}
+
+.court__lines--dashed {
+  stroke-dasharray: 1.6 1.8;
 }
 
 .court__net {
-  stroke: #1f2430;
+  stroke: var(--court-net);
   stroke-width: 1.6;
   stroke-linecap: round;
 }
 
-.court__path {
-  fill: none;
-  stroke-width: 0.7;
-  stroke-dasharray: 1.8 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.45;
+.court__post {
+  fill: var(--court-net);
 }
 
-.court__path--focused {
-  stroke-width: 1.1;
+.court__antenna {
+  fill: #ef4444;
+  stroke: #fff;
+  stroke-width: 0.3;
+}
+
+.court__zones line {
+  stroke: var(--court-zone);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2;
+}
+
+.court__zones text {
+  fill: var(--court-zone);
+  font: 700 14px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__substitution line {
+  stroke: var(--court-line);
+  stroke-width: 0.5;
+  stroke-dasharray: 1 1.5;
+  opacity: 0.6;
+}
+
+.court__substitution text {
+  fill: var(--court-line);
+  opacity: 0.55;
+  font: 600 3px system-ui, sans-serif;
+  letter-spacing: 0.1px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Paths */
+
+.court__path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.court__path-run {
+  stroke-width: 0.7;
+  opacity: 0.22;
+}
+
+.court__path-ahead {
+  stroke-width: 0.9;
   opacity: 0.95;
 }
 
-.court__path--dimmed {
+.court__path--approach .court__path-ahead {
+  stroke-width: 1.5;
+}
+
+.court__path--cover .court__path-run,
+.court__path--cover .court__path-ahead {
+  stroke-dasharray: 2 1.4;
+}
+
+.court__path--return .court__path-run,
+.court__path--return .court__path-ahead {
+  stroke-width: 0.6;
+  stroke-dasharray: 0.2 1.5;
+}
+
+.court__path--return .court__path-ahead {
+  opacity: 0.7;
+}
+
+.court__arrow {
+  stroke: none;
+  opacity: 0.95;
+}
+
+.court__arrow--done {
+  opacity: 0.25;
+}
+
+.court__path--dimmed .court__path-run {
+  opacity: 0.12;
+  stroke-width: 0.5;
+}
+
+.court__path--dimmed .court__path-ahead,
+.court__path--dimmed .court__arrow {
+  opacity: 0.18;
+  stroke-width: 0.5;
+}
+
+.court__path--focused .court__path-ahead {
+  stroke-width: 1.3;
+}
+
+.court__path--focused.court__path--approach .court__path-ahead {
+  stroke-width: 1.9;
+}
+
+.court__trail {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+
+.court__trail--dimmed {
   display: none;
 }
 
-.court__token circle {
-  filter: drop-shadow(0 0.4px 0.6px rgb(0 0 0 / 0.35));
+/* Start/end markers */
+
+.court__ghost circle {
+  fill: var(--court-ghost-fill);
+  stroke-width: 0.6;
 }
 
-.court__token--focused circle {
+.court__ghost-start circle {
+  stroke-dasharray: 1.2 1;
+  opacity: 0.8;
+}
+
+.court__ghost-end circle {
+  opacity: 0.55;
+}
+
+.court__ghost text {
+  fill: var(--court-line);
+  opacity: 0.75;
+  font: 700 4px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__ghost--dimmed {
+  display: none;
+}
+
+/* Players */
+
+.court__token-body {
+  stroke: var(--court-ink);
+  stroke-width: 0.6;
+  filter: drop-shadow(0 0.5px 0.6px rgb(0 0 0 / 0.4));
+}
+
+.court__token-ring {
+  fill: none;
+  stroke: none;
+}
+
+.court__token--back-row .court__token-ring {
+  stroke: rgb(17 24 39 / 0.55);
+  stroke-width: 0.5;
+  stroke-dasharray: 0.9 0.7;
+}
+
+.court__token-label {
+  font: 800 5px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__facing path {
+  stroke: var(--court-ink);
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+}
+
+.court__badge circle {
+  fill: var(--court-ink);
+  stroke: #fff;
+  stroke-width: 0.35;
+}
+
+.court__badge text {
+  fill: #fff;
+  font: 700 3px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__token {
+  transition: opacity 200ms;
+}
+
+.court__token--focused .court__token-body {
   stroke: #fff;
   stroke-width: 1;
 }
 
 .court__token--dimmed {
-  opacity: 0.3;
+  opacity: 0.35;
 }
 
-.court__token text {
-  font-family: system-ui, sans-serif;
-  font-size: 4px;
-  font-weight: 700;
-  text-anchor: middle;
-  dominant-baseline: central;
+.court__token--benched {
+  opacity: 0.45;
 }
 
-.court__ball {
+/* Ball */
+
+.court__ball-shadow {
+  fill: #000;
+}
+
+.court__ball circle {
   fill: #fff;
   stroke: #1f2430;
+  stroke-width: 0.45;
+}
+
+.court__ball path {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 0.35;
+}
+
+.court__pulse {
+  fill: none;
+  stroke: #fff;
   stroke-width: 0.6;
+}
+
+/* Rotation-order check */
+
+.court__overlap-line {
+  stroke: var(--court-ok);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+
+.court__overlap-line--left-right {
+  stroke-dasharray: 1.5 1.2;
+}
+
+.court__overlap-line--fault {
+  stroke: var(--court-fault);
+  stroke-width: 1.1;
+}
+
+.court__overlap-label {
+  fill: var(--court-ok);
+  font: 700 4px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--court-free);
+  stroke-width: 1.2px;
+}
+
+.court__overlap-label--fault {
+  fill: var(--court-fault);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court__token {
+    transition: none;
+  }
 }

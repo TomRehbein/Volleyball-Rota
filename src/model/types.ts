@@ -69,6 +69,12 @@ export interface Contact {
 
 export type Phase = "serve" | "receive" | "defense" | "rotation";
 
+/** A labelled section of a long scene, e.g. one rally inside the full rotation. */
+export interface Chapter {
+  at: number;
+  label: string;
+}
+
 export interface Scene {
   /** URL-safe, unique within its system, e.g. "s1-serve". */
   id: string;
@@ -79,6 +85,7 @@ export interface Scene {
   players: PlayerTrack[];
   /** Ball contacts in chronological order; the last one should be `land`. */
   contacts?: readonly Contact[];
+  chapters?: readonly Chapter[];
 }
 
 export interface GameSystem {

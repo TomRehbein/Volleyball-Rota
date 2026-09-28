@@ -10,6 +10,7 @@ const TOGGLES: readonly { option: ViewOption; label: string; hint: string }[] = 
   { option: "paths", label: "Laufwege", hint: "Laufwege mit Pfeilen, Start- und Zielpunkten" },
   { option: "zones", label: "Zonen", hint: "Die sechs Positionen als Raster" },
   { option: "overlap", label: "Überlappung", hint: "Rotationsordnung beim Aufschlag prüfen" },
+  { option: "learn", label: "Lernmodus", hint: "Hält an jedem Ballkontakt an, Zeitlupe davor" },
 ];
 
 export const ViewToggles = ({ options, onToggle }: ViewTogglesProps) => (

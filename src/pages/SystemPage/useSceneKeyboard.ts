@@ -5,7 +5,11 @@ interface SceneKeyboardOptions {
   prevPath?: string;
   nextPath?: string;
   togglePlayback: () => void;
+  /** Frame stepping with `,` (back) and `.` (forward). */
+  step: (ms: number) => void;
 }
+
+const STEP_MS = 100;
 
 const TEXT_CONTROLS = new Set(["INPUT", "SELECT", "TEXTAREA"]);
 
@@ -15,7 +19,7 @@ const handlesKeyItself = (target: EventTarget | null, key: string): boolean => {
   return key === " " && target.tagName === "BUTTON";
 };
 
-export const useSceneKeyboard = ({ prevPath, nextPath, togglePlayback }: SceneKeyboardOptions): void => {
+export const useSceneKeyboard = ({ prevPath, nextPath, togglePlayback, step }: SceneKeyboardOptions): void => {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,7 +34,11 @@ export const useSceneKeyboard = ({ prevPath, nextPath, togglePlayback }: SceneKe
             ? () => navigate(nextPath)
             : event.key === " "
               ? togglePlayback
-              : undefined;
+              : event.key === ","
+                ? () => step(-STEP_MS)
+                : event.key === "."
+                  ? () => step(STEP_MS)
+                  : undefined;
       if (!action) return;
       event.preventDefault();
       action();
@@ -38,5 +46,5 @@ export const useSceneKeyboard = ({ prevPath, nextPath, togglePlayback }: SceneKe
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [prevPath, nextPath, togglePlayback, navigate]);
+  }, [prevPath, nextPath, togglePlayback, step, navigate]);
 };

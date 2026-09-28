@@ -1,4 +1,5 @@
 import type {
+  Chapter,
   Contact,
   CourtPosition,
   GameSystem,
@@ -147,6 +148,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
     everyone.findIndex((player) => player.trackIn(step) === scenePlayer);
 
   const contacts: Contact[] = [];
+  const chapters: Chapter[] = [];
 
   const enter = (step: RotationStep, previous: RotationStep | undefined): void => {
     const end = step.offset;
@@ -154,6 +156,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
     if (previous && previous.turns !== step.turns) {
       // Rotate: everyone on court goes back to their zone, then all move one zone clockwise together.
       const start = end - ROTATE_TRANSITION_MS;
+      chapters.push({ at: start, label: "Rotation" });
       for (const player of everyone) {
         const position = player.trackIn(previous).position;
         if (position === undefined) continue;
@@ -172,6 +175,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
 
   steps.forEach((step, i) => {
     if (i > 0) enter(step, steps[i - 1]);
+    chapters.push({ at: step.offset, label: step.scene.title });
     for (const player of everyone) play(player.track, player.trackIn(step), step.offset);
     for (const contact of step.scene.contacts ?? []) {
       const scenePlayer = contact.player === undefined ? undefined : step.scene.players[contact.player];
@@ -203,6 +207,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
       positions: track.positions,
     })),
     contacts,
+    chapters,
   };
 };
 

@@ -10,6 +10,10 @@ export interface TimelineOptions {
   loop?: boolean;
   /** Changing this value resets the timeline to 0 (and autoplays again if enabled), e.g. the scene id. */
   resetKey?: string;
+  /** Playback pauses when it reaches one of these times (learning mode). */
+  stops?: readonly number[];
+  /** Playback slows down shortly before and after these times (learning mode). */
+  slowMotion?: readonly number[];
 }
 
 export interface Timeline {
@@ -24,15 +28,32 @@ export interface Timeline {
   pause: () => void;
   toggle: () => void;
   seek: (ms: number) => void;
+  /** Pauses and moves by `ms` (negative = back). */
+  step: (ms: number) => void;
   restart: () => void;
   setSpeed: (speed: Speed) => void;
 }
+
+/** Slow motion window around a time and its speed factor. */
+const SLOW_BEFORE_MS = 450;
+const SLOW_AFTER_MS = 150;
+const SLOW_FACTOR = 0.3;
+
+const NONE: readonly number[] = [];
+
+/** Playback speed factor at t: slower shortly before and after each of `times`. */
+export const slowFactor = (times: readonly number[], t: number): number =>
+  times.some((c) => t >= c - SLOW_BEFORE_MS && t <= c + SLOW_AFTER_MS) ? SLOW_FACTOR : 1;
+
+/** The first stop crossed when advancing from `current` to `next`; resuming from a stop does not stop there again. */
+export const crossedStop = (stops: readonly number[], current: number, next: number): number | undefined =>
+  stops.find((s) => current < s && s <= next);
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const useTimeline = (duration: number, options: TimelineOptions = {}): Timeline => {
-  const { autoplay = false, loop = false, resetKey } = options;
+  const { autoplay = false, loop = false, resetKey, stops = NONE, slowMotion = NONE } = options;
   const shouldAutoplay = autoplay && !prefersReducedMotion();
 
   const timeRef = useRef(0);
@@ -58,6 +79,14 @@ export const useTimeline = (duration: number, options: TimelineOptions = {}): Ti
   const pause = useCallback(() => setPlaying(false), []);
 
   const toggle = useCallback(() => (playing ? pause() : play()), [playing, pause, play]);
+
+  const step = useCallback(
+    (ms: number) => {
+      setPlaying(false);
+      seek(timeRef.current + ms);
+    },
+    [seek],
+  );
 
   const restart = useCallback(() => {
     emit(0);
@@ -92,10 +121,15 @@ export const useTimeline = (duration: number, options: TimelineOptions = {}): Ti
     let last: number | undefined;
 
     const tick = (now: number): void => {
-      const delta = last === undefined ? 0 : (now - last) * speed;
+      const current = timeRef.current;
+      const delta = last === undefined ? 0 : (now - last) * speed * slowFactor(slowMotion, current);
       last = now;
-      const next = timeRef.current + delta;
-      if (next < duration) {
+      const next = current + delta;
+      const stop = crossedStop(stops, current, next);
+      if (stop !== undefined && stop < duration) {
+        emit(stop);
+        setPlaying(false);
+      } else if (next < duration) {
         emit(next);
         frame = requestAnimationFrame(tick);
       } else if (loop && duration > 0) {
@@ -109,10 +143,10 @@ export const useTimeline = (duration: number, options: TimelineOptions = {}): Ti
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, speed, duration, loop, emit]);
+  }, [playing, speed, duration, loop, emit, stops, slowMotion]);
 
   return useMemo(
-    () => ({ duration, playing, speed, getTime, subscribe, play, pause, toggle, seek, restart, setSpeed }),
-    [duration, playing, speed, getTime, subscribe, play, pause, toggle, seek, restart],
+    () => ({ duration, playing, speed, getTime, subscribe, play, pause, toggle, seek, step, restart, setSpeed }),
+    [duration, playing, speed, getTime, subscribe, play, pause, toggle, seek, step, restart],
   );
 };

@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useNavigate } from "react-router";
-import type { GameSystem, Role, Scene } from "../../model/types";
+import type { Chapter, GameSystem, Role, Scene } from "../../model/types";
+import { contactLabel } from "../../model/actions";
 import { ROLES } from "../../model/roles";
 import { SYSTEMS } from "../../systems";
 import { sceneDuration } from "../../engine/positionAt";
@@ -12,6 +13,7 @@ import { SystemSelect } from "../../components/SystemSelect/SystemSelect";
 import { SceneNavigator } from "../../components/SceneNavigator/SceneNavigator";
 import { SceneSwitcher } from "../../components/SceneSwitcher/SceneSwitcher";
 import { ScenePager } from "../../components/ScenePager/ScenePager";
+import { SceneCaption } from "../../components/SceneCaption/SceneCaption";
 import { RoleLegend } from "../../components/RoleLegend/RoleLegend";
 import { useSceneKeyboard } from "./useSceneKeyboard";
 import { useDocumentTitle } from "./useDocumentTitle";
@@ -31,6 +33,13 @@ const ROLE_ORDER = Object.keys(ROLES) as Role[];
 const rolesIn = (scene: Scene): Role[] =>
   ROLE_ORDER.filter((role) => scene.players.some((player) => player.role === role));
 
+/** Ball touches worth pausing at (everything but the ball landing). */
+const keyContacts = (scene: Scene): Chapter[] =>
+  (scene.contacts ?? []).filter((c) => c.action !== "land").map((c) => ({ at: c.at, label: contactLabel(c) }));
+
+/** Ticks on the scrubber: chapters in long scenes, ball touches otherwise. */
+const markersOf = (scene: Scene): readonly Chapter[] => scene.chapters ?? keyContacts(scene);
+
 export const SystemPage = ({ system, scene }: SystemPageProps) => {
   const navigate = useNavigate();
   const courtRef = useRef<HTMLDivElement>(null);
@@ -45,8 +54,15 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
   const prevPath = prev && scenePath(system.id, prev.id, role);
   const nextPath = next && scenePath(system.id, next.id, role);
 
-  const timeline = useTimeline(sceneDuration(scene), { autoplay: true, resetKey: `${system.id}/${scene.id}` });
-  useSceneKeyboard({ prevPath, nextPath, togglePlayback: timeline.toggle });
+  const markers = useMemo(() => markersOf(scene), [scene]);
+  const learnTimes = useMemo(() => (view.learn ? keyContacts(scene).map((c) => c.at) : undefined), [scene, view.learn]);
+  const timeline = useTimeline(sceneDuration(scene), {
+    autoplay: true,
+    resetKey: `${system.id}/${scene.id}`,
+    stops: learnTimes,
+    slowMotion: learnTimes,
+  });
+  useSceneKeyboard({ prevPath, nextPath, togglePlayback: timeline.toggle, step: timeline.step });
   useSwipe(courtRef, {
     onSwipeLeft: nextPath ? () => navigate(nextPath) : undefined,
     onSwipeRight: prevPath ? () => navigate(prevPath) : undefined,
@@ -65,6 +81,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
           <h2 id="scene-title" className="system-page__title">
             {scene.title}
           </h2>
+          <SceneCaption scene={scene} timeline={timeline} />
           <div ref={courtRef} className="system-page__court">
             <Court
               scene={scene}
@@ -75,7 +92,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
               showOverlap={view.overlap}
             />
           </div>
-          <PlaybackControls timeline={timeline} />
+          <PlaybackControls timeline={timeline} markers={markers} />
           <ViewToggles options={view} onToggle={toggleView} />
           <SceneSwitcher system={system} scene={scene} role={role} />
           <ScenePager prevPath={prevPath} nextPath={nextPath} />

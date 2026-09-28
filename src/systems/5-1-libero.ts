@@ -2,6 +2,7 @@ import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
 import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
+import { fiveOneDefense } from "./5-1-defense";
 
 export const fiveOneLibero: GameSystem = withFullRotation({
   id: "5-1-libero",
@@ -551,5 +552,6 @@ export const fiveOneLibero: GameSystem = withFullRotation({
         { action: "land", at: BEAT.land, point: LANDING.attack },
       ],
     }),
+    ...fiveOneDefense,
   ],
 });

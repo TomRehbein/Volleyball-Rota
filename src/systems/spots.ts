@@ -42,6 +42,20 @@ export const SPOT = {
   coverDeep: { x: 55, y: 80 },
   coverRightNet: { x: 75, y: 20 },
   coverRight: { x: 80, y: 50 },
+
+  // Block (hands just above the net) and defense ("Mitte hinten": libero deep in the middle)
+  blockLeft: { x: 12, y: 3 },
+  blockMiddleLeft: { x: 21, y: 3 },
+  blockMiddle: { x: 50, y: 3 },
+  blockMiddleRight: { x: 79, y: 3 },
+  blockRight: { x: 88, y: 3 },
+  offBlockerLeft: { x: 15, y: 35 },
+  offBlockerRight: { x: 85, y: 35 },
+  defenseLineLeft: { x: 12, y: 62 },
+  defenseLineRight: { x: 88, y: 62 },
+  defenseCrossLeft: { x: 15, y: 68 },
+  defenseCrossRight: { x: 82, y: 70 },
+  defenseDeep: { x: 50, y: 88 },
 } as const satisfies Record<string, Point>;
 
 /**
@@ -55,6 +69,24 @@ export const BEAT = {
   attack: 4600,
   land: 5000,
 } as const;
+
+/** Defense beats: the opponent sets and attacks, we dig, set and counter-attack. */
+export const DEFENSE_BEAT = {
+  opponentSet: 600,
+  opponentAttack: 1700,
+  dig: 2150,
+  set: 3300,
+  attack: 4400,
+  land: 4800,
+} as const;
+
+/** Where the opponent sets from and hits from (their side of the net, seen from our court). */
+export const OPPONENT = {
+  setter: { x: 62, y: -12 },
+  attackOutside: { x: 88, y: -4 },
+  attackMiddle: { x: 50, y: -3 },
+  attackOpposite: { x: 12, y: -4 },
+} as const satisfies Record<string, Point>;
 
 /** Where the ball goes after our serve and after our attack (outside the visible area). */
 export const LANDING = {

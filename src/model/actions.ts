@@ -10,6 +10,6 @@ export const ACTION_LABELS: Record<BallAction, string> = {
   land: "Ball landet",
 };
 
-/** "Aufschlag Gegner" for the opponent's serve, otherwise the plain action. */
+/** Opponent touches (no own player) are marked, e.g. "Angriff Gegner". */
 export const contactLabel = ({ action, player }: Contact): string =>
-  action === "serve" && player === undefined ? "Aufschlag Gegner" : ACTION_LABELS[action];
+  player === undefined && action !== "land" ? `${ACTION_LABELS[action]} Gegner` : ACTION_LABELS[action];

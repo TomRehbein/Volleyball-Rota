@@ -128,10 +128,11 @@ describe.each(SYSTEMS.map((s) => [s.id, s] as const))("system %s", (_id, system)
     }
   });
 
-  it("has a ball rally from serve to landing in every scene", () => {
+  it("has a ball rally from the serve (or the opponent's first touch in defense) to landing in every scene", () => {
     for (const scene of system.scenes) {
       const contacts = scene.contacts ?? [];
-      expect(contacts[0]?.action, scene.id).toBe("serve");
+      if (scene.phase === "defense") expect(contacts[0]?.player, scene.id).toBeUndefined();
+      else expect(contacts[0]?.action, scene.id).toBe("serve");
       expect(contacts.at(-1)?.action, scene.id).toBe("land");
       contacts.slice(1).forEach((contact, i) => expect(contact.at, scene.id).toBeGreaterThan((contacts[i] ?? contact).at));
     }

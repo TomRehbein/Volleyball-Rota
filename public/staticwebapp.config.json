@@ -1,6 +1,10 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/favicon.ico"]
-  }
+    "exclude": ["/assets/*", "/*.{ico,png,svg,js,webmanifest,txt}"]
+  },
+  "routes": [
+    { "route": "/sw.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/manifest.webmanifest", "headers": { "content-type": "application/manifest+json" } }
+  ]
 }

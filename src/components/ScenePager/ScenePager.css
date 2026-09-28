@@ -17,8 +17,10 @@
   text-decoration: none;
 }
 
-.scene-pager__link:hover {
-  border-color: var(--color-accent);
+@media (hover: hover) {
+  .scene-pager__link:hover {
+    border-color: var(--color-accent);
+  }
 }
 
 .scene-pager__link--disabled {

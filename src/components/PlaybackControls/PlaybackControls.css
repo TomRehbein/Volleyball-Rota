@@ -1,14 +1,8 @@
 .playback {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.playback__row {
-  display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .playback__button {
@@ -30,13 +24,9 @@
 }
 
 .playback__speed {
-  flex: 1;
+  min-width: 3.75rem;
   font-size: 1rem;
-}
-
-.playback__speed[aria-pressed="true"] {
-  background: #fff;
-  color: #1f2430;
+  font-variant-numeric: tabular-nums;
 }
 
 .playback__scrubber {
@@ -44,4 +34,15 @@
   min-width: 0;
   height: 44px;
   accent-color: #3b82f6;
+}
+
+.playback__toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.playback__toggle[aria-pressed="true"] {
+  background: #fff;
+  color: #1f2430;
 }

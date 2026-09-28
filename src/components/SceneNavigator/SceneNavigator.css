@@ -44,8 +44,10 @@
   text-decoration: none;
 }
 
-.scene-nav__link:hover {
-  border-color: var(--color-accent);
+@media (hover: hover) {
+  .scene-nav__link:hover {
+    border-color: var(--color-accent);
+  }
 }
 
 .scene-nav__link--active {

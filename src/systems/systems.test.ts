@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { SYSTEMS, DEFAULT_SYSTEM_ID, getSystem } from "./index";
+import { positionAt, sceneDuration } from "../engine/positionAt";
+
+const SAMPLE_STEP_MS = 50;
+/** Loose plausibility box for players: bench at x = -30, server behind the endline up to y = 110. */
+const PLAYER_BOUNDS = { minX: -30, maxX: 110, minY: -10, maxY: 120 };
 
 const tracksOf = (system: (typeof SYSTEMS)[number]) =>
   system.scenes.flatMap((scene) => [
@@ -49,6 +54,33 @@ describe.each(SYSTEMS.map((s) => [s.id, s] as const))("system %s", (_id, system)
         expect(move.duration, label).toBeGreaterThan(0);
         expect(move.at, label).toBeGreaterThanOrEqual(0);
       }
+    }
+  });
+
+  it("has no moves that go nowhere", () => {
+    for (const { label, track } of tracksOf(system)) {
+      track.moves.forEach((move, i) => {
+        const from = positionAt(track, move.at);
+        const interrupts = track.moves.some((other, j) => j !== i && other.at < move.at && other.at + other.duration > move.at);
+        const noop = from.x === move.to.x && from.y === move.to.y && !interrupts;
+        expect(noop, `${label} move#${i}`).toBe(false);
+      });
+    }
+  });
+
+  it("keeps players within plausible coordinates", () => {
+    for (const scene of system.scenes) {
+      const end = sceneDuration(scene);
+      scene.players.forEach((player, i) => {
+        for (let t = 0; t <= end; t += SAMPLE_STEP_MS) {
+          const { x, y } = positionAt(player, t);
+          const label = `${scene.id}/player#${i} @${t}ms`;
+          expect(x, label).toBeGreaterThanOrEqual(PLAYER_BOUNDS.minX);
+          expect(x, label).toBeLessThanOrEqual(PLAYER_BOUNDS.maxX);
+          expect(y, label).toBeGreaterThanOrEqual(PLAYER_BOUNDS.minY);
+          expect(y, label).toBeLessThanOrEqual(PLAYER_BOUNDS.maxY);
+        }
+      });
     }
   });
 });

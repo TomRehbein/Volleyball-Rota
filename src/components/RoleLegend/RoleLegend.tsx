@@ -4,17 +4,34 @@ import "./RoleLegend.css";
 
 interface RoleLegendProps {
   roles: readonly Role[];
+  focusRole?: Role;
+  onFocusRole: (role: Role | undefined) => void;
 }
 
-export const RoleLegend = ({ roles }: RoleLegendProps) => (
-  <ul className="role-legend" aria-label="Rollen">
-    {roles.map((role) => (
-      <li key={role} className="role-legend__item">
-        <span className="role-legend__dot" style={{ background: ROLES[role].color }} aria-hidden="true">
-          {ROLES[role].label}
-        </span>
-        {ROLES[role].name}
-      </li>
-    ))}
-  </ul>
+export const RoleLegend = ({ roles, focusRole, onFocusRole }: RoleLegendProps) => (
+  <div className="role-legend">
+    <ul className="role-legend__list" aria-label="Rolle hervorheben">
+      {roles.map((role) => {
+        const pressed = role === focusRole;
+        return (
+          <li key={role}>
+            <button
+              type="button"
+              className="role-legend__item"
+              aria-pressed={pressed}
+              onClick={() => onFocusRole(pressed ? undefined : role)}
+            >
+              <span className="role-legend__dot" style={{ background: ROLES[role].color }} aria-hidden="true">
+                {ROLES[role].label}
+              </span>
+              {ROLES[role].name}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <p className="role-legend__hint">
+      {focusRole ? "Nochmal antippen, um alle zu zeigen." : "Rolle antippen, um sie hervorzuheben."}
+    </p>
+  </div>
 );

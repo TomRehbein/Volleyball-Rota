@@ -1,6 +1,7 @@
 import type { GameSystem } from "../model/types";
+import { withFullRotation } from "./fullRotation";
 
-export const fourTwoSparrows: GameSystem = {
+export const fourTwoSparrows: GameSystem = withFullRotation({
   id: "4-2-sparrows",
   name: "4-2 · Sparrows",
   description: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
@@ -17,24 +18,9 @@ export const fourTwoSparrows: GameSystem = {
             { to: { x: 50, y: 75 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "OH", position: 2, start: { x: 20, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "MB", position: 3, start: { x: 50, y: 5 },
-          moves: [
-            { to: { x: 50, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "S", position: 4, start: { x: 80, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OH", position: 2, start: { x: 20, y: 5 }, moves: [] },
+        { role: "MB", position: 3, start: { x: 50, y: 5 }, moves: [] },
+        { role: "S", position: 4, start: { x: 80, y: 5 }, moves: [] },
         { role: "OH", position: 5, start: { x: 20, y: 70 }, moves: [] },
         { role: "MB", position: 6, start: { x: 80, y: 70 }, moves: [] },
       ],
@@ -125,36 +111,11 @@ export const fourTwoSparrows: GameSystem = {
             { to: { x: 20, y: 70 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "MB", position: 2, start: { x: 50, y: 5 },
-          moves: [
-            { to: { x: 50, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "S", position: 3, start: { x: 80, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 4, start: { x: 20, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "MB", position: 5, start: { x: 80, y: 70 },
-          moves: [
-            { to: { x: 80, y: 70 }, at: 1000, duration: 500 },
-          ],
-        },
-        {
-          role: "L", position: 6, start: { x: 50, y: 75 },
-          moves: [
-            { to: { x: 50, y: 75 }, at: 1000, duration: 500 },
-          ],
-        },
+        { role: "MB", position: 2, start: { x: 50, y: 5 }, moves: [] },
+        { role: "S", position: 3, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 4, start: { x: 20, y: 5 }, moves: [] },
+        { role: "MB", position: 5, start: { x: 80, y: 70 }, moves: [] },
+        { role: "L", position: 6, start: { x: 50, y: 75 }, moves: [] },
       ],
       ball: {
         start: { x: 20, y: 105 },
@@ -243,36 +204,11 @@ export const fourTwoSparrows: GameSystem = {
             { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "S", position: 2, start: { x: 80, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 3, start: { x: 20, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "MB", position: 4, start: { x: 50, y: 5 },
-          moves: [
-            { to: { x: 50, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "L", position: 5, start: { x: 50, y: 75 },
-          moves: [
-            { to: { x: 50, y: 75 }, at: 1000, duration: 500 },
-          ],
-        },
-        {
-          role: "OH", position: 6, start: { x: 20, y: 70 },
-          moves: [
-            { to: { x: 20, y: 70 }, at: 1000, duration: 500 },
-          ],
-        },
+        { role: "S", position: 2, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 3, start: { x: 20, y: 5 }, moves: [] },
+        { role: "MB", position: 4, start: { x: 50, y: 5 }, moves: [] },
+        { role: "L", position: 5, start: { x: 50, y: 75 }, moves: [] },
+        { role: "OH", position: 6, start: { x: 20, y: 70 }, moves: [] },
       ],
       ball: {
         start: { x: 80, y: 105 },
@@ -350,4 +286,4 @@ export const fourTwoSparrows: GameSystem = {
       },
     },
   ],
-};
+});

@@ -3,7 +3,7 @@ import type { GameSystem } from "../model/types";
 export const fiveOneLibero: GameSystem = {
   id: "5-1-libero",
   name: "5-1",
-  description: "Außen, Außen und Libero in der Annahme, Libero auf 6 – Zuspiel von Position 2",
+  description: "Außen, Außen und Libero in der Annahme · Libero auf 6 · Zuspiel von 2",
   scenes: [
     {
       id: "s-auf-1-serve",

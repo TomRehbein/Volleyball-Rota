@@ -3,7 +3,7 @@ import type { GameSystem } from "../model/types";
 export const fourTwoBasic: GameSystem = {
   id: "4-2-basic",
   name: "4-2",
-  description: "Ohne Spezialisierung, Zuspiel von Position 3",
+  description: "Jeder verteidigt auf seiner Position · Zuspiel von 3",
   scenes: [
     {
       id: "s-auf-1-serve",
@@ -113,9 +113,9 @@ export const fourTwoBasic: GameSystem = {
       },
     },
     {
-      id: "oh-auf-1-serve",
-      title: "OH auf 1 - Aufschlag",
-      group: "OH auf 1",
+      id: "a-auf-1-serve",
+      title: "A auf 1 - Aufschlag",
+      group: "A auf 1",
       phase: "serve",
       players: [
         {
@@ -163,9 +163,9 @@ export const fourTwoBasic: GameSystem = {
       },
     },
     {
-      id: "oh-auf-1-receive",
-      title: "OH auf 1 - Annahme",
-      group: "OH auf 1",
+      id: "a-auf-1-receive",
+      title: "A auf 1 - Annahme",
+      group: "A auf 1",
       phase: "receive",
       players: [
         {
@@ -229,9 +229,9 @@ export const fourTwoBasic: GameSystem = {
       },
     },
     {
-      id: "mb-auf-1-serve",
-      title: "MB auf 1 - Aufschlag",
-      group: "MB auf 1",
+      id: "m-auf-1-serve",
+      title: "M auf 1 - Aufschlag",
+      group: "M auf 1",
       phase: "serve",
       players: [
         {
@@ -279,9 +279,9 @@ export const fourTwoBasic: GameSystem = {
       },
     },
     {
-      id: "mb-auf-1-receive",
-      title: "MB auf 1 - Annahme",
-      group: "MB auf 1",
+      id: "m-auf-1-receive",
+      title: "M auf 1 - Annahme",
+      group: "M auf 1",
       phase: "receive",
       players: [
         {

@@ -1,9 +1,9 @@
 import type { GameSystem } from "../model/types";
 
-export const fourTwoSpecialized: GameSystem = {
-  id: "4-2-specialized",
-  name: "4-2 spezialisiert",
-  description: "Hinterfeld: Außen auf 5, Libero auf 6, Mitte auf 1 – Zuspiel von Position 2",
+export const fourTwoSparrows: GameSystem = {
+  id: "4-2-sparrows",
+  name: "4-2 · Sparrows",
+  description: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
   scenes: [
     {
       id: "s-auf-1-serve",
@@ -114,9 +114,9 @@ export const fourTwoSpecialized: GameSystem = {
       },
     },
     {
-      id: "oh-auf-1-serve",
-      title: "OH auf 1 - Aufschlag",
-      group: "OH auf 1",
+      id: "a-auf-1-serve",
+      title: "A auf 1 - Aufschlag",
+      group: "A auf 1",
       phase: "serve",
       players: [
         {
@@ -164,9 +164,9 @@ export const fourTwoSpecialized: GameSystem = {
       },
     },
     {
-      id: "oh-auf-1-receive",
-      title: "OH auf 1 - Annahme",
-      group: "OH auf 1",
+      id: "a-auf-1-receive",
+      title: "A auf 1 - Annahme",
+      group: "A auf 1",
       phase: "receive",
       players: [
         {
@@ -232,9 +232,9 @@ export const fourTwoSpecialized: GameSystem = {
       },
     },
     {
-      id: "mb-auf-1-serve",
-      title: "MB auf 1 - Aufschlag",
-      group: "MB auf 1",
+      id: "m-auf-1-serve",
+      title: "M auf 1 - Aufschlag",
+      group: "M auf 1",
       phase: "serve",
       players: [
         {
@@ -282,9 +282,9 @@ export const fourTwoSpecialized: GameSystem = {
       },
     },
     {
-      id: "mb-auf-1-receive",
-      title: "MB auf 1 - Annahme",
-      group: "MB auf 1",
+      id: "m-auf-1-receive",
+      title: "M auf 1 - Annahme",
+      group: "M auf 1",
       phase: "receive",
       players: [
         {

@@ -18,19 +18,9 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "OH", position: 2, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OH", position: 2, start: { x: 20, y: 5 }, moves: [] },
         { role: "MB", position: 3, start: { x: 50, y: 5 }, moves: [] },
-        {
-          role: "OPP", position: 4, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OPP", position: 4, start: { x: 80, y: 5 }, moves: [] },
         { role: "OH", position: 5, start: { x: 20, y: 70 }, moves: [] },
         { role: "L", position: 6, start: { x: 50, y: 75 }, moves: [] },
       ],
@@ -123,18 +113,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           ],
         },
         { role: "MB", position: 2, start: { x: 50, y: 5 }, moves: [] },
-        {
-          role: "OPP", position: 3, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 4, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OPP", position: 3, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 4, start: { x: 20, y: 5 }, moves: [] },
         { role: "L", position: 5, start: { x: 50, y: 75 }, moves: [] },
         { role: "S", position: 6, start: { x: 80, y: 70 }, moves: [] },
       ],
@@ -227,18 +207,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: { x: 50, y: 75 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "OPP", position: 2, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 3, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OPP", position: 2, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 3, start: { x: 20, y: 5 }, moves: [] },
         { role: "MB", position: 4, start: { x: 50, y: 5 }, moves: [] },
         { role: "S", position: 5, start: { x: 80, y: 70 }, moves: [] },
         { role: "OH", position: 6, start: { x: 20, y: 70 }, moves: [] },
@@ -332,19 +302,9 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: { x: 80, y: 70 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "OH", position: 2, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "OH", position: 2, start: { x: 20, y: 5 }, moves: [] },
         { role: "MB", position: 3, start: { x: 50, y: 5 }, moves: [] },
-        {
-          role: "S", position: 4, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "S", position: 4, start: { x: 80, y: 5 }, moves: [] },
         { role: "OH", position: 5, start: { x: 20, y: 70 }, moves: [] },
         { role: "L", position: 6, start: { x: 50, y: 75 }, moves: [] },
       ],
@@ -438,18 +398,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           ],
         },
         { role: "MB", position: 2, start: { x: 50, y: 5 }, moves: [] },
-        {
-          role: "S", position: 3, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 4, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "S", position: 3, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 4, start: { x: 20, y: 5 }, moves: [] },
         { role: "L", position: 5, start: { x: 50, y: 75 }, moves: [] },
         { role: "OPP", position: 6, start: { x: 80, y: 70 }, moves: [] },
       ],
@@ -541,18 +491,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: { x: 50, y: 75 }, at: 1500, duration: 500 },
           ],
         },
-        {
-          role: "S", position: 2, start: { x: 60, y: 5 },
-          moves: [
-            { to: { x: 80, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
-        {
-          role: "OH", position: 3, start: { x: 40, y: 5 },
-          moves: [
-            { to: { x: 20, y: 5 }, at: 1000, duration: 1000 },
-          ],
-        },
+        { role: "S", position: 2, start: { x: 80, y: 5 }, moves: [] },
+        { role: "OH", position: 3, start: { x: 20, y: 5 }, moves: [] },
         { role: "MB", position: 4, start: { x: 50, y: 5 }, moves: [] },
         { role: "OPP", position: 5, start: { x: 80, y: 70 }, moves: [] },
         { role: "OH", position: 6, start: { x: 20, y: 70 }, moves: [] },

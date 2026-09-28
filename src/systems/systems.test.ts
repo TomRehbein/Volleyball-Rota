@@ -57,6 +57,14 @@ describe.each(SYSTEMS.map((s) => [s.id, s] as const))("system %s", (_id, system)
     }
   });
 
+  it("lets the serving team start on its target spots (only the server moves)", () => {
+    for (const scene of system.scenes.filter((s) => s.phase === "serve")) {
+      for (const player of scene.players.filter((p) => p.position !== 1)) {
+        expect(player.moves, `${scene.id} position ${player.position}`).toEqual([]);
+      }
+    }
+  });
+
   it("has no moves that go nowhere", () => {
     for (const { label, track } of tracksOf(system)) {
       track.moves.forEach((move, i) => {

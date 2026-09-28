@@ -26,13 +26,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "18"
+          node-version: "22"
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build app with CI=false
-        run: CI=false npm run build
+      - name: Build app
+        run: npm run build
       - name: Install OIDC Client from Core Package
         run: npm install @actions/core@1.6.0 @actions/http-client
       - name: Get Id Token
@@ -51,7 +51,7 @@ jobs:
           action: "upload"
           app_location: "/" # Pfad zu deinem App-Quellcode
           api_location: "" # Pfad zur API, falls vorhanden
-          output_location: "build" # Pfad zum Build-Ordner
+          output_location: "dist" # Pfad zum Build-Ordner
           github_id_token: ${{ steps.idtoken.outputs.result }}
 
   close_pull_request_job:

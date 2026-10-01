@@ -74,6 +74,8 @@ export const BEAT = {
 export const DEFENSE_BEAT = {
   opponentSet: 600,
   opponentAttack: 1700,
+  /** Blockers have landed and immediately back off the net into their approach start. */
+  blockLanded: 1900,
   dig: 2150,
   set: 3300,
   attack: 4400,

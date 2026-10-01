@@ -116,7 +116,7 @@ const receiveScene = (start: Spots, base: Spots): Scene =>
       {
         role: "U", position: 5, start: start[5],
         moves: [
-          { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 14, y: 48 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
           { to: base[5], at: BEAT.attack + 200, pace: "run", kind: "return" },
         ],
       },
@@ -151,7 +151,7 @@ interface DefenseSpec {
 
 /**
  * Opponent attacks over their outside (our right): 2 and 3 block, 4 drops off the net.
- * After the dig, whoever is on 3 sets and 4 counter-attacks.
+ * The blockers leave the net as soon as they land; whoever is on 3 sets and 4 counter-attacks.
  */
 const defenseScene = ({ id, title, group, base, backRow, dig }: DefenseSpec): Scene =>
   defineScene({
@@ -165,6 +165,7 @@ const defenseScene = ({ id, title, group, base, backRow, dig }: DefenseSpec): Sc
         role: "U", position: 2, start: base[2],
         moves: [
           { to: SPOT.blockRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
+          { to: SPOT.offBlockerRight, at: DEFENSE_BEAT.blockLanded, pace: "run" },
           { to: { x: 78, y: 28 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: base[2], at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
@@ -173,7 +174,7 @@ const defenseScene = ({ id, title, group, base, backRow, dig }: DefenseSpec): Sc
         role: "U", position: 3, start: base[3],
         moves: [
           { to: SPOT.blockMiddleRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "sprint" },
-          { to: SPOT.setterTarget, arrive: DEFENSE_BEAT.set, pace: "run" },
+          { to: SPOT.setterTarget, at: DEFENSE_BEAT.blockLanded, pace: "run" },
           { to: SPOT.coverLeftNet, arrive: DEFENSE_BEAT.attack, pace: "sprint", kind: "cover" },
           { to: base[3], at: DEFENSE_BEAT.land + 300, pace: "run", kind: "return" },
         ],

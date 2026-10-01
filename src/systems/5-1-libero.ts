@@ -39,9 +39,9 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "receive",
       players: [
         {
-          role: "S", position: 1, start: { x: 90, y: 85 },
+          role: "S", position: 1, start: { x: 75, y: 88 },
           moves: [
-            { to: SPOT.setterTarget, via: [{ x: 100, y: 50 }], at: 800, pace: "sprint" },
+            { to: SPOT.setterTarget, via: [{ x: 70, y: 50 }], at: 800, pace: "sprint" },
             { to: SPOT.coverRight, at: BEAT.set + 200, pace: "sprint", kind: "cover" },
             { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
@@ -149,7 +149,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
         {
           role: "OPP", position: 3, start: SPOT.netRight,
           moves: [
-            { to: SPOT.approachRight, at: BEAT.serve + 700, pace: "run" },
+            { to: { x: 88, y: 28 }, at: BEAT.serve + 700, pace: "run" },
             { to: { x: 90, y: 10 }, at: BEAT.set, pace: "sprint", kind: "approach" },
             { to: SPOT.coverRightNet, at: BEAT.set + 900, pace: "sprint", kind: "cover" },
             { to: SPOT.netRight, at: BEAT.land + 100, pace: "run", kind: "return" },
@@ -177,7 +177,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           role: "S", position: 6, start: SPOT.coverRightNet,
           moves: [
             { to: SPOT.setterTarget, at: 800, pace: "jog" },
-            { to: SPOT.coverRight, at: BEAT.set + 200, pace: "sprint", kind: "cover" },
+            { to: { x: 55, y: 25 }, at: BEAT.set + 200, pace: "jog", kind: "cover" },
             { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
@@ -359,8 +359,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
-            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: { x: 42, y: 45 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.attack + 400, pace: "run", kind: "return" },
           ],
         },
       ],
@@ -496,8 +496,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
-            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: { x: 42, y: 45 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.attack + 400, pace: "run", kind: "return" },
           ],
         },
         {

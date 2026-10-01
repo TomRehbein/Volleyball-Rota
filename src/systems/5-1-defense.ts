@@ -1,11 +1,15 @@
 import type { Scene } from "../model/types";
-import { defineScene } from "./defineScene";
+import { defineScene, type MoveSpec } from "./defineScene";
 import { DEFENSE_BEAT, LANDING, OPPONENT, SPOT } from "./spots";
+
+/** The middle blocker always approaches for the quick after the dig and ties up the opponent's middle blocker. */
+const QUICK_DECOY: MoveSpec = { to: SPOT.quickMiddle, arrive: DEFENSE_BEAT.set + 100, pace: "sprint", ease: "in", kind: "approach" };
 
 /**
  * 5-1 defense "Mitte hinten" (libero deep in the middle), shown in rotation S auf 1 after the switch:
  * front left A, middle M, right D; back left A, middle L, right S.
  * Each scene runs block/defense → dig → setter penetration → counter-attack with coverage → back to base.
+ * Blockers back off the net as soon as they land, so they are ready to attack again.
  */
 export const fiveOneDefense: Scene[] = [
   defineScene({
@@ -19,7 +23,7 @@ export const fiveOneDefense: Scene[] = [
         moves: [
           { to: SPOT.defenseLineRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: SPOT.setterTarget, arrive: DEFENSE_BEAT.set, pace: "sprint" },
-          { to: SPOT.coverLeftNet, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 55, y: 24 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.backRight, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
       },
@@ -36,7 +40,9 @@ export const fiveOneDefense: Scene[] = [
         role: "MB", position: 3, start: SPOT.netMiddle,
         moves: [
           { to: SPOT.blockMiddleRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "sprint" },
-          { to: { x: 28, y: 22 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 47, y: 27 }, at: DEFENSE_BEAT.blockLanded, pace: "sprint" },
+          QUICK_DECOY,
+          { to: SPOT.coverLeftNet, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.netMiddle, at: DEFENSE_BEAT.land + 300, pace: "run", kind: "return" },
         ],
       },
@@ -44,6 +50,7 @@ export const fiveOneDefense: Scene[] = [
         role: "OPP", position: 4, start: SPOT.netRight,
         moves: [
           { to: SPOT.blockRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
+          { to: SPOT.offBlockerRight, at: DEFENSE_BEAT.blockLanded, pace: "run" },
           { to: { x: 78, y: 28 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.netRight, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
@@ -85,6 +92,7 @@ export const fiveOneDefense: Scene[] = [
         moves: [
           { to: SPOT.defenseLineRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: SPOT.setterTarget, arrive: DEFENSE_BEAT.set, pace: "sprint" },
+          { to: { x: 80, y: 18 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.backRight, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
       },
@@ -92,7 +100,7 @@ export const fiveOneDefense: Scene[] = [
         role: "OH", position: 2, start: SPOT.netLeft,
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
-          { to: { x: 50, y: 30 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 38, y: 26 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
           { to: SPOT.netLeft, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
       },
@@ -100,7 +108,9 @@ export const fiveOneDefense: Scene[] = [
         role: "MB", position: 3, start: SPOT.netMiddle,
         moves: [
           { to: SPOT.blockMiddle, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
-          { to: { x: 78, y: 24 }, via: [{ x: 60, y: 32 }], arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 50, y: 32 }, at: DEFENSE_BEAT.blockLanded, pace: "sprint" },
+          QUICK_DECOY,
+          { to: { x: 62, y: 24 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.netMiddle, at: DEFENSE_BEAT.land + 300, pace: "run", kind: "return" },
         ],
       },
@@ -150,6 +160,7 @@ export const fiveOneDefense: Scene[] = [
         moves: [
           { to: SPOT.defenseCrossRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: SPOT.setterTarget, arrive: DEFENSE_BEAT.set, pace: "sprint" },
+          { to: { x: 80, y: 18 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.backRight, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
       },
@@ -157,7 +168,8 @@ export const fiveOneDefense: Scene[] = [
         role: "OH", position: 2, start: SPOT.netLeft,
         moves: [
           { to: SPOT.blockLeft, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
-          { to: { x: 50, y: 30 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
+          { to: SPOT.offBlockerLeft, at: DEFENSE_BEAT.blockLanded, pace: "run" },
+          { to: { x: 45, y: 30 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
           { to: SPOT.netLeft, at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
       },
@@ -165,7 +177,9 @@ export const fiveOneDefense: Scene[] = [
         role: "MB", position: 3, start: SPOT.netMiddle,
         moves: [
           { to: SPOT.blockMiddleLeft, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "sprint" },
-          { to: { x: 78, y: 24 }, via: [{ x: 45, y: 26 }], arrive: DEFENSE_BEAT.attack, pace: "sprint", kind: "cover" },
+          { to: { x: 42, y: 30 }, at: DEFENSE_BEAT.blockLanded, pace: "sprint" },
+          QUICK_DECOY,
+          { to: { x: 62, y: 24 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: SPOT.netMiddle, at: DEFENSE_BEAT.land + 300, pace: "run", kind: "return" },
         ],
       },

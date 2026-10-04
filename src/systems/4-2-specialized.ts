@@ -130,8 +130,9 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "OH", position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverLeftBack, via: [{ x: 50, y: 95 }, { x: 22, y: 80 }], at: BEAT.pass, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 250, pace: "run", kind: "return" },
+            { to: SPOT.backLeft, via: [{ x: 45, y: 88 }], at: BEAT.pass, pace: "sprint" },
+            { to: SPOT.coverLeftBack, arrive: BEAT.attack + 150, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.attack + 350, pace: "run", kind: "return" },
           ],
         },
         {
@@ -162,7 +163,8 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "L", position: 5, start: SPOT.receiveLeft,
           moves: [
             { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverLeftInside, via: [{ x: 38, y: 55 }], at: BEAT.pass + 400, pace: "run", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.pass + 100, pace: "sprint" },
+            { to: SPOT.coverLeftInside, at: BEAT.set, pace: "sprint", kind: "cover" },
             { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
@@ -170,7 +172,8 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "S", position: 6, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverDeep, arrive: BEAT.attack, pace: "jog", kind: "cover" },
+            { to: SPOT.backRight, via: [{ x: 65, y: 65 }], at: BEAT.pass, pace: "run" },
+            { to: SPOT.coverDeep, at: BEAT.set, pace: "run", kind: "cover" },
             { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
@@ -216,7 +219,8 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "L", position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
+            { to: SPOT.backMiddle, at: BEAT.pass + 150, pace: "sprint" },
+            { to: SPOT.coverLeftInside, at: BEAT.set, pace: "sprint", kind: "cover" },
             { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
@@ -249,7 +253,8 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "S", position: 5, start: SPOT.receiveLeft,
           moves: [
             { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
-            { to: { x: 62, y: 85 }, via: [{ x: 35, y: 94 }], at: BEAT.pass, pace: "sprint", kind: "cover" },
+            { to: SPOT.backRight, via: [{ x: 42, y: 90 }], at: BEAT.pass, pace: "sprint" },
+            { to: SPOT.coverDeep, arrive: BEAT.attack + 150, pace: "sprint", kind: "cover" },
             { to: SPOT.backRight, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
@@ -257,7 +262,8 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
           role: "OH", position: 6, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverLeftBack, at: BEAT.pass + 200, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.pass + 200, pace: "sprint" },
+            { to: SPOT.coverLeftBack, at: BEAT.set, pace: "sprint", kind: "cover" },
             { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },

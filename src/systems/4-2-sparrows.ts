@@ -130,8 +130,9 @@ export const fourTwoSparrows: GameSystem = withFullRotation({
           role: "OH", position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
-            { to: SPOT.coverLeftBack, via: [{ x: 50, y: 95 }, { x: 22, y: 80 }], at: BEAT.pass, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 250, pace: "run", kind: "return" },
+            { to: SPOT.backLeft, via: [{ x: 50, y: 95 }, { x: 25, y: 82 }], at: BEAT.pass, pace: "sprint" },
+            { to: SPOT.coverLeftBack, arrive: BEAT.attack + 300, pace: "sprint", kind: "cover" },
+            { to: SPOT.backLeft, at: BEAT.attack + 500, pace: "run", kind: "return" },
           ],
         },
         {

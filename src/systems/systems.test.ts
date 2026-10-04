@@ -153,6 +153,18 @@ describe.each(ALL_SYSTEMS.map((s) => [systemLabel(s), s] as const))("system %s",
     }
   });
 
+  it("starts attack coverage in serve receive only once the set shows where the attack goes", () => {
+    for (const scene of system.scenes.filter((s) => s.phase === "receive")) {
+      const set = scene.contacts?.find((c) => c.action === "set");
+      if (!set) continue;
+      scene.players.forEach((player, i) => {
+        for (const move of player.moves.filter((m) => m.kind === "cover")) {
+          expect(move.at, `${scene.id}/player#${i} cover to ${JSON.stringify(move.to)}`).toBeGreaterThanOrEqual(set.at);
+        }
+      });
+    }
+  });
+
   it("keeps the receiving team in rotation order at the opponent's serve", () => {
     for (const scene of system.scenes) {
       for (const serve of (scene.contacts ?? []).filter((c) => c.action === "serve" && c.player === undefined)) {

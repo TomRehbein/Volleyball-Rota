@@ -84,7 +84,7 @@ const receiveScene = (start: Spots, base: Spots): Scene =>
       {
         role: "U", position: 1, start: start[1],
         moves: [
-          { to: SPOT.coverDeep, arrive: BEAT.attack, pace: "jog", kind: "cover" },
+          { to: SPOT.coverDeep, at: BEAT.set, pace: "run", kind: "cover" },
           { to: base[1], at: BEAT.attack + 200, pace: "run", kind: "return" },
         ],
       },
@@ -116,14 +116,14 @@ const receiveScene = (start: Spots, base: Spots): Scene =>
       {
         role: "U", position: 5, start: start[5],
         moves: [
-          { to: { x: 14, y: 48 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
+          { to: { x: 14, y: 48 }, at: BEAT.set, pace: "sprint", kind: "cover" },
           { to: base[5], at: BEAT.attack + 200, pace: "run", kind: "return" },
         ],
       },
       {
         role: "U", position: 6, start: start[6],
         moves: [
-          { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
+          { to: SPOT.coverLeftInside, at: BEAT.set, pace: "sprint", kind: "cover" },
           { to: base[6], at: BEAT.attack + 200, pace: "run", kind: "return" },
         ],
       },

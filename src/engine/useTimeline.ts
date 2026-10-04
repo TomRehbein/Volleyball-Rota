@@ -8,7 +8,7 @@ export type FrameListener = (time: number) => void;
 export interface TimelineOptions {
   autoplay?: boolean;
   loop?: boolean;
-  /** Changing this value resets the timeline to 0 (and autoplays again if enabled), e.g. the scene id. */
+  /** Changing this value resets the timeline to 0 (and autoplays if enabled, even with reduced motion), e.g. the scene id. */
   resetKey?: string;
   /** Playback pauses when it reaches one of these times (learning mode). */
   stops?: readonly number[];
@@ -108,8 +108,9 @@ export const useTimeline = (duration: number, options: TimelineOptions = {}): Ti
     if (lastResetKey.current === resetKey) return;
     lastResetKey.current = resetKey;
     emit(0);
-    setPlaying(shouldAutoplay);
-  }, [resetKey, emit, shouldAutoplay]);
+    // Picking a scene is an explicit request to watch it, so reduced motion only blocks autoplay on page load.
+    setPlaying(autoplay);
+  }, [resetKey, emit, autoplay]);
 
   useEffect(() => {
     if (timeRef.current > duration) emit(duration);

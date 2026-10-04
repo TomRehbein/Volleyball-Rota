@@ -2,6 +2,7 @@ import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
 import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
+import { fourTwoSpecializedDefense } from "./4-2-specialized-defense";
 
 export const fourTwoSpecialized: GameSystem = withFullRotation({
   id: "4-2-specialized",
@@ -269,5 +270,6 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
         { action: "land", at: BEAT.land, point: LANDING.attack },
       ],
     }),
+    ...fourTwoSpecializedDefense,
   ],
 });

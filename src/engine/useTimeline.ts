@@ -8,7 +8,7 @@ export type FrameListener = (time: number) => void;
 export interface TimelineOptions {
   autoplay?: boolean;
   loop?: boolean;
-  /** Changing this value resets the timeline to 0 (and autoplays if enabled, even with reduced motion), e.g. the scene id. */
+  /** Changing this value resets the timeline to 0 (and autoplays again if enabled), e.g. the scene id. */
   resetKey?: string;
   /** Playback pauses when it reaches one of these times (learning mode). */
   stops?: readonly number[];
@@ -49,16 +49,12 @@ export const slowFactor = (times: readonly number[], t: number): number =>
 export const crossedStop = (stops: readonly number[], current: number, next: number): number | undefined =>
   stops.find((s) => current < s && s <= next);
 
-const prefersReducedMotion = (): boolean =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 export const useTimeline = (duration: number, options: TimelineOptions = {}): Timeline => {
   const { autoplay = false, loop = false, resetKey, stops = NONE, slowMotion = NONE } = options;
-  const shouldAutoplay = autoplay && !prefersReducedMotion();
 
   const timeRef = useRef(0);
   const listenersRef = useRef(new Set<FrameListener>());
-  const [playing, setPlaying] = useState(shouldAutoplay);
+  const [playing, setPlaying] = useState(autoplay);
   const [speed, setSpeed] = useState<Speed>(1);
 
   const emit = useCallback((t: number) => {
@@ -108,7 +104,6 @@ export const useTimeline = (duration: number, options: TimelineOptions = {}): Ti
     if (lastResetKey.current === resetKey) return;
     lastResetKey.current = resetKey;
     emit(0);
-    // Picking a scene is an explicit request to watch it, so reduced motion only blocks autoplay on page load.
     setPlaying(autoplay);
   }, [resetKey, emit, autoplay]);
 

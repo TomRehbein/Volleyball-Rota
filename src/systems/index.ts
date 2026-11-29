@@ -3,6 +3,7 @@ import { fourTwoBasic } from "./4-2-basic";
 import { fourTwoLibero } from "./4-2-libero";
 import { fourTwoSparrows } from "./4-2-sparrows";
 import { fourTwoSpecialized } from "./4-2-specialized";
+import { fourTwoSpecializedV2 } from "./4-2-specialized-v2";
 import { fiveOneLibero } from "./5-1-libero";
 import { sixTwo } from "./6-2";
 import { sixZero } from "./6-0";
@@ -15,6 +16,7 @@ const FAMILIES: readonly (readonly [GameSystem, ...GameSystem[]])[] = [
   [fourTwoLibero],
   [fourTwoSparrows],
   [fourTwoSpecialized],
+  [fourTwoSpecializedV2],
   [fiveOneLibero],
   [sixTwo],
 ];

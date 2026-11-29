@@ -179,24 +179,24 @@ export const fourTwoSpecializedV2: GameSystem = withFullRotation({
           ],
         },
         {
-          role: "S", position: 2, start: { x: 95, y: 10 },
+          role: "S", position: 2, start: { x: 67, y: 10 },
           moves: [
             { to: SPOT.setterTarget, at: BEAT.serve, pace: "jog" },
             ...SETTER_COVER,
           ],
         },
         {
-          // Deeper than M, so the two cross without meeting: A out to 4, M in to 3.
-          role: "OH", position: 3, start: { x: 24, y: 28 },
+          // Deeper than M on the left sideline: A stays on 4, M runs in to 3.
+          role: "OH", position: 3, start: { x: 9, y: 28 },
           moves: [
             { to: SPOT.approachLeft, at: BEAT.serve, pace: "run" },
             ...OUTSIDE_ATTACK,
           ],
         },
         {
-          role: "MB", position: 4, start: { x: 16, y: 8 },
+          role: "MB", position: 4, start: { x: 5, y: 8 },
           moves: [
-            { to: MIDDLE_APPROACH, at: BEAT.serve, pace: "jog" },
+            { to: MIDDLE_APPROACH, at: BEAT.serve, pace: "run" },
             ...MIDDLE_DECOY,
           ],
         },

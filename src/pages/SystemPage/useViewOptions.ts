@@ -6,7 +6,6 @@ export interface ViewOptions {
   overlap: boolean;
   /** Learning mode: pause at every ball contact, slow motion around it. */
   learn: boolean;
-  coverage: boolean;
 }
 
 export type ViewOption = keyof ViewOptions;
@@ -14,7 +13,7 @@ export type ViewOption = keyof ViewOptions;
 const STORAGE_KEY = "volleyball-rota:view";
 /** Pre-1.0 key of the paths toggle, still honoured so the setting survives the update. */
 const LEGACY_PATHS_KEY = "volleyball-rota:show-paths";
-const DEFAULTS: ViewOptions = { paths: false, zones: false, overlap: false, learn: false, coverage: false };
+const DEFAULTS: ViewOptions = { paths: false, zones: false, overlap: false, learn: false };
 
 const load = (): ViewOptions => {
   try {

@@ -25,7 +25,6 @@ import { ViewToggles } from "../../components/ViewToggles/ViewToggles";
 import { VariantPicker } from "../../components/VariantPicker/VariantPicker";
 import { VARIANT_AXES } from "../../systems/variants";
 import { SceneTools } from "./SceneTools";
-import { coverageStops } from "../../model/coverage";
 import "./SystemPage.css";
 
 interface SystemPageProps {
@@ -68,11 +67,10 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
 
   const markers = useMemo(() => markersOf(scene), [scene]);
   const learnTimes = useMemo(() => (view.learn ? keyContacts(scene).map((c) => c.at) : undefined), [scene, view.learn]);
-  const attackTimes = useMemo(() => view.coverage ? coverageStops(scene) : undefined, [scene, view.coverage]);
   const timeline = useTimeline(sceneDuration(scene) + TRAIL_MS, {
     autoplay: true,
     resetKey: scenePath(system, scene.id),
-    stops: learnTimes ?? attackTimes,
+    stops: learnTimes,
     slowMotion: learnTimes,
   });
   useSceneKeyboard({ prevPath, nextPath, togglePlayback: timeline.toggle, step: timeline.step });
@@ -96,7 +94,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
           <h2 id="scene-title" className="system-page__title">
             {scene.title}
           </h2>
-          <SceneCaption coverage={view.coverage} scene={scene} timeline={timeline} />
+          <SceneCaption scene={scene} timeline={timeline} />
           <div ref={courtRef} className="system-page__court">
             <Court
               scene={scene}

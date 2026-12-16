@@ -1,0 +1,107 @@
+.tools-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tools-row button,
+.tools-row a,
+.tools-dialog select {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.75rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.tools-row a {
+  text-decoration: none;
+}
+
+.tools-row a:hover,
+.tools-row button:hover {
+  border-color: var(--color-accent);
+}
+
+.tools-row button[aria-pressed="true"],
+.app-header > .tools-row > button:first-child {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.tools-row button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.tools-dialog {
+  width: min(96vw, 32rem);
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  overscroll-behavior: contain;
+}
+
+.tools-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.tools-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.tools-dialog h2 {
+  flex: 1;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.tools-dialog p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.tools-dialog .court {
+  width: 100%;
+  height: auto;
+  max-height: max(16rem, calc(96dvh - 19rem));
+}
+
+.tools-handle {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tools-handle:active {
+  cursor: grabbing;
+}
+
+.tools-handle:focus-visible {
+  outline: none;
+  stroke: var(--court-line);
+  stroke-width: 0.8;
+}
+
+@media (max-width: 460px) {
+  .tools-row button {
+    padding-inline: 0.5rem;
+  }
+
+  .tools-dialog .tools-row {
+    gap: 0.3rem;
+  }
+}

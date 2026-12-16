@@ -85,7 +85,7 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
       <header className="app-header">
         <h1 className="app-header__title">Volleyball Rota</h1>
         <SystemSelect systems={SYSTEMS} current={system} sceneId={scene.id} role={role} />
-        <SceneTools key={scenePath(system, scene.id)} system={system} scene={scene} role={role} zones={view.zones} timeline={timeline} />
+        <SceneTools key={scenePath(system, scene.id)} system={system} scene={scene} role={role} timeline={timeline} />
       </header>
 
       <main className="system-page">

@@ -4,7 +4,6 @@ Animierte Laufwege für Volleyball-Spielsysteme (6-0, 4-2, 5-1, 6-2). Spieler:in
 
 Bedienung:
 
-- **Blockabwehr** öffnet die aktuelle Aufstellung. Rotation und gegnerischen Angriff (Außen, Mitte oder Diagonal) wählen. Spieler mit Maus, Touch oder Pfeiltasten verschieben und die Laufwege abspielen. **Speichern** merkt sich die Endpositionen für diese Besetzung und Angriffsseite im Browser. **Standard** löscht die entsprechende Anpassung. Ungespeicherte Änderungen gehen beim Wechsel oder Schließen verloren.
 - **Feedback** öffnet ein kleines Formular. Die Nachricht landet mit System, Szene und Link als öffentliches GitHub-Issue im Repo. Ein GitHub-Konto ist nicht nötig.
 
 - Varianten: Systeme mit mehreren Spielweisen zeigen Chips für **Annahme** (z. B. W-Form, 4er, 3er) und **Abwehr** (lange / kurze 6). Die Auswahl steht in der URL (`?annahme=4er&abwehr=kurze-6`, nur Abweichungen vom Standard).

@@ -6,7 +6,6 @@
 }
 
 .tools-row button,
-.tools-dialog select,
 .tools-dialog textarea {
   color: var(--color-text);
   background: var(--color-surface);
@@ -29,13 +28,6 @@
 }
 
 .tools-row button:hover {
-  border-color: var(--color-accent);
-}
-
-.tools-row button[aria-pressed="true"],
-.app-header > .tools-row > button:first-child {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
   border-color: var(--color-accent);
 }
 
@@ -76,28 +68,6 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.875rem;
-}
-
-.tools-dialog .court {
-  width: 100%;
-  height: auto;
-  max-height: max(16rem, calc(96dvh - 19rem));
-}
-
-.tools-handle {
-  fill: transparent;
-  cursor: grab;
-  touch-action: none;
-}
-
-.tools-handle:active {
-  cursor: grabbing;
-}
-
-.tools-handle:focus-visible {
-  outline: none;
-  stroke: var(--court-line);
-  stroke-width: 0.8;
 }
 
 @media (max-width: 460px) {

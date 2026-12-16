@@ -21,18 +21,19 @@ export interface CourtView {
 }
 
 interface CourtProps extends CourtView {
+  children?: React.ReactNode;
   scene: Scene;
   timeline: FrameSource;
 }
 
-export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones = false, showOverlap = false }: CourtProps) => {
+export const Court = ({ children, scene, timeline, focusRole, showPaths = false, showZones = false, showOverlap = false }: CourtProps) => {
   const hasLibero = scene.players.some((p) => p.role === "L");
 
   return (
     <svg
       className="court"
       viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`}
-      role="img"
+      role={children ? "group" : "img"}
       aria-label={scene.title}
     >
       <CourtFloor showZones={showZones} showSubstitutionZone={hasLibero} />
@@ -44,6 +45,7 @@ export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones
       )}
       <Tokens scene={scene} timeline={timeline} focusRole={focusRole} />
       {scene.contacts && <Ball contacts={scene.contacts} timeline={timeline} />}
+      {children}
     </svg>
   );
 };

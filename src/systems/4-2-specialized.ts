@@ -1,7 +1,8 @@
 import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
 import { withFullRotation } from "./fullRotation";
-import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
+import { BEAT, LANDING, SPOT } from "./spots";
+import { FOUR_TWO_SPECIALIZED_SERVE } from "./4-2-specialized-serve";
 import { fourTwoSpecializedDefense } from "./4-2-specialized-defense";
 
 export const fourTwoSpecialized: GameSystem = withFullRotation({
@@ -9,29 +10,7 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
   name: "4-2 · Spezialisiert",
   description: "Libero tauscht mit der Mitte · Hinterfeld: Außen 5, Libero 6, Zuspieler 1 · Zuspiel von 2",
   scenes: [
-    defineScene({
-      id: "s-auf-1-serve",
-      title: "S auf 1 - Aufschlag",
-      group: "S auf 1",
-      phase: "serve",
-      players: [
-        {
-          role: "S", position: 1, start: SPOT.serveRight,
-          moves: [
-            { to: SPOT.backRight, at: BEAT.serve + 700, pace: "sprint" },
-          ],
-        },
-        { role: "OH", position: 2, start: SPOT.netLeft },
-        { role: "MB", position: 3, start: SPOT.netMiddle },
-        { role: "S", position: 4, start: SPOT.netRight },
-        { role: "OH", position: 5, start: SPOT.backLeft },
-        { role: "L", position: 6, start: SPOT.backMiddle },
-      ],
-      ball: [
-        { action: "serve", at: BEAT.serve, by: 1 },
-        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
-      ],
-    }),
+    FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({
       id: "s-auf-1-receive",
       title: "S auf 1 - Annahme",
@@ -97,29 +76,7 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
         { action: "land", at: BEAT.land, point: LANDING.attack },
       ],
     }),
-    defineScene({
-      id: "a-auf-1-serve",
-      title: "A auf 1 - Aufschlag",
-      group: "A auf 1",
-      phase: "serve",
-      players: [
-        {
-          role: "OH", position: 1, start: SPOT.serveLeft,
-          moves: [
-            { to: SPOT.backLeft, at: BEAT.serve + 700, pace: "sprint" },
-          ],
-        },
-        { role: "MB", position: 2, start: SPOT.netMiddle },
-        { role: "S", position: 3, start: SPOT.netRight },
-        { role: "OH", position: 4, start: SPOT.netLeft },
-        { role: "L", position: 5, start: SPOT.backMiddle },
-        { role: "S", position: 6, start: SPOT.backRight },
-      ],
-      ball: [
-        { action: "serve", at: BEAT.serve, by: 1 },
-        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
-      ],
-    }),
+    FOUR_TWO_SPECIALIZED_SERVE.aAuf1,
     defineScene({
       id: "a-auf-1-receive",
       title: "A auf 1 - Annahme",
@@ -186,29 +143,7 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
         { action: "land", at: BEAT.land, point: LANDING.attack },
       ],
     }),
-    defineScene({
-      id: "m-auf-1-serve",
-      title: "M auf 1 - Aufschlag",
-      group: "M auf 1",
-      phase: "serve",
-      players: [
-        {
-          role: "MB", position: 1, start: SPOT.serveMiddle,
-          moves: [
-            { to: SPOT.backMiddle, at: BEAT.serve + 700, pace: "sprint" },
-          ],
-        },
-        { role: "S", position: 2, start: SPOT.netRight },
-        { role: "OH", position: 3, start: SPOT.netLeft },
-        { role: "MB", position: 4, start: SPOT.netMiddle },
-        { role: "S", position: 5, start: SPOT.backRight },
-        { role: "OH", position: 6, start: SPOT.backLeft },
-      ],
-      ball: [
-        { action: "serve", at: BEAT.serve, by: 1 },
-        { action: "land", at: BEAT.serve + SERVE_FLIGHT_MS, point: LANDING.serve },
-      ],
-    }),
+    FOUR_TWO_SPECIALIZED_SERVE.mAuf1,
     defineScene({
       id: "m-auf-1-receive",
       title: "M auf 1 - Annahme",

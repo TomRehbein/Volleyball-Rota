@@ -6,8 +6,8 @@
 }
 
 .tools-row button,
-.tools-row a,
-.tools-dialog select {
+.tools-dialog select,
+.tools-dialog textarea {
   color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -19,11 +19,15 @@
   cursor: pointer;
 }
 
-.tools-row a {
-  text-decoration: none;
+.tools-dialog textarea {
+  cursor: text;
+  resize: vertical;
 }
 
-.tools-row a:hover,
+.tools-dialog label {
+  font-size: 0.9375rem;
+}
+
 .tools-row button:hover {
   border-color: var(--color-accent);
 }

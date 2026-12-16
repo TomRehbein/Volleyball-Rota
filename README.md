@@ -5,7 +5,7 @@ Animierte Laufwege für Volleyball-Spielsysteme (6-0, 4-2, 5-1, 6-2). Spieler:in
 Bedienung:
 
 - **Blockabwehr** öffnet die aktuelle Aufstellung. Rotation und gegnerischen Angriff (Außen, Mitte oder Diagonal) wählen. Spieler mit Maus, Touch oder Pfeiltasten verschieben und die Laufwege abspielen. **Speichern** merkt sich die Endpositionen für diese Besetzung und Angriffsseite im Browser. **Standard** löscht die entsprechende Anpassung. Ungespeicherte Änderungen gehen beim Wechsel oder Schließen verloren.
-- **Feedback ↗** öffnet einen GitHub-Issue-Entwurf mit System, Szene und Link. Zum Veröffentlichen ist ein GitHub-Konto nötig. Das Feedback ist nach dem Absenden öffentlich.
+- **Feedback** öffnet ein kleines Formular. Die Nachricht landet mit System, Szene und Link als öffentliches GitHub-Issue im Repo. Ein GitHub-Konto ist nicht nötig.
 
 - Varianten: Systeme mit mehreren Spielweisen zeigen Chips für **Annahme** (z. B. W-Form, 4er, 3er) und **Abwehr** (lange / kurze 6). Die Auswahl steht in der URL (`?annahme=4er&abwehr=kurze-6`, nur Abweichungen vom Standard).
 - Tastatur: `←` / `→` vorherige / nächste Szene, `Leertaste` Play/Pause, `,` / `.` 100 ms zurück / vor.
@@ -29,6 +29,13 @@ npm run dev     # Dev-Server auf http://localhost:5173
 npm test        # Vitest
 npm run build   # Typecheck + Produktions-Build nach dist/
 ```
+
+### Feedback-API
+
+`api/` ist eine Azure Function (Managed Functions der Static Web App). `POST /api/feedback` legt aus dem Formular ein Issue an. Sie braucht die App-Einstellung `FEEDBACK_GITHUB_TOKEN`: ein Fine-grained Token, das nur für dieses Repo gilt und nur "Issues: Read and write" hat. Eintragen im Azure-Portal unter Static Web App → Einstellungen → Umgebungsvariablen, für jede Static Web App (main und dev). Ohne Token antwortet die API mit 503.
+
+Unter `npm run dev` gibt es die API nicht. Das Formular zeigt dann einen Fehler.
+
 
 Stack: React 19, Vite, TypeScript (strict), react-router, Vitest, vite-plugin-pwa. Deployment als Azure Static Web App (SPA-Fallback in `public/staticwebapp.config.json`).
 

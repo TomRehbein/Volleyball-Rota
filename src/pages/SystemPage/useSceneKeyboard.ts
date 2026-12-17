@@ -24,6 +24,7 @@ export const useSceneKeyboard = ({ prevPath, nextPath, togglePlayback, step }: S
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
+      if (document.querySelector("dialog[open]")) return;
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (handlesKeyItself(event.target, event.key)) return;
 

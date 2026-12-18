@@ -13,7 +13,7 @@ Bedienung:
 - Ansicht (Chips unter der Steuerleiste, pro Gerät gespeichert):
   - **Laufwege**: Jeder Weg erscheint kurz bevor er gelaufen wird (blass) und verschwindet hinter dem Spieler, sobald er gelaufen ist. Linienart = Zweck: durchgezogen = Laufweg, dick = Anlauf, gestrichelt = Sicherung, gepunktet = Rückweg.
   - **Zonen**: Raster der Positionen 1–6.
-  - **Verantwortungsbereiche** zeigen in Abwehrszenen, wer welche Fläche hinter dem Block verteidigt. Beim Einschalten hält die Animation am gegnerischen Angriff an. Die Flächen sind bis zum Abwehrkontakt sichtbar. Die Grenzen dienen als Orientierung und berücksichtigen die Angriffsseite sowie die kurze oder lange 6.
+  - **Verantwortungsbereiche** zeigen in Abwehrszenen, wer welche Fläche hinter dem Block verteidigt. Beim Einschalten hält die Animation am gegnerischen Angriff an. Die Flächen sind bis zum Abwehrkontakt sichtbar. Die Grenzen dienen als Orientierung und berücksichtigen die Angriffsseite sowie die kurze oder lange 6. Bei langer 6 deckt die 6 die gesamte Grundlinie einschließlich beider Ecken ab. Bei kurzer 6 teilen sich die 5 und die 1 die Grundlinie.
   - **Überlappung**: Rund um jeden Aufschlag Linien zwischen den Nachbarn, die in Reihenfolge stehen müssen (grün = ok, rot = Überlappung). Gilt nur für die annehmende Mannschaft.
   - **Lernmodus**: Hält an jedem Ballkontakt an, davor Zeitlupe. „Abspielen“ läuft bis zum nächsten Kontakt.
 - Spieler: Buchstabe = Rolle, kleine Zahl = Position (in der vollen Rotation live), gestrichelter Innenring = Hinterfeld. Auf der Bank (Wechselzone links) blass.

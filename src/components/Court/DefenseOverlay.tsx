@@ -12,13 +12,14 @@ interface Area {
   y: number;
 }
 
+// Long six covers both deep corners and steps farther forward in the middle.
 // Floor defenders only. The block at the net has no separate floor assignment.
 const MIDDLE: Area[] = [
   { position: 2, points: "0,0 50,0 50,40 0,48", x: 30, y: 23 },
   { position: 4, points: "50,0 100,0 100,48 50,40", x: 70, y: 23 },
-  { position: 5, points: "0,48 50,40 28,100 0,100", x: 29, y: 57 },
-  { position: 6, points: "50,40 72,100 28,100", x: 50, y: 70 },
-  { position: 1, points: "50,40 100,48 100,100 72,100", x: 71, y: 57 },
+  { position: 5, points: "0,48 50,40 50,60 0,80", x: 29, y: 57 },
+  { position: 6, points: "0,80 50,60 100,80 100,100 0,100", x: 50, y: 73 },
+  { position: 1, points: "50,40 100,48 100,80 50,60", x: 71, y: 57 },
 ];
 
 const SHORT_SIX: Area[] = [
@@ -31,9 +32,9 @@ const SHORT_SIX: Area[] = [
 // Outside attack from our right. Mirror the areas for an attack from our left.
 const wingAreas = (front: CourtPosition, mirror: boolean): Area[] => [
   { position: front, points: "0,0 64,0 57,37 0,49", x: 31, y: 23 },
-  { position: mirror ? 1 : 5, points: "0,49 57,37 27,100 0,100", x: 31, y: 59 },
-  { position: 6, points: "57,37 77,100 27,100", x: 53, y: 70 },
-  { position: mirror ? 5 : 1, points: "64,0 100,0 100,100 77,100 57,37", x: 84, y: 45 },
+  { position: mirror ? 1 : 5, points: "0,49 57,37 57,60 0,80", x: 31, y: 59 },
+  { position: 6, points: "0,80 57,60 100,80 100,100 0,100", x: 55, y: 73 },
+  { position: mirror ? 5 : 1, points: "64,0 100,0 100,80 57,60 57,37", x: 84, y: 45 },
 ];
 
 export const defenseAreas = (scene: Scene) => {

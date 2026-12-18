@@ -33,6 +33,15 @@ for (const system of ALL_SYSTEMS) {
       const dig = scene.contacts?.find((c) => c.action === "dig");
       if (!defense || !attack || !dig) throw new Error(scene.id);
       const { areas, mirror } = defense;
+      // Include both corners and check that no other area claims the back line.
+      for (let x = 0; x <= 100; x++) {
+        const owners = areas.filter((a) => contains(a.points, { x, y: 100 }, mirror)).map((a) => a.position);
+        if (system.selected?.abwehr === "kurze-6") {
+          expect(owners).toEqual(x === 50 ? [5, 1] : [x < 50 ? 5 : 1]);
+        } else {
+          expect(owners).toEqual([6]);
+        }
+      }
       const markup = renderAt(scene, attack.at);
       expect(markup.match(/<polygon/g)).toHaveLength(scene.id === "abwehr-mitte" ? 5 : 4);
       expect(renderAt(scene, dig.at)).toBe(markup);

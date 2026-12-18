@@ -295,7 +295,7 @@ export const sixZero = withVariants({
       { id: "3er", label: "3er", hint: "Nur das Hinterfeld nimmt an, vorne wird angegriffen" },
     ],
     abwehr: [
-      { id: "lange-6", label: "Lange 6", hint: "6 hinten sichert die Tiefe; eine Finte hinter den Block muss 1 erlaufen" },
+      { id: "lange-6", label: "Lange 6", hint: "Die 6 sichert die gesamte Grundlinie, die 1 übernimmt Finten hinter dem Block" },
       { id: "kurze-6", label: "Kurze 6", hint: "6 vorne wartet hinter dem Block auf Finten; 5 und 1 decken die Tiefe" },
     ],
   },

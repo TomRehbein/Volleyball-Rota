@@ -274,3 +274,32 @@
     transition: none;
   }
 }
+
+/* Serve receive */
+
+.court__area polygon {
+  fill-opacity: 0.26;
+  stroke: var(--court-ink);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5 1;
+}
+
+.court__area rect {
+  stroke: var(--court-ink);
+  stroke-width: 0.4;
+}
+
+.court__area text {
+  font-size: 4px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.court__area--dimmed {
+  opacity: 0.35;
+}
+
+.court__area--focused polygon {
+  fill-opacity: 0.48;
+}

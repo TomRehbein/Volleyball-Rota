@@ -102,11 +102,12 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
               focusRole={focusRole}
               showPaths={view.paths}
               showZones={view.zones}
+              showResponsibilities={view.responsibilities}
               showOverlap={view.overlap}
             />
           </div>
           <PlaybackControls timeline={timeline} markers={markers} />
-          <ViewToggles options={view} onToggle={toggleView} />
+          <ViewToggles hasReception={!!scene.receptions?.length} options={view} onToggle={toggleView} />
           <SceneSwitcher system={system} scene={scene} role={role} />
           <ScenePager prevPath={prevPath} nextPath={nextPath} />
         </section>

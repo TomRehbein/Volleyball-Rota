@@ -36,6 +36,7 @@ export const fourTwoLibero: GameSystem = withFullRotation({
       title: "S auf 1 - Annahme",
       group: "S auf 1",
       phase: "receive",
+      receivers: [5, 6, 1],
       players: [
         {
           role: "S", position: 1, start: SPOT.receiveRight,
@@ -124,6 +125,7 @@ export const fourTwoLibero: GameSystem = withFullRotation({
       title: "A auf 1 - Annahme",
       group: "A auf 1",
       phase: "receive",
+      receivers: [5, 6, 1],
       players: [
         {
           role: "OH", position: 1, start: SPOT.receiveRight,
@@ -211,6 +213,7 @@ export const fourTwoLibero: GameSystem = withFullRotation({
       title: "M auf 1 - Annahme",
       group: "M auf 1",
       phase: "receive",
+      receivers: [5, 6, 1],
       players: [
         {
           role: "L", position: 1, start: SPOT.receiveRight,

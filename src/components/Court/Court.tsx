@@ -1,5 +1,6 @@
 import type { Role, Scene } from "../../model/types";
 import type { FrameSource } from "../../engine/useFrame";
+import { ReceptionOverlay } from "./ReceptionOverlay";
 import { CourtFloor } from "./CourtFloor";
 import { OverlapOverlay } from "./OverlapOverlay";
 import { PlayerPaths } from "./PlayerPaths";
@@ -16,6 +17,7 @@ export interface CourtView {
   showPaths?: boolean;
   /** Overlays the six court zones. */
   showZones?: boolean;
+  showResponsibilities?: boolean;
   /** Shows the rotation-order check around every serve. */
   showOverlap?: boolean;
 }
@@ -25,7 +27,7 @@ interface CourtProps extends CourtView {
   timeline: FrameSource;
 }
 
-export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones = false, showOverlap = false }: CourtProps) => {
+export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones = false, showResponsibilities, showOverlap = false }: CourtProps) => {
   const hasLibero = scene.players.some((p) => p.role === "L");
 
   return (
@@ -36,6 +38,9 @@ export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones
       aria-label={scene.title}
     >
       <CourtFloor showZones={showZones} showSubstitutionZone={hasLibero} />
+      {showResponsibilities && scene.receptions?.length ? (
+        <ReceptionOverlay scene={scene} timeline={timeline} focusRole={focusRole} />
+      ) : null}
       {showOverlap && <OverlapOverlay scene={scene} timeline={timeline} />}
       {showPaths ? (
         <PlayerPaths scene={scene} timeline={timeline} focusRole={focusRole} />

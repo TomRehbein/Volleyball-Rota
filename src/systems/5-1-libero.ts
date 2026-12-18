@@ -37,6 +37,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 1 - Annahme",
       group: "S auf 1",
       phase: "receive",
+      receivers: [5, 6, 2],
       players: [
         {
           role: "S", position: 1, start: { x: 75, y: 88 },
@@ -127,6 +128,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 6 - Annahme",
       group: "S auf 6",
       phase: "receive",
+      receivers: [4, 5, 1],
       players: [
         {
           role: "OH", position: 1, start: SPOT.receiveRight,
@@ -218,6 +220,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 5 - Annahme",
       group: "S auf 5",
       phase: "receive",
+      receivers: [3, 6, 1],
       players: [
         {
           role: "L", position: 1, start: SPOT.receiveRight,
@@ -309,6 +312,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 4 - Annahme",
       group: "S auf 4",
       phase: "receive",
+      receivers: [2, 5, 6],
       players: [
         {
           role: "OPP", position: 1, start: { x: 95, y: 95 },
@@ -399,6 +403,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 3 - Annahme",
       group: "S auf 3",
       phase: "receive",
+      receivers: [4, 5, 1],
       players: [
         {
           role: "OH", position: 1, start: SPOT.receiveRight,
@@ -488,6 +493,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       title: "S auf 2 - Annahme",
       group: "S auf 2",
       phase: "receive",
+      receivers: [3, 6, 1],
       players: [
         {
           role: "L", position: 1, start: SPOT.receiveRight,

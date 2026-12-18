@@ -8,6 +8,7 @@ import type {
   PlayerTrack,
   Point,
   PositionChange,
+  Reception,
   Role,
   Scene,
   Track,
@@ -149,6 +150,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
 
   const contacts: Contact[] = [];
   const chapters: Chapter[] = [];
+  const receptions: Reception[] = [];
 
   const enter = (step: RotationStep, previous: RotationStep | undefined): void => {
     const end = step.offset;
@@ -177,6 +179,9 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
     if (i > 0) enter(step, steps[i - 1]);
     chapters.push({ at: step.offset, label: step.scene.title });
     for (const player of everyone) play(player.track, player.trackIn(step), step.offset);
+    for (const { from, until, receivers } of step.scene.receptions ?? []) {
+      receptions.push({ from: from + step.offset, until: until + step.offset, receivers });
+    }
     for (const contact of step.scene.contacts ?? []) {
       const scenePlayer = contact.player === undefined ? undefined : step.scene.players[contact.player];
       const index = scenePlayer ? indexOf(step, scenePlayer) : -1;
@@ -208,6 +213,7 @@ export const fullRotation = (scenes: readonly Scene[]): Scene => {
     })),
     contacts,
     chapters,
+    receptions,
   };
 };
 

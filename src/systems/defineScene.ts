@@ -9,6 +9,7 @@ import type {
   Phase,
   PlayerTrack,
   Point,
+  Receivers,
   Role,
   Scene,
 } from "../model/types";
@@ -46,6 +47,7 @@ export interface SceneSpec {
   group: string;
   phase: Exclude<Phase, "rotation">;
   players: readonly PlayerSpec[];
+  receivers?: Receivers;
   ball?: readonly ContactSpec[];
 }
 
@@ -76,7 +78,7 @@ const resolvePlayer = ({ role, position, start, moves = [] }: PlayerSpec): Playe
 };
 
 /** Builds a playable scene: derives move timings from pace and pins ball contacts to the touching player. */
-export const defineScene = ({ ball, ...spec }: SceneSpec): Scene => {
+export const defineScene = ({ ball, receivers, ...spec }: SceneSpec): Scene => {
   const players = spec.players.map(resolvePlayer);
   const contacts = ball?.map((contact): Contact => {
     if (contact.by === undefined) return { at: contact.at, action: contact.action, point: contact.point };
@@ -85,5 +87,11 @@ export const defineScene = ({ ball, ...spec }: SceneSpec): Scene => {
     if (!track) throw new Error(`Scene "${spec.id}": no player on position ${contact.by}`);
     return { at: contact.at, action: contact.action, point: positionAt(track, contact.at), player };
   });
-  return { ...spec, players, ...(contacts && { contacts }) };
+  const scene: Scene = { ...spec, players, ...(contacts && { contacts }) };
+  if (receivers) {
+    const pass = contacts?.find((contact) => contact.action === "pass");
+    if (!pass) throw new Error(`Scene "${spec.id}": receivers need a pass`);
+    scene.receptions = [{ from: 0, until: pass.at, receivers }];
+  }
+  return scene;
 };

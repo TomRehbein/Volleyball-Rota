@@ -76,20 +76,7 @@ export interface Chapter {
   label: string;
 }
 
-/** Receivers from left to right, short row before deep row. */
-export type Receivers =
-  | readonly [CourtPosition, CourtPosition, CourtPosition]
-  | readonly [4, 5, 6, 1]
-  | readonly [4, 6, 2, 5, 1];
-
-export interface Reception {
-  from: number;
-  until: number;
-  receivers: Receivers;
-}
-
 export interface Scene {
-  receptions?: readonly Reception[];
   /** URL-safe, unique within its system, e.g. "s1-serve". */
   id: string;
   title: string;

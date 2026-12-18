@@ -1,4 +1,4 @@
-import type { CourtPosition, Point, Receivers, Scene, VariantSelection } from "../model/types";
+import type { CourtPosition, Point, Scene, VariantSelection } from "../model/types";
 import { defineScene, type PlayerSpec } from "./defineScene";
 import { withVariants } from "./variants";
 import { BEAT, DEFENSE_BEAT, LANDING, OPPONENT, SERVE_FLIGHT_MS, SPOT } from "./spots";
@@ -6,9 +6,8 @@ import { BEAT, DEFENSE_BEAT, LANDING, OPPONENT, SERVE_FLIGHT_MS, SPOT } from "./
 type Spots = Record<CourtPosition, Point>;
 
 /** Where everyone stands at the opponent's serve; the setter on 3 always waits at the net. */
-const RECEIVE: Record<string, Spots & { receivers: Receivers }> = {
+const RECEIVE: Record<string, Spots> = {
   w: {
-    receivers: [4, 6, 2, 5, 1],
     1: { x: 70, y: 78 },
     2: { x: 82, y: 42 },
     3: { x: 57, y: 8 },
@@ -17,7 +16,6 @@ const RECEIVE: Record<string, Spots & { receivers: Receivers }> = {
     6: { x: 50, y: 52 },
   },
   "4er": {
-    receivers: [4, 5, 6, 1],
     1: { x: 80, y: 68 },
     2: { x: 88, y: 12 },
     3: { x: 57, y: 8 },
@@ -26,7 +24,6 @@ const RECEIVE: Record<string, Spots & { receivers: Receivers }> = {
     6: { x: 55, y: 78 },
   },
   "3er": {
-    receivers: [5, 6, 1],
     1: SPOT.receiveRight,
     2: { x: 95, y: 33 },
     3: { x: 57, y: 8 },
@@ -44,7 +41,7 @@ const BASE: Record<string, Spots> = {
   "kurze-6": { ...FRONT_ROW, 1: { x: 80, y: 75 }, 5: { x: 20, y: 75 }, 6: { x: 50, y: 40 } },
 };
 
-const spotsFor = <T extends Spots>(spots: Record<string, T>, id: string | undefined): T => {
+const spotsFor = (spots: Record<string, Spots>, id: string | undefined): Spots => {
   const found = id === undefined ? undefined : spots[id];
   if (!found) throw new Error(`6-0: unknown variant "${id}"`);
   return found;
@@ -77,13 +74,12 @@ const serveScene = (base: Spots): Scene =>
   });
 
 /** Serve receive: 6 passes, whoever is on 3 sets, 4 attacks, 2 fakes on the right, the rest covers. */
-const receiveScene = (start: Spots & { receivers: Receivers }, base: Spots): Scene =>
+const receiveScene = (start: Spots, base: Spots): Scene =>
   defineScene({
     id: "jede-rotation-receive",
     title: "Jede Rotation - Annahme",
     group: "Jede Rotation",
     phase: "receive",
-    receivers: start.receivers,
     players: [
       {
         role: "U", position: 1, start: start[1],

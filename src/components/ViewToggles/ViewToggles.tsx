@@ -2,7 +2,7 @@ import type { ViewOption, ViewOptions } from "../../pages/SystemPage/useViewOpti
 import "./ViewToggles.css";
 
 interface ViewTogglesProps {
-  hasReception: boolean;
+  isDefense: boolean;
   options: ViewOptions;
   onToggle: (option: ViewOption) => void;
 }
@@ -10,14 +10,14 @@ interface ViewTogglesProps {
 const TOGGLES: readonly { option: ViewOption; label: string; hint: string }[] = [
   { option: "paths", label: "Laufwege", hint: "Kommende Laufwege mit Pfeil" },
   { option: "zones", label: "Zonen", hint: "Die sechs Positionen als Raster" },
-  { option: "responsibilities", label: "Verantwortungsbereiche", hint: "Wer nimmt wo an? Ungefähre Aufteilung bis zum Annahmekontakt" },
+  { option: "responsibilities", label: "Verantwortungsbereiche", hint: "Zeigt die Feldabwehr und hält beim gegnerischen Angriff an" },
   { option: "overlap", label: "Überlappung", hint: "Rotationsordnung beim Aufschlag prüfen" },
   { option: "learn", label: "Lernmodus", hint: "Hält an jedem Ballkontakt an, Zeitlupe davor" },
 ];
 
-export const ViewToggles = ({ options, onToggle, hasReception }: ViewTogglesProps) => (
+export const ViewToggles = ({ options, onToggle, isDefense }: ViewTogglesProps) => (
   <ul className="view-toggles" aria-label="Ansicht">
-    {TOGGLES.filter(({ option }) => option !== "responsibilities" || hasReception).map(({ option, label, hint }) => (
+    {TOGGLES.filter(({ option }) => option !== "responsibilities" || isDefense).map(({ option, label, hint }) => (
       <li key={option}>
         <button
           type="button"

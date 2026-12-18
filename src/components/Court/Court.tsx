@@ -1,6 +1,6 @@
 import type { Role, Scene } from "../../model/types";
 import type { FrameSource } from "../../engine/useFrame";
-import { ReceptionOverlay } from "./ReceptionOverlay";
+import { DefenseOverlay } from "./DefenseOverlay";
 import { CourtFloor } from "./CourtFloor";
 import { OverlapOverlay } from "./OverlapOverlay";
 import { PlayerPaths } from "./PlayerPaths";
@@ -38,8 +38,8 @@ export const Court = ({ scene, timeline, focusRole, showPaths = false, showZones
       aria-label={scene.title}
     >
       <CourtFloor showZones={showZones} showSubstitutionZone={hasLibero} />
-      {showResponsibilities && scene.receptions?.length ? (
-        <ReceptionOverlay scene={scene} timeline={timeline} focusRole={focusRole} />
+      {showResponsibilities && scene.phase === "defense" ? (
+        <DefenseOverlay scene={scene} timeline={timeline} focusRole={focusRole} />
       ) : null}
       {showOverlap && <OverlapOverlay scene={scene} timeline={timeline} />}
       {showPaths ? (

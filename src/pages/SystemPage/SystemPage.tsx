@@ -107,7 +107,20 @@ export const SystemPage = ({ system, scene }: SystemPageProps) => {
             />
           </div>
           <PlaybackControls timeline={timeline} markers={markers} />
-          <ViewToggles hasReception={!!scene.receptions?.length} options={view} onToggle={toggleView} />
+          <ViewToggles
+            isDefense={scene.phase === "defense"}
+            options={view}
+            onToggle={(option) => {
+              if (option === "responsibilities" && !view.responsibilities) {
+                const attack = scene.contacts?.find((c) => c.action === "attack" && c.player === undefined);
+                if (attack) {
+                  timeline.pause();
+                  timeline.seek(attack.at);
+                }
+              }
+              toggleView(option);
+            }}
+          />
           <SceneSwitcher system={system} scene={scene} role={role} />
           <ScenePager prevPath={prevPath} nextPath={nextPath} />
         </section>

@@ -52,15 +52,15 @@ export const fourTwoSpecializedV2: GameSystem = withFullRotation({
           ],
         },
         {
-          // Stacked in the middle with S and M, runs out to 4 behind them.
-          role: "OH", position: 2, start: { x: 58, y: 30 },
+          // Stacked in the middle with S and M, runs out to 4.
+          role: "OH", position: 2, start: { x: 58, y: 20 },
           moves: [
             { to: SPOT.approachLeft, at: BEAT.serve, pace: "run" },
             ...OUTSIDE_ATTACK,
           ],
         },
         {
-          role: "MB", position: 3, start: { x: 50, y: 20 },
+          role: "MB", position: 3, start: { x: 50, y: 30 },
           moves: [
             { to: MIDDLE_APPROACH, at: BEAT.serve + 800, pace: "jog" },
             ...MIDDLE_DECOY,

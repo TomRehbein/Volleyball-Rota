@@ -89,8 +89,7 @@ export interface Scene {
   chapters?: readonly Chapter[];
 }
 
-/** Each choice within a system has a matching URL query parameter. */
-export type VariantAxis = "annahme" | "abwehr" | "libero" | "variante";
+export type VariantAxis = "annahme" | "abwehr" | "libero" | "variante" | "besetzung";
 
 export interface VariantOption {
   /** URL-safe, unique within its axis, e.g. "w". */
@@ -99,6 +98,7 @@ export interface VariantOption {
   label: string;
   /** One-line explanation for players. */
   hint: string;
+  withoutLibero?: { label: string; hint: string };
 }
 
 export type VariantOptions = Partial<Record<VariantAxis, readonly [VariantOption, ...VariantOption[]]>>;

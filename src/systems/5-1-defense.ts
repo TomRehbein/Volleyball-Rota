@@ -11,7 +11,7 @@ const QUICK_DECOY: MoveSpec = { to: SPOT.quickMiddle, arrive: DEFENSE_BEAT.set +
  * Each scene runs block/defense → dig → setter penetration → counter-attack with coverage → back to base.
  * Blockers back off the net as soon as they land, so they are ready to attack again.
  */
-export const fiveOneDefense = (libero: "5" | "6" | "ohne"): Scene[] => [
+export const fiveOneDefense = (libero: "5" | "6"): Scene[] => [
   defineScene({
     id: "abwehr-aussen",
     title: "Abwehr - Angriff über Außen",
@@ -64,7 +64,7 @@ export const fiveOneDefense = (libero: "5" | "6" | "ohne"): Scene[] => [
         ],
       },
       {
-        role: libero === "5" ? "OH" : libero === "6" ? "L" : "MB", position: 6, start: SPOT.backMiddle,
+        role: libero === "5" ? "OH" : "L", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: { x: 56, y: 88 }, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: SPOT.coverLeftInside, arrive: DEFENSE_BEAT.attack, pace: "sprint", kind: "cover" },
@@ -132,7 +132,7 @@ export const fiveOneDefense = (libero: "5" | "6" | "ohne"): Scene[] => [
         ],
       },
       {
-        role: libero === "5" ? "OH" : libero === "6" ? "L" : "MB", position: 6, start: SPOT.backMiddle,
+        role: libero === "5" ? "OH" : "L", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: SPOT.defenseDeep, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: { x: 72, y: 42 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -201,7 +201,7 @@ export const fiveOneDefense = (libero: "5" | "6" | "ohne"): Scene[] => [
         ],
       },
       {
-        role: libero === "5" ? "OH" : libero === "6" ? "L" : "MB", position: 6, start: SPOT.backMiddle,
+        role: libero === "5" ? "OH" : "L", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: { x: 44, y: 88 }, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: { x: 72, y: 42 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },

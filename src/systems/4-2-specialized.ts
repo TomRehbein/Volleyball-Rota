@@ -7,6 +7,7 @@ export const fourTwoSpecialized = {
   id: "specialized",
   label: "Klassisch",
   hint: "Nach der Annahme greifen Außen und Mitte je nach Rotation über 4 oder 2 an · Libero für die Mitte · Zuspiel von 2",
+  withoutLibero: { label: "Klassisch", hint: "Nach der Annahme greifen Außen und Mitte je nach Rotation über 4 oder 2 an · Mitte verteidigt auf 6 · Zuspiel von 2" },
   scenes: [
     FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({

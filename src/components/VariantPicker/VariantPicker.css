@@ -40,6 +40,24 @@
   touch-action: manipulation;
 }
 
+.variant-picker__switch {
+  gap: 0.5rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.variant-picker__switch::before {
+  content: "";
+  width: 1.75rem;
+  height: 1rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 0.5rem center, var(--color-surface) 0.35rem, transparent 0.38rem) var(--color-text-muted);
+}
+
+.variant-picker__switch[aria-checked="true"]::before {
+  background: radial-gradient(circle at 1.25rem center, var(--color-on-accent) 0.35rem, transparent 0.38rem) var(--color-accent);
+}
+
 .variant-picker__chip[aria-current] {
   border-color: var(--color-accent);
   background: var(--color-accent);

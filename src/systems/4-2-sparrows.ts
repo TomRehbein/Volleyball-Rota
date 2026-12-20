@@ -5,6 +5,7 @@ export const fourTwoSparrows = {
   id: "sparrows",
   label: "TSC Sparrows",
   hint: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
+  withoutLibero: { label: "TSC Sparrows", hint: "Außen auf 5, Zuspieler auf 6, Mitte auf 1 · Zuspiel von 2" },
   scenes: [
     defineScene({
       id: "s-auf-1-serve",

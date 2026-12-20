@@ -1,14 +1,29 @@
-import type { GameSystem, Scene, VariantAxis, VariantOptions, VariantSelection } from "../model/types";
+import type { GameSystem, Scene, VariantAxis, VariantOption, VariantOptions, VariantSelection } from "../model/types";
 import { withFullRotation } from "./fullRotation";
 
-export const VARIANT_AXES: readonly VariantAxis[] = ["annahme", "abwehr", "libero", "variante"];
+export const VARIANT_AXES: readonly VariantAxis[] = ["annahme", "abwehr", "libero", "variante", "besetzung"];
 
 export const VARIANT_AXIS_LABELS: Record<VariantAxis, string> = {
   annahme: "Annahme",
   abwehr: "Abwehr",
   libero: "Libero",
   variante: "Variante",
+  besetzung: "Libero",
 };
+
+export const liberoOptions = [
+  { id: "mit", label: "mit Lib", hint: "Der Libero übernimmt im Hinterfeld" },
+  { id: "ohne", label: "ohne Lib", hint: "Der ausgewechselte Spieler bleibt im Feld" },
+] as const;
+
+export const variantText = (option: VariantOption, selected?: VariantSelection) =>
+  selected?.besetzung === "ohne" && option.withoutLibero ? option.withoutLibero : option;
+
+export const withoutLibero = (scenes: Scene[], role: "MB" | "S"): Scene[] =>
+  scenes.map((scene) => ({
+    ...scene,
+    players: scene.players.map((player) => player.role === "L" ? { ...player, role } : player),
+  }));
 
 /** Every option combination, e.g. W × lange 6, W × kurze 6, 4er × lange 6, … */
 const combinations = (variants: VariantOptions): VariantSelection[] =>

@@ -18,13 +18,22 @@ const variantPaths = [
   { axis: "variante", id: "sparrows", slug: "tsc-sparrows" },
   { axis: "libero", id: "5", slug: "l-auf-5" },
   { axis: "libero", id: "6", slug: "l-auf-6" },
-  { axis: "libero", id: "ohne", slug: "ohne-l" },
+  { axis: "besetzung", id: "ohne", slug: "ohne-lib" },
 ] as const;
 
 export const systemFromPath = (systemId: string, segments: readonly (string | undefined)[], params: URLSearchParams) => {
   const id = systemId === "5-1" ? "5-1-libero" : systemId;
   const requested = variantsFromParams(params);
+  // Older 5-1 links without a libero always put the middle blocker on 6.
+  if (id === "5-1-libero" && (requested.libero === "ohne" || segments.includes("ohne-l"))) {
+    requested.libero = "6";
+    requested.besetzung = "ohne";
+  }
   for (const segment of segments) {
+    if (id === "5-1-libero" && (segment === "m-auf-5" || segment === "m-auf-6")) {
+      requested.libero = segment === "m-auf-5" ? "5" : "6";
+      requested.besetzung = "ohne";
+    }
     const option = variantPaths.find(({ slug }) => slug === segment);
     if (option) requested[option.axis] = option.id;
   }
@@ -33,7 +42,9 @@ export const systemFromPath = (systemId: string, segments: readonly (string | un
 
 /** Scene URL with the selected variants, e.g. `/6-0/4er/lange-6/jede-rotation-receive`. */
 export const scenePath = (system: GameSystem, sceneId: string, role?: Role): string => {
-  const slugs = variantPaths.filter(({ axis, id }) => system.selected?.[axis] === id).map(({ slug }) => slug);
+  const slugs = system.selected?.libero && system.selected.besetzung === "ohne"
+    ? [`m-auf-${system.selected.libero}`]
+    : variantPaths.filter(({ axis, id }) => system.selected?.[axis] === id).map(({ slug }) => slug);
   const path = [systemPath(system.id), ...slugs, sceneId].join("/");
   return role ? `${path}?${ROLE_PARAM}=${role}` : path;
 };

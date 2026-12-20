@@ -23,7 +23,7 @@ import { useSwipe } from "./useSwipe";
 import { useViewOptions } from "./useViewOptions";
 import { ViewToggles } from "../../components/ViewToggles/ViewToggles";
 import { VariantPicker } from "../../components/VariantPicker/VariantPicker";
-import { VARIANT_AXES } from "../../systems/variants";
+import { VARIANT_AXES, variantText } from "../../systems/variants";
 import { SceneTools } from "./SceneTools";
 import "./SystemPage.css";
 
@@ -47,8 +47,11 @@ const markersOf = (scene: Scene): readonly Chapter[] => scene.chapters ?? keyCon
 /** Explanations of the chosen variants, e.g. what "Kurze 6" means. */
 const variantHints = ({ variants, selected }: GameSystem): string[] =>
   VARIANT_AXES.flatMap((axis) => {
+    if (axis === "besetzung") return [];
     const option = variants?.[axis]?.find((o) => o.id === selected?.[axis]);
-    return option ? [`${option.label}: ${option.hint}`] : [];
+    if (!option) return [];
+    const { label, hint } = variantText(option, selected);
+    return [`${label}: ${hint}`];
   });
 
 export const SystemPage = ({ system, scene }: SystemPageProps) => {

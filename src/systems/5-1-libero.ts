@@ -1,11 +1,10 @@
 import type { Scene } from "../model/types";
 import { defineScene } from "./defineScene";
-import { withVariants } from "./variants";
+import { liberoOptions, withoutLibero, withVariants } from "./variants";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 import { fiveOneDefense } from "./5-1-defense";
 
-export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
-  const middleRole = libero === "ohne" ? "MB" : "L";
+export function fiveOneRotations(libero: "5" | "6"): Scene[] {
   const middleBase = libero === "5" ? SPOT.backLeft : SPOT.backMiddle;
   const outsideBase = libero === "5" ? SPOT.backMiddle : SPOT.backLeft;
   const middleServe = libero === "5" ? SPOT.serveLeft : SPOT.serveMiddle;
@@ -31,7 +30,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
         { role: "MB", position: 3, start: SPOT.netMiddle },
         { role: "OPP", position: 4, start: SPOT.netRight },
         { role: "OH", position: 5, start: outsideBase },
-        { role: middleRole, position: 6, start: middleBase },
+        { role: "L", position: 6, start: middleBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -88,7 +87,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
           ],
         },
         {
-          role: middleRole, position: 6, start: SPOT.receiveMiddle,
+          role: "L", position: 6, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
@@ -120,7 +119,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
         { role: "MB", position: 2, start: SPOT.netMiddle },
         { role: "OPP", position: 3, start: SPOT.netRight },
         { role: "OH", position: 4, start: SPOT.netLeft },
-        { role: middleRole, position: 5, start: middleBase },
+        { role: "L", position: 5, start: middleBase },
         { role: "S", position: 6, start: SPOT.backRight },
       ],
       ball: [
@@ -171,7 +170,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
           ],
         },
         {
-          role: middleRole, position: 5, start: SPOT.receiveMiddle,
+          role: "L", position: 5, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 60 }, at: BEAT.pass, pace: "jog" },
@@ -226,7 +225,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
       phase: "receive",
       players: [
         {
-          role: middleRole, position: 1, start: SPOT.receiveRight,
+          role: "L", position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 60 }, at: BEAT.pass, pace: "sprint" },
@@ -303,7 +302,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
         { role: "MB", position: 3, start: SPOT.netMiddle },
         { role: "S", position: 4, start: SPOT.netRight },
         { role: "OH", position: 5, start: outsideBase },
-        { role: middleRole, position: 6, start: middleBase },
+        { role: "L", position: 6, start: middleBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -360,7 +359,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
           ],
         },
         {
-          role: middleRole, position: 6, start: SPOT.receiveRight,
+          role: "L", position: 6, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
@@ -392,7 +391,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
         { role: "MB", position: 2, start: SPOT.netMiddle },
         { role: "S", position: 3, start: SPOT.netRight },
         { role: "OH", position: 4, start: SPOT.netLeft },
-        { role: middleRole, position: 5, start: middleBase },
+        { role: "L", position: 5, start: middleBase },
         { role: "OPP", position: 6, start: SPOT.backRight },
       ],
       ball: [
@@ -441,7 +440,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
           ],
         },
         {
-          role: middleRole, position: 5, start: SPOT.receiveMiddle,
+          role: "L", position: 5, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
@@ -496,7 +495,7 @@ export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
       phase: "receive",
       players: [
         {
-          role: middleRole, position: 1, start: SPOT.receiveRight,
+          role: "L", position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
@@ -563,14 +562,21 @@ export const fiveOneLibero = withVariants({
   name: "5-1",
   description: "Dreierannahme mit beiden Außen · Zuspiel von 2",
   variants: {
+    besetzung: liberoOptions,
     libero: [
-      { id: "5", label: "L auf 5", hint: "Libero hinten links, Außen hinten in der Mitte" },
-      { id: "6", label: "L auf 6", hint: "Libero hinten in der Mitte, Außen hinten links" },
-      { id: "ohne", label: "ohne L", hint: "Mittelblocker bleibt im Feld und verteidigt auf 6" },
+      {
+        id: "5", label: "L auf 5", hint: "Libero hinten links, Außen hinten in der Mitte",
+        withoutLibero: { label: "M auf 5", hint: "Mitte hinten links, Außen hinten in der Mitte" },
+      },
+      {
+        id: "6", label: "L auf 6", hint: "Libero hinten in der Mitte, Außen hinten links",
+        withoutLibero: { label: "M auf 6", hint: "Mitte hinten in der Mitte, Außen hinten links" },
+      },
     ],
   },
-  build: ({ libero }) => {
-    const option = libero === "6" || libero === "ohne" ? libero : "5";
-    return [...fiveOneRotations(option), ...fiveOneDefense(option)];
+  build: ({ libero, besetzung }) => {
+    const option = libero === "6" ? "6" : "5";
+    const scenes = [...fiveOneRotations(option), ...fiveOneDefense(option)];
+    return besetzung === "ohne" ? withoutLibero(scenes, "MB") : scenes;
   },
 });

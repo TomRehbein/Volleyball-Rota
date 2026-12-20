@@ -107,7 +107,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
       {
         role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
-          { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
+          { to: SPOT.quickDefenseLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachLeft, at: DEFENSE_BEAT.dig, pace: "jog" },
           ...OUTSIDE_COUNTER,
         ],
@@ -125,7 +125,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
       {
         role: "S", position: 2, start: SPOT.netRight,
         moves: [
-          { to: SPOT.offBlockerRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
+          { to: SPOT.quickDefenseRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           ...FRONT_SETTER_SET_AND_COVER,
         ],
       },

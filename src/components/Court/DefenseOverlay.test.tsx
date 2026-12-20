@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { ROLES } from "../../model/roles";
 import { ALL_SYSTEMS } from "../../systems";
 import { positionAt } from "../../engine/positionAt";
 import type { Point, Scene } from "../../model/types";
@@ -60,13 +61,12 @@ for (const system of ALL_SYSTEMS) {
         expect(owners(80, 20)).toEqual([attack.point.x > 50 ? 4 : 2]);
       }
       const markup = renderAt(scene, attack.at);
-      if (system.id === "5-1-libero" && system.selected?.libero !== "5") {
-        expect(markup).toContain(">A 5</text>");
-        expect(markup).toContain(system.selected?.libero === "6" ? ">L 6</text>" : ">M 6</text>");
-      } else if (system.id === "5-1-libero" || system.id === "6-2") {
-        expect(markup).toContain(">L 5</text>");
-        expect(markup).toContain(">A 6</text>");
-      }
+      expect(markup).not.toMatch(/<(text|rect)\b/);
+      const colors = Array.from(markup.matchAll(/fill="([^"]+)"/g), (match) => match[1]);
+      expect(colors).toEqual(areas.map(({ position }) => {
+        const player = scene.players.find((p) => p.position === position)!;
+        return ROLES[player.role].color;
+      }));
       expect(markup.match(/<polygon/g)).toHaveLength(scene.id === "abwehr-mitte" ? 5 : 4);
       expect(renderAt(scene, dig.at)).toBe(markup);
       expect(renderAt(scene, dig.at + 1)).not.toContain("<polygon");
@@ -78,6 +78,10 @@ for (const system of ALL_SYSTEMS) {
           continue;
         }
         if (!area) throw new Error(`Missing defender on ${player.position}`);
+        if (player.position === 4 || player.position === 2) {
+          expect(spot.y).toBeGreaterThanOrEqual(15);
+          expect(spot.y).toBeLessThanOrEqual(16);
+        }
         expect(contains(area.points, spot, mirror)).toBe(true);
         if (dig.player === i) expect(contains(area.points, dig.point, mirror)).toBe(true);
       }

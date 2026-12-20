@@ -12,6 +12,7 @@ export const SystemRoute = () => {
   if (!system) return <Navigate to={DEFAULT_PATH} replace />;
 
   const scene = system.scenes.find((s) => s.id === sceneId);
+  if (scene && systemId !== system.id) return <Navigate to={scenePath(system, scene.id, role)} replace />;
   if (scene) return <SystemPage system={system} scene={scene} />;
 
   const first = system.scenes[0];

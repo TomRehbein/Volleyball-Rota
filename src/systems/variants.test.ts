@@ -1,10 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { positionAt, sceneDuration } from "../engine/positionAt";
 import { SPOT } from "./spots";
-import { getSystem } from "./index";
+import { getSystem, SYSTEMS } from "./index";
 import { scenePath, variantsFromParams } from "../app/paths";
 
 describe("variants", () => {
+  it("lists 4-2 once and opens the basic formation by default", () => {
+    expect(SYSTEMS.filter((s) => s.name.startsWith("4-2")).map((s) => s.id)).toEqual(["4-2"]);
+    expect(getSystem("4-2")?.selected).toEqual({ variante: "basic" });
+  });
+
+  it.each(["basic", "libero", "sparrows", "specialized", "specialized-v2"])(
+    "keeps old 4-2 bookmarks and round-trips the %s option",
+    (variante) => {
+      const system = getSystem(`4-2-${variante}`);
+      if (!system) throw new Error("Missing 4-2 variant");
+      expect(system.selected).toEqual({ variante });
+      const path = scenePath(system, "s-auf-1-serve", "S");
+      const query = variante === "basic" ? "" : `variante=${variante}&`;
+      expect(path).toBe(`/4-2/s-auf-1-serve?${query}rolle=S`);
+      expect(getSystem("4-2", variantsFromParams(new URL(path, "http://x").searchParams))).toBe(system);
+    },
+  );
+
   it("resolves the default options when none are requested", () => {
     expect(getSystem("6-0")?.selected).toEqual({ annahme: "w", abwehr: "lange-6" });
   });

@@ -1,6 +1,4 @@
-import type { GameSystem } from "../model/types";
 import { defineScene, type MoveSpec } from "./defineScene";
-import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SPOT } from "./spots";
 import { FOUR_TWO_SPECIALIZED_SERVE } from "./4-2-specialized-serve";
 import { fourTwoSpecializedDefense } from "./4-2-specialized-defense";
@@ -31,10 +29,10 @@ const SETTER_COVER: readonly MoveSpec[] = [
  * Like 4-2 specialized, but the front row switches right in serve receive:
  * the outside hitter attacks on 4 and the middle blocker on 3 from the first rally on.
  */
-export const fourTwoSpecializedV2: GameSystem = withFullRotation({
-  id: "4-2-specialized-v2",
-  name: "4-2 · Spezialisiert v2",
-  description: "Wie Spezialisiert, aber schon in der Annahme: Außen greift über 4 an, Mitte über 3 · Zuspiel von 2",
+export const fourTwoSpecializedV2 = {
+  id: "specialized-v2",
+  label: "Spezialisiert v2",
+  hint: "Wie Spezialisiert, aber schon in der Annahme: Außen greift über 4 an, Mitte über 3 · Zuspiel von 2",
   scenes: [
     FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({
@@ -229,4 +227,4 @@ export const fourTwoSpecializedV2: GameSystem = withFullRotation({
     }),
     ...fourTwoSpecializedDefense,
   ],
-});
+};

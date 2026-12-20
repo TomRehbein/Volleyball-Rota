@@ -1,12 +1,10 @@
-import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
-import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 
-export const fourTwoSparrows: GameSystem = withFullRotation({
-  id: "4-2-sparrows",
-  name: "4-2 · Sparrows",
-  description: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
+export const fourTwoSparrows = {
+  id: "sparrows",
+  label: "Sparrows",
+  hint: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
   scenes: [
     defineScene({
       id: "s-auf-1-serve",
@@ -276,4 +274,4 @@ export const fourTwoSparrows: GameSystem = withFullRotation({
       ],
     }),
   ],
-});
+};

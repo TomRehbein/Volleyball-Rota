@@ -1,12 +1,10 @@
-import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
-import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 
-export const fourTwoBasic: GameSystem = withFullRotation({
-  id: "4-2-basic",
-  name: "4-2",
-  description: "Jeder verteidigt auf seiner Position · Zuspiel von 3",
+export const fourTwoBasic = {
+  id: "basic",
+  label: "Basis",
+  hint: "Jeder verteidigt auf seiner Position · Zuspiel von 3",
   scenes: [
     defineScene({
       id: "s-auf-1-serve",
@@ -272,4 +270,4 @@ export const fourTwoBasic: GameSystem = withFullRotation({
       ],
     }),
   ],
-});
+};

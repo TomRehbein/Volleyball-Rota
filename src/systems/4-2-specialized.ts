@@ -1,14 +1,12 @@
-import type { GameSystem } from "../model/types";
 import { defineScene } from "./defineScene";
-import { withFullRotation } from "./fullRotation";
 import { BEAT, LANDING, SPOT } from "./spots";
 import { FOUR_TWO_SPECIALIZED_SERVE } from "./4-2-specialized-serve";
 import { fourTwoSpecializedDefense } from "./4-2-specialized-defense";
 
-export const fourTwoSpecialized: GameSystem = withFullRotation({
-  id: "4-2-specialized",
-  name: "4-2 · Spezialisiert",
-  description: "Libero tauscht mit der Mitte · Hinterfeld: Außen 5, Libero 6, Zuspieler 1 · Zuspiel von 2",
+export const fourTwoSpecialized = {
+  id: "specialized",
+  label: "Spezialisiert",
+  hint: "Libero tauscht mit der Mitte · Hinterfeld: Außen 5, Libero 6, Zuspieler 1 · Zuspiel von 2",
   scenes: [
     FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({
@@ -213,4 +211,4 @@ export const fourTwoSpecialized: GameSystem = withFullRotation({
     }),
     ...fourTwoSpecializedDefense,
   ],
-});
+};

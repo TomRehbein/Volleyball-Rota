@@ -1,12 +1,13 @@
 import type { GameSystem, Scene, VariantAxis, VariantOptions, VariantSelection } from "../model/types";
 import { withFullRotation } from "./fullRotation";
 
-export const VARIANT_AXES: readonly VariantAxis[] = ["annahme", "abwehr", "libero"];
+export const VARIANT_AXES: readonly VariantAxis[] = ["annahme", "abwehr", "libero", "variante"];
 
 export const VARIANT_AXIS_LABELS: Record<VariantAxis, string> = {
   annahme: "Annahme",
   abwehr: "Abwehr",
   libero: "Libero",
+  variante: "Variante",
 };
 
 /** Every option combination, e.g. W × lange 6, W × kurze 6, 4er × lange 6, … */

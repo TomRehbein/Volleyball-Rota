@@ -89,8 +89,8 @@ export interface Scene {
   chapters?: readonly Chapter[];
 }
 
-/** Independent choices within a system, also the URL query parameter: serve receive formation and defense. */
-export type VariantAxis = "annahme" | "abwehr" | "libero";
+/** Each choice within a system has a matching URL query parameter. */
+export type VariantAxis = "annahme" | "abwehr" | "libero" | "variante";
 
 export interface VariantOption {
   /** URL-safe, unique within its axis, e.g. "w". */

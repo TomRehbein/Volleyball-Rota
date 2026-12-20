@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { positionAt, sceneDuration } from "../engine/positionAt";
 import { SPOT } from "./spots";
 import { getSystem, SYSTEMS } from "./index";
-import { scenePath, variantsFromParams } from "../app/paths";
+import { scenePath, systemFromPath, variantsFromParams } from "../app/paths";
 
 describe("variants", () => {
   it("lists 4-2 once with three formations and TSC Sparrows last", () => {
@@ -18,15 +18,20 @@ describe("variants", () => {
     expect(getSystem(`4-2-${variante}`)).toBe(getSystem("4-2"));
   });
 
-  it.each(["specialized-v2", "specialized", "sparrows"])(
+  it.each([
+    ["specialized-v2", "spezialisiert"],
+    ["specialized", "klassisch"],
+    ["sparrows", "tsc-sparrows"],
+  ] as const)(
     "keeps old 4-2 bookmarks and round-trips the %s option",
-    (variante) => {
+    (variante, slug) => {
       const system = getSystem(`4-2-${variante}`);
       if (!system) throw new Error("Missing 4-2 variant");
       expect(system.selected).toEqual({ variante });
       const path = scenePath(system, "s-auf-1-serve", "S");
-      expect(path).toBe(`/4-2/s-auf-1-serve?variante=${variante}&rolle=S`);
-      expect(getSystem("4-2", variantsFromParams(new URL(path, "http://x").searchParams))).toBe(system);
+      expect(path).toBe(`/4-2/${slug}/s-auf-1-serve?rolle=S`);
+      expect(systemFromPath("4-2", slug, new URLSearchParams())).toBe(system);
+      expect(systemFromPath("4-2", undefined, new URLSearchParams({ variante }))).toBe(system);
     },
   );
 
@@ -47,9 +52,10 @@ describe("variants", () => {
     const system = getSystem("5-1-libero", libero === "5" ? {} : { libero });
     if (!system) throw new Error("5-1 missing");
     expect(system.selected).toEqual({ libero });
-    expect(scenePath(system, "s-auf-1-serve")).toBe(
-      `/5-1-libero/s-auf-1-serve?libero=${libero}`,
-    );
+    const slug = libero === "ohne" ? "ohne-l" : `l-auf-${libero}`;
+    expect(scenePath(system, "s-auf-1-serve")).toBe(`/5-1/${slug}/s-auf-1-serve`);
+    expect(systemFromPath("5-1", slug, new URLSearchParams())).toBe(system);
+    expect(systemFromPath("5-1-libero", undefined, new URLSearchParams({ libero }))).toBe(system);
     for (const scene of system.scenes) {
       if (libero === "ohne") {
         expect(scene.players.some((p) => p.role === "L")).toBe(false);

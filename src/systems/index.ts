@@ -17,7 +17,7 @@ const FAMILIES: readonly (readonly [GameSystem, ...GameSystem[]])[] = [
   [fourTwoSparrows],
   [fourTwoSpecialized],
   [fourTwoSpecializedV2],
-  [fiveOneLibero],
+  fiveOneLibero,
   [sixTwo],
 ];
 

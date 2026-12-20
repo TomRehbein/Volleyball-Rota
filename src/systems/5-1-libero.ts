@@ -7,7 +7,7 @@ import { fiveOneDefense } from "./5-1-defense";
 export const fiveOneLibero: GameSystem = withFullRotation({
   id: "5-1-libero",
   name: "5-1",
-  description: "Außen, Außen und Libero in der Annahme · Libero auf 6 · Zuspiel von 2",
+  description: "Außen, Außen und Libero in der Annahme · Feldabwehr mit Libero auf 5 · Zuspiel von 2",
   scenes: [
     defineScene({
       id: "s-auf-1-serve",

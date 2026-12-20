@@ -12,13 +12,19 @@ const renderAt = (scene: Scene, t: number) =>
     </svg>,
   );
 
-// All areas are convex. Interior points lie on the same side of each directed edge.
-const contains = (points: string, { x, y }: Point, mirror: boolean) => {
+// The diagonal and line areas bend around the deep six.
+const contains = (points: string, point: Point, mirror: boolean) => {
+  const x = mirror ? 100 - point.x : point.x;
+  const y = point.y;
   const vertices = points.split(" ").map((pair) => pair.split(",").map(Number));
-  return vertices.every(([a = 0, b = 0], i) => {
+  let inside = false;
+  for (const [i, [a = 0, b = 0]] of vertices.entries()) {
     const [c = 0, d = 0] = vertices[(i + 1) % vertices.length]!;
-    return (c - a) * (y - b) >= (d - b) * ((mirror ? 100 - x : x) - a);
-  });
+    if ((c - a) * (y - b) === (d - b) * (x - a) &&
+        x >= Math.min(a, c) && x <= Math.max(a, c) && y >= Math.min(b, d) && y <= Math.max(b, d)) return true;
+    if ((b > y) !== (d > y) && x < a + (c - a) * (y - b) / (d - b)) inside = !inside;
+  }
+  return inside;
 };
 
 for (const system of ALL_SYSTEMS) {
@@ -39,10 +45,25 @@ for (const system of ALL_SYSTEMS) {
         if (system.selected?.abwehr === "kurze-6") {
           expect(owners).toEqual(x === 50 ? [5, 1] : [x < 50 ? 5 : 1]);
         } else {
-          expect(owners).toEqual([6]);
+          expect(owners).toContain(6);
+          if (x > 0 && x < 100) expect(owners).toEqual([6]);
         }
       }
+      if (system.selected?.abwehr !== "kurze-6") {
+        const owners = (x: number, y: number) =>
+          areas.filter((area) => contains(area.points, { x, y }, mirror)).map((area) => area.position);
+        const split = attack.point.x === 50 ? 50 : attack.point.x > 50 ? 62 : 38;
+        expect(owners(split - 2, 66)).toEqual([5]);
+        expect(owners(split + 2, 66)).toEqual([1]);
+        expect(owners(split, 70)).toEqual([6]);
+        expect(owners(20, 20)).toEqual([attack.point.x < 50 ? 2 : 4]);
+        expect(owners(80, 20)).toEqual([attack.point.x > 50 ? 4 : 2]);
+      }
       const markup = renderAt(scene, attack.at);
+      if (system.id === "5-1-libero" || system.id === "6-2") {
+        expect(markup).toContain(">L 5</text>");
+        expect(markup).toContain(">A 6</text>");
+      }
       expect(markup.match(/<polygon/g)).toHaveLength(scene.id === "abwehr-mitte" ? 5 : 4);
       expect(renderAt(scene, dig.at)).toBe(markup);
       expect(renderAt(scene, dig.at + 1)).not.toContain("<polygon");

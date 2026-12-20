@@ -12,14 +12,20 @@ interface Area {
   y: number;
 }
 
-// Long six covers both deep corners and steps farther forward in the middle.
-// Floor defenders only. The block at the net has no separate floor assignment.
+// The reference drawings use a 300 x 300 court. Extend the baseline to both corners.
+const polygon = (...points: [number, number][]) =>
+  points.map(([x, y]) => `${x / 3},${y / 3}`).join(" ");
+
+const deepSix = (peak: number): Area => ({
+  position: 6, points: polygon([0, 300], [90, 220], [peak, 205], [220, 220], [300, 300]), x: 50, y: 76,
+});
+
 const MIDDLE: Area[] = [
-  { position: 2, points: "0,0 50,0 50,40 0,48", x: 30, y: 23 },
-  { position: 4, points: "50,0 100,0 100,48 50,40", x: 70, y: 23 },
-  { position: 5, points: "0,48 50,40 50,60 0,80", x: 29, y: 57 },
-  { position: 6, points: "0,80 50,60 100,80 100,100 0,100", x: 50, y: 73 },
-  { position: 1, points: "50,40 100,48 100,80 50,60", x: 71, y: 57 },
+  { position: 4, points: polygon([0, 0], [150, 0], [150, 110], [0, 123]), x: 25, y: 21 },
+  { position: 2, points: polygon([150, 0], [300, 0], [300, 123], [150, 110]), x: 75, y: 21 },
+  { position: 5, points: polygon([0, 123], [150, 110], [150, 205], [90, 220], [0, 300]), x: 29, y: 55 },
+  deepSix(150),
+  { position: 1, points: polygon([150, 110], [300, 123], [300, 300], [220, 220], [150, 205]), x: 71, y: 55 },
 ];
 
 const SHORT_SIX: Area[] = [
@@ -31,10 +37,10 @@ const SHORT_SIX: Area[] = [
 
 // Outside attack from our right. Mirror the areas for an attack from our left.
 const wingAreas = (front: CourtPosition, mirror: boolean): Area[] => [
-  { position: front, points: "0,0 64,0 57,37 0,49", x: 31, y: 23 },
-  { position: mirror ? 1 : 5, points: "0,49 57,37 57,60 0,80", x: 31, y: 59 },
-  { position: 6, points: "0,80 57,60 100,80 100,100 0,100", x: 55, y: 73 },
-  { position: mirror ? 5 : 1, points: "64,0 100,0 100,80 57,60 57,37", x: 84, y: 45 },
+  { position: front, points: polygon([0, 0], [300, 0], [300, 65], [185, 130], [0, 105]), x: 31, y: 23 },
+  { position: mirror ? 1 : 5, points: polygon([0, 105], [185, 130], [185, 205], [90, 220], [0, 300]), x: 31, y: 57 },
+  deepSix(185),
+  { position: mirror ? 5 : 1, points: polygon([185, 130], [300, 65], [300, 300], [220, 220], [185, 205]), x: 78, y: 48 },
 ];
 
 export const defenseAreas = (scene: Scene) => {

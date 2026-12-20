@@ -6,8 +6,8 @@ import { DEFENSE_BEAT, LANDING, OPPONENT, SPOT } from "./spots";
 const QUICK_DECOY: MoveSpec = { to: SPOT.quickMiddle, arrive: DEFENSE_BEAT.set + 100, pace: "sprint", ease: "in", kind: "approach" };
 
 /**
- * 5-1 defense "Mitte hinten" (libero deep in the middle), shown in rotation S auf 1 after the switch:
- * front left A, middle M, right D; back left A, middle L, right S.
+ * 5-1 defense with libero on 5, numbered by defensive zone after the switch:
+ * front left A, middle M, right D; back left L, middle A, right S.
  * Each scene runs block/defense → dig → setter penetration → counter-attack with coverage → back to base.
  * Blockers back off the net as soon as they land, so they are ready to attack again.
  */
@@ -28,7 +28,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachLeft, at: DEFENSE_BEAT.dig, pace: "jog" },
@@ -47,7 +47,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OPP", position: 4, start: SPOT.netRight,
+        role: "OPP", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.blockRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
           { to: SPOT.offBlockerRight, at: DEFENSE_BEAT.blockLanded, pace: "run" },
@@ -56,7 +56,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 5, start: SPOT.backLeft,
+        role: "L", position: 5, start: SPOT.backLeft,
         moves: [
           { to: SPOT.defenseCrossLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: SPOT.coverLeftBack, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -64,7 +64,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "L", position: 6, start: SPOT.backMiddle,
+        role: "OH", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: { x: 56, y: 88 }, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: SPOT.coverLeftInside, arrive: DEFENSE_BEAT.attack, pace: "sprint", kind: "cover" },
@@ -77,7 +77,7 @@ export const fiveOneDefense: Scene[] = [
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackOutside },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 5 },
       { action: "set", at: DEFENSE_BEAT.set, by: 1 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
       { action: "land", at: DEFENSE_BEAT.land, point: LANDING.attack },
     ],
   }),
@@ -97,7 +97,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: { x: 38, y: 26 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -115,7 +115,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OPP", position: 4, start: SPOT.netRight,
+        role: "OPP", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.offBlockerRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachRight, at: DEFENSE_BEAT.dig, pace: "jog" },
@@ -124,7 +124,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 5, start: SPOT.backLeft,
+        role: "L", position: 5, start: SPOT.backLeft,
         moves: [
           { to: SPOT.defenseCrossLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: { x: 55, y: 62 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -132,7 +132,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "L", position: 6, start: SPOT.backMiddle,
+        role: "OH", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: SPOT.defenseDeep, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: { x: 72, y: 42 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -145,7 +145,7 @@ export const fiveOneDefense: Scene[] = [
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackMiddle },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 6 },
       { action: "set", at: DEFENSE_BEAT.set, by: 1 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
       { action: "land", at: DEFENSE_BEAT.land, point: { x: 30, y: -100 } },
     ],
   }),
@@ -165,7 +165,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.blockLeft, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
           { to: SPOT.offBlockerLeft, at: DEFENSE_BEAT.blockLanded, pace: "run" },
@@ -184,7 +184,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OPP", position: 4, start: SPOT.netRight,
+        role: "OPP", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.offBlockerRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachRight, at: DEFENSE_BEAT.dig, pace: "jog" },
@@ -193,7 +193,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 5, start: SPOT.backLeft,
+        role: "L", position: 5, start: SPOT.backLeft,
         moves: [
           { to: SPOT.defenseLineLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "walk" },
           { to: { x: 55, y: 62 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -201,7 +201,7 @@ export const fiveOneDefense: Scene[] = [
         ],
       },
       {
-        role: "L", position: 6, start: SPOT.backMiddle,
+        role: "OH", position: 6, start: SPOT.backMiddle,
         moves: [
           { to: { x: 44, y: 88 }, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "jog" },
           { to: { x: 72, y: 42 }, arrive: DEFENSE_BEAT.attack, pace: "run", kind: "cover" },
@@ -214,7 +214,7 @@ export const fiveOneDefense: Scene[] = [
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackOpposite },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 5 },
       { action: "set", at: DEFENSE_BEAT.set, by: 1 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
       { action: "land", at: DEFENSE_BEAT.land, point: { x: 30, y: -100 } },
     ],
   }),

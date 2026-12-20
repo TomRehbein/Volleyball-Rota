@@ -19,7 +19,7 @@ const OUTSIDE_COUNTER: readonly MoveSpec[] = [
 ];
 
 /**
- * 4-2 specialized defense "Mitte hinten" (libero deep in the middle), shown in rotation S auf 1 after the switch:
+ * 4-2 specialized defense "Mitte hinten" (libero deep in the middle), numbered by defensive zone after the switch:
  * front left A, middle M, right S; back left A, middle L, right S.
  * Unlike the 5-1 the back-row setter stays in defense; the front-row setter blocks right and sets from 2.
  * Each scene runs block/defense → dig → set → counter-attack over 4 with coverage → back to base.
@@ -40,7 +40,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachLeft, at: DEFENSE_BEAT.dig, pace: "jog" },
@@ -58,7 +58,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "S", position: 4, start: SPOT.netRight,
+        role: "S", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.blockRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
           ...FRONT_SETTER_SET_AND_COVER,
@@ -85,8 +85,8 @@ export const fourTwoSpecializedDefense: Scene[] = [
       { action: "set", at: DEFENSE_BEAT.opponentSet, point: OPPONENT.setter },
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackOutside },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 5 },
-      { action: "set", at: DEFENSE_BEAT.set, by: 4 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
+      { action: "set", at: DEFENSE_BEAT.set, by: 2 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
       { action: "land", at: DEFENSE_BEAT.land, point: LANDING.attack },
     ],
   }),
@@ -105,7 +105,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           { to: SPOT.approachLeft, at: DEFENSE_BEAT.dig, pace: "jog" },
@@ -123,7 +123,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "S", position: 4, start: SPOT.netRight,
+        role: "S", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.offBlockerRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           ...FRONT_SETTER_SET_AND_COVER,
@@ -150,8 +150,8 @@ export const fourTwoSpecializedDefense: Scene[] = [
       { action: "set", at: DEFENSE_BEAT.opponentSet, point: OPPONENT.setter },
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackMiddle },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 6 },
-      { action: "set", at: DEFENSE_BEAT.set, by: 4 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
+      { action: "set", at: DEFENSE_BEAT.set, by: 2 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
       { action: "land", at: DEFENSE_BEAT.land, point: LANDING.attack },
     ],
   }),
@@ -170,7 +170,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "OH", position: 2, start: SPOT.netLeft,
+        role: "OH", position: 4, start: SPOT.netLeft,
         moves: [
           { to: SPOT.blockLeft, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
           { to: SPOT.approachLeft, at: DEFENSE_BEAT.blockLanded, pace: "run" },
@@ -188,7 +188,7 @@ export const fourTwoSpecializedDefense: Scene[] = [
         ],
       },
       {
-        role: "S", position: 4, start: SPOT.netRight,
+        role: "S", position: 2, start: SPOT.netRight,
         moves: [
           { to: SPOT.offBlockerRight, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
           ...FRONT_SETTER_SET_AND_COVER,
@@ -215,8 +215,8 @@ export const fourTwoSpecializedDefense: Scene[] = [
       { action: "set", at: DEFENSE_BEAT.opponentSet, point: OPPONENT.setter },
       { action: "attack", at: DEFENSE_BEAT.opponentAttack, point: OPPONENT.attackOpposite },
       { action: "dig", at: DEFENSE_BEAT.dig, by: 5 },
-      { action: "set", at: DEFENSE_BEAT.set, by: 4 },
-      { action: "attack", at: DEFENSE_BEAT.attack, by: 2 },
+      { action: "set", at: DEFENSE_BEAT.set, by: 2 },
+      { action: "attack", at: DEFENSE_BEAT.attack, by: 4 },
       { action: "land", at: DEFENSE_BEAT.land, point: LANDING.attack },
     ],
   }),

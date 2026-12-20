@@ -52,23 +52,21 @@ export const VariantPicker = ({ system, scene, role }: VariantPickerProps) => {
                 </li>
               );
             })}
-            {toggle && (
-              <li>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={without}
-                  title={without ? "Libero einsetzen" : "Ohne Libero spielen"}
-                  className="variant-picker__chip variant-picker__switch"
-                  onClick={() => navigate(pathTo(toggle), { preventScrollReset: true })}
-                >
-                  ohne Lib
-                </button>
-              </li>
-            )}
           </ul>
         </div>
       ))}
+      {toggle && (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={without}
+          title={without ? "Libero einsetzen" : "Ohne Libero spielen"}
+          className="variant-picker__chip variant-picker__switch"
+          onClick={() => navigate(pathTo(toggle), { preventScrollReset: true })}
+        >
+          ohne Lib
+        </button>
+      )}
     </div>
   );
 };

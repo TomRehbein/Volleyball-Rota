@@ -25,6 +25,7 @@ export const DEFAULT_SYSTEM_ID = fourTwo[0].id;
 /** The system with the requested variants; unknown or missing options fall back to the default. */
 export function getSystem(id: string, requested: VariantSelection = {}): GameSystem | undefined {
   // Bookmarks from before the five 4-2 systems shared one selector entry.
+  if (id === "4-2-basic" || id === "4-2-libero") return fourTwo[0];
   if (id.startsWith("4-2-")) return fourTwo.find((system) => id === `4-2-${system.selected?.variante}`);
   const family = FAMILIES.find(([system]) => system.id === id);
   if (!family) return undefined;

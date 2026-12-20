@@ -3,7 +3,7 @@ import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 
 export const fourTwoSparrows = {
   id: "sparrows",
-  label: "Sparrows",
+  label: "TSC Sparrows",
   hint: "Libero tauscht mit dem Zuspieler · Hinterfeld: Außen 5, Libero 6, Mitte 1 · Zuspiel von 2",
   scenes: [
     defineScene({

@@ -5,19 +5,27 @@ import { getSystem, SYSTEMS } from "./index";
 import { scenePath, variantsFromParams } from "../app/paths";
 
 describe("variants", () => {
-  it("lists 4-2 once and opens the basic formation by default", () => {
+  it("lists 4-2 once with three formations and TSC Sparrows last", () => {
     expect(SYSTEMS.filter((s) => s.name.startsWith("4-2")).map((s) => s.id)).toEqual(["4-2"]);
-    expect(getSystem("4-2")?.selected).toEqual({ variante: "basic" });
+    const system = getSystem("4-2");
+    expect(system?.selected).toEqual({ variante: "specialized" });
+    expect(system?.variants?.variante?.map((option) => option.id)).toEqual(["specialized", "specialized-v2", "sparrows"]);
+    expect(system?.variants?.variante?.at(-1)?.label).toBe("TSC Sparrows");
   });
 
-  it.each(["basic", "libero", "sparrows", "specialized", "specialized-v2"])(
+  it.each(["basic", "libero"])("falls back to the new default for removed 4-2 option %s", (variante) => {
+    expect(getSystem("4-2", { variante })).toBe(getSystem("4-2"));
+    expect(getSystem(`4-2-${variante}`)).toBe(getSystem("4-2"));
+  });
+
+  it.each(["specialized", "specialized-v2", "sparrows"])(
     "keeps old 4-2 bookmarks and round-trips the %s option",
     (variante) => {
       const system = getSystem(`4-2-${variante}`);
       if (!system) throw new Error("Missing 4-2 variant");
       expect(system.selected).toEqual({ variante });
       const path = scenePath(system, "s-auf-1-serve", "S");
-      const query = variante === "basic" ? "" : `variante=${variante}&`;
+      const query = variante === "specialized" ? "" : `variante=${variante}&`;
       expect(path).toBe(`/4-2/s-auf-1-serve?${query}rolle=S`);
       expect(getSystem("4-2", variantsFromParams(new URL(path, "http://x").searchParams))).toBe(system);
     },

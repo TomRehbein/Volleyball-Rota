@@ -3,7 +3,7 @@ import { fourTwoSpecialized } from "./4-2-specialized";
 import { fourTwoSpecializedV2 } from "./4-2-specialized-v2";
 import { withVariants } from "./variants";
 
-const options = [fourTwoSpecialized, fourTwoSpecializedV2, fourTwoSparrows] as const;
+const options = [fourTwoSpecializedV2, fourTwoSpecialized, fourTwoSparrows] as const;
 
 export const fourTwo = withVariants({
   id: "4-2",

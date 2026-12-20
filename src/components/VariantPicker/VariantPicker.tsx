@@ -35,7 +35,6 @@ export const VariantPicker = ({ system, scene, role }: VariantPickerProps) => {
                 <li key={option.id}>
                   <Link
                     to={pathTo(target)}
-                    replace
                     preventScrollReset
                     className="variant-picker__chip"
                     aria-current={active ? "true" : undefined}

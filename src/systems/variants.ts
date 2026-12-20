@@ -34,11 +34,12 @@ export const resolveSelection = (variants: VariantOptions, requested: VariantSel
 export const isSameSelection = (a: VariantSelection = {}, b: VariantSelection = {}): boolean =>
   VARIANT_AXES.every((axis) => a[axis] === b[axis]);
 
-/** Options that differ from the default; only these go into the URL. */
-export const nonDefaultVariants = ({ variants, selected }: GameSystem): [VariantAxis, string][] =>
+/** Keep 4-2 and 5-1 choices explicit, including their defaults. */
+export const variantParams = ({ variants, selected }: GameSystem): [VariantAxis, string][] =>
   VARIANT_AXES.flatMap((axis) => {
     const id = selected?.[axis];
-    return id !== undefined && variants?.[axis]?.[0].id !== id ? [[axis, id]] : [];
+    const explicit = axis === "variante" || axis === "libero";
+    return id !== undefined && (explicit || variants?.[axis]?.[0].id !== id) ? [[axis, id]] : [];
   });
 
 interface VariantSystemSpec extends Omit<GameSystem, "scenes" | "selected"> {

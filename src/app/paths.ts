@@ -1,15 +1,15 @@
 import type { GameSystem, Role, VariantSelection } from "../model/types";
 import { DEFAULT_SYSTEM_ID } from "../systems";
-import { nonDefaultVariants, VARIANT_AXES } from "../systems/variants";
+import { variantParams, VARIANT_AXES } from "../systems/variants";
 
 /** Query parameter for the highlighted role, e.g. `?rolle=OH`. */
 export const ROLE_PARAM = "rolle";
 
 export const systemPath = (systemId: string): string => `/${systemId}`;
 
-/** Scene URL; variants other than the default go into the query, e.g. `/6-0/jede-rotation-receive?annahme=4er`. */
+/** Scene URL with the selected variants, e.g. `/6-0/jede-rotation-receive?annahme=4er`. */
 export const scenePath = (system: GameSystem, sceneId: string, role?: Role): string => {
-  const query = new URLSearchParams([...nonDefaultVariants(system), ...(role ? [[ROLE_PARAM, role]] : [])]).toString();
+  const query = new URLSearchParams([...variantParams(system), ...(role ? [[ROLE_PARAM, role]] : [])]).toString();
   return `/${system.id}/${sceneId}${query ? `?${query}` : ""}`;
 };
 

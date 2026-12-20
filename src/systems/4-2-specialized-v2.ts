@@ -31,8 +31,8 @@ const SETTER_COVER: readonly MoveSpec[] = [
  */
 export const fourTwoSpecializedV2 = {
   id: "specialized-v2",
-  label: "Spezialisiert v2",
-  hint: "Wie Spezialisiert, aber schon in der Annahme: Außen greift über 4 an, Mitte über 3 · Zuspiel von 2",
+  label: "Spezialisiert",
+  hint: "Nach der Annahme greift Außen immer über 4 an, Mitte über 3 · Libero für die Mitte · Zuspiel von 2",
   scenes: [
     FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({

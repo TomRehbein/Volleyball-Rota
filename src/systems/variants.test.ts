@@ -10,7 +10,7 @@ describe("variants", () => {
     const system = getSystem("4-2");
     expect(system?.selected).toEqual({ variante: "specialized" });
     expect(system?.variants?.variante?.map((option) => option.id)).toEqual(["specialized", "specialized-v2", "sparrows"]);
-    expect(system?.variants?.variante?.at(-1)?.label).toBe("TSC Sparrows");
+    expect(system?.variants?.variante?.map((option) => option.label)).toEqual(["Klassisch", "Spezialisiert", "TSC Sparrows"]);
   });
 
   it.each(["basic", "libero"])("falls back to the new default for removed 4-2 option %s", (variante) => {

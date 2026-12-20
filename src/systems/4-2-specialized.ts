@@ -5,8 +5,8 @@ import { fourTwoSpecializedDefense } from "./4-2-specialized-defense";
 
 export const fourTwoSpecialized = {
   id: "specialized",
-  label: "Spezialisiert",
-  hint: "Libero tauscht mit der Mitte · Hinterfeld: Außen 5, Libero 6, Zuspieler 1 · Zuspiel von 2",
+  label: "Klassisch",
+  hint: "Nach der Annahme greifen Außen und Mitte je nach Rotation über 4 oder 2 an · Libero für die Mitte · Zuspiel von 2",
   scenes: [
     FOUR_TWO_SPECIALIZED_SERVE.sAuf1,
     defineScene({

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { positionAt, sceneDuration } from "../engine/positionAt";
 import { SPOT } from "./spots";
 import { getSystem, SYSTEMS } from "./index";
-import { scenePath, systemFromPath, variantsFromParams } from "../app/paths";
+import { scenePath, systemFromPath } from "../app/paths";
 
 describe("variants", () => {
   it("lists 4-2 once with three formations and TSC Sparrows last", () => {
@@ -30,8 +30,8 @@ describe("variants", () => {
       expect(system.selected).toEqual({ variante });
       const path = scenePath(system, "s-auf-1-serve", "S");
       expect(path).toBe(`/4-2/${slug}/s-auf-1-serve?rolle=S`);
-      expect(systemFromPath("4-2", slug, new URLSearchParams())).toBe(system);
-      expect(systemFromPath("4-2", undefined, new URLSearchParams({ variante }))).toBe(system);
+      expect(systemFromPath("4-2", [slug], new URLSearchParams())).toBe(system);
+      expect(systemFromPath("4-2", [], new URLSearchParams({ variante }))).toBe(system);
     },
   );
 
@@ -54,8 +54,8 @@ describe("variants", () => {
     expect(system.selected).toEqual({ libero });
     const slug = libero === "ohne" ? "ohne-l" : `l-auf-${libero}`;
     expect(scenePath(system, "s-auf-1-serve")).toBe(`/5-1/${slug}/s-auf-1-serve`);
-    expect(systemFromPath("5-1", slug, new URLSearchParams())).toBe(system);
-    expect(systemFromPath("5-1-libero", undefined, new URLSearchParams({ libero }))).toBe(system);
+    expect(systemFromPath("5-1", [slug], new URLSearchParams())).toBe(system);
+    expect(systemFromPath("5-1-libero", [], new URLSearchParams({ libero }))).toBe(system);
     for (const scene of system.scenes) {
       if (libero === "ohne") {
         expect(scene.players.some((p) => p.role === "L")).toBe(false);
@@ -78,13 +78,15 @@ describe("variants", () => {
     expect(getSystem("6-2", { annahme: "w" })?.selected).toBeUndefined();
   });
 
-  it("puts only non-default 6-0 options into the URL, and reads them back", () => {
-    const system = getSystem("6-0", { abwehr: "kurze-6" });
-    if (!system) throw new Error("6-0 missing");
-    const path = scenePath(system, "abwehr-finte", "U");
-    expect(path).toBe("/6-0/abwehr-finte?abwehr=kurze-6&rolle=U");
-    expect(variantsFromParams(new URL(path, "http://x").searchParams)).toEqual({ abwehr: "kurze-6" });
-    expect(scenePath(getSystem("6-0") ?? system, "abwehr-finte")).toBe("/6-0/abwehr-finte");
+  it.each(["w", "4er", "3er"])("round-trips both 6-0 defenses with %s reception", (annahme) => {
+    for (const abwehr of ["lange-6", "kurze-6"]) {
+      const system = getSystem("6-0", { annahme, abwehr });
+      if (!system) throw new Error("6-0 missing");
+      const slug = annahme === "w" ? "w-form" : annahme;
+      expect(scenePath(system, "abwehr-finte", "U")).toBe(`/6-0/${slug}/${abwehr}/abwehr-finte?rolle=U`);
+      expect(systemFromPath("6-0", [slug, abwehr], new URLSearchParams())).toBe(system);
+      expect(systemFromPath("6-0", [], new URLSearchParams({ annahme, abwehr }))).toBe(system);
+    }
   });
 
   it("shows different scenes per option", () => {

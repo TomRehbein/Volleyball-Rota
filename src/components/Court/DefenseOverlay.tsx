@@ -21,15 +21,15 @@ const deepSix = (peak: number): Area => ({
 });
 
 const MIDDLE: Area[] = [
-  { position: 4, points: polygon([0, 0], [150, 0], [150, 110], [0, 123]), x: 25, y: 21 },
-  { position: 2, points: polygon([150, 0], [300, 0], [300, 123], [150, 110]), x: 75, y: 21 },
+  { position: 4, points: polygon([0, 0], [150, 0], [150, 110], [0, 123]), x: 20, y: 28 },
+  { position: 2, points: polygon([150, 0], [300, 0], [300, 123], [150, 110]), x: 80, y: 28 },
   { position: 5, points: polygon([0, 123], [150, 110], [150, 205], [90, 220], [0, 300]), x: 29, y: 55 },
   deepSix(150),
   { position: 1, points: polygon([150, 110], [300, 123], [300, 300], [220, 220], [150, 205]), x: 71, y: 55 },
 ];
 
 const SHORT_SIX: Area[] = [
-  { position: 4, points: "0,0 48,0 42,44 0,53", x: 28, y: 22 },
+  { position: 4, points: "0,0 48,0 42,44 0,53", x: 28, y: 28 },
   { position: 6, points: "48,0 100,0 100,44 54,56 42,44", x: 60, y: 19 },
   { position: 5, points: "0,53 42,44 54,56 50,100 0,100", x: 31, y: 64 },
   { position: 1, points: "54,56 100,44 100,100 50,100", x: 71, y: 65 },
@@ -37,7 +37,7 @@ const SHORT_SIX: Area[] = [
 
 // Outside attack from our right. Mirror the areas for an attack from our left.
 const wingAreas = (front: CourtPosition, mirror: boolean): Area[] => [
-  { position: front, points: polygon([0, 0], [300, 0], [300, 65], [185, 130], [0, 105]), x: 31, y: 23 },
+  { position: front, points: polygon([0, 0], [300, 0], [300, 65], [185, 130], [0, 105]), x: 28, y: 28 },
   { position: mirror ? 1 : 5, points: polygon([0, 105], [185, 130], [185, 205], [90, 220], [0, 300]), x: 31, y: 57 },
   deepSix(185),
   { position: mirror ? 5 : 1, points: polygon([185, 130], [300, 65], [300, 300], [220, 220], [185, 205]), x: 78, y: 48 },

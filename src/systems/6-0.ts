@@ -165,7 +165,7 @@ const defenseScene = ({ id, title, group, base, backRow, dig }: DefenseSpec): Sc
         role: "U", position: 2, start: base[2],
         moves: [
           { to: SPOT.blockRight, arrive: DEFENSE_BEAT.opponentAttack - 50, pace: "walk" },
-          { to: SPOT.offBlockerRight, at: DEFENSE_BEAT.blockLanded, pace: "run" },
+          { to: SPOT.blockRetreatRight, at: DEFENSE_BEAT.blockLanded, pace: "run" },
           { to: { x: 78, y: 28 }, arrive: DEFENSE_BEAT.attack, pace: "jog", kind: "cover" },
           { to: base[2], at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],
@@ -183,7 +183,7 @@ const defenseScene = ({ id, title, group, base, backRow, dig }: DefenseSpec): Sc
         role: "U", position: 4, start: base[4],
         moves: [
           { to: SPOT.offBlockerLeft, arrive: DEFENSE_BEAT.opponentAttack - 100, pace: "run" },
-          { to: SPOT.approachLeft, at: dig.at, pace: "jog" },
+          { to: SPOT.approachLeft, at: dig.at, pace: dig.at === TIP_DIG ? "sprint" : "jog" },
           { to: SPOT.attackLeft, arrive: DEFENSE_BEAT.attack, pace: "run", ease: "in", kind: "approach" },
           { to: base[4], at: DEFENSE_BEAT.land, pace: "run", kind: "return" },
         ],

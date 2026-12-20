@@ -78,6 +78,10 @@ for (const system of ALL_SYSTEMS) {
           continue;
         }
         if (!area) throw new Error(`Missing defender on ${player.position}`);
+        if (player.position === 4 || player.position === 2) {
+          expect(spot.y).toBeGreaterThanOrEqual(15);
+          expect(spot.y).toBeLessThanOrEqual(16);
+        }
         expect(contains(area.points, spot, mirror)).toBe(true);
         if (dig.player === i) expect(contains(area.points, dig.point, mirror)).toBe(true);
       }

@@ -60,7 +60,10 @@ for (const system of ALL_SYSTEMS) {
         expect(owners(80, 20)).toEqual([attack.point.x > 50 ? 4 : 2]);
       }
       const markup = renderAt(scene, attack.at);
-      if (system.id === "5-1-libero" || system.id === "6-2") {
+      if (system.id === "5-1-libero" && system.selected?.libero !== "5") {
+        expect(markup).toContain(">A 5</text>");
+        expect(markup).toContain(system.selected?.libero === "6" ? ">L 6</text>" : ">M 6</text>");
+      } else if (system.id === "5-1-libero" || system.id === "6-2") {
         expect(markup).toContain(">L 5</text>");
         expect(markup).toContain(">A 6</text>");
       }

@@ -1,6 +1,7 @@
 import type { GameSystem, Scene } from "../model/types";
 import { withFullRotation } from "./fullRotation";
-import { fiveOneLibero } from "./5-1-libero";
+import { fiveOneDefense } from "./5-1-defense";
+import { fiveOneRotations } from "./5-1-libero";
 
 /**
  * The 5-1 rotations with the setter in the back row; in the 6-2 these are the only three.
@@ -27,7 +28,8 @@ export const sixTwo: GameSystem = withFullRotation({
   id: "6-2",
   name: "6-2",
   description: "Zwei Zuspieler · Zuspiel immer aus dem Hinterfeld, vorne drei Angreifer · Libero für die Mitte",
-  scenes: fiveOneLibero.scenes
-    .filter((scene) => scene.phase === "defense" || (scene.phase !== "rotation" && SETTER_BACK_ROW_GROUPS.has(scene.group)))
-    .map(withSecondSetter),
+  scenes: [
+    ...fiveOneRotations("6").filter((scene) => SETTER_BACK_ROW_GROUPS.has(scene.group)),
+    ...fiveOneDefense("5"),
+  ].map(withSecondSetter),
 });

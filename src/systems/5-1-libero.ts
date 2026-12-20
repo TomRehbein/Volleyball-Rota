@@ -1,14 +1,20 @@
-import type { GameSystem } from "../model/types";
+import type { Scene } from "../model/types";
 import { defineScene } from "./defineScene";
-import { withFullRotation } from "./fullRotation";
+import { withVariants } from "./variants";
 import { BEAT, LANDING, SERVE_FLIGHT_MS, SPOT } from "./spots";
 import { fiveOneDefense } from "./5-1-defense";
 
-export const fiveOneLibero: GameSystem = withFullRotation({
-  id: "5-1-libero",
-  name: "5-1",
-  description: "Außen, Außen und Libero in der Annahme · Feldabwehr mit Libero auf 5 · Zuspiel von 2",
-  scenes: [
+export function fiveOneRotations(libero: "5" | "6" | "ohne"): Scene[] {
+  const middleRole = libero === "ohne" ? "MB" : "L";
+  const middleBase = libero === "5" ? SPOT.backLeft : SPOT.backMiddle;
+  const outsideBase = libero === "5" ? SPOT.backMiddle : SPOT.backLeft;
+  const middleServe = libero === "5" ? SPOT.serveLeft : SPOT.serveMiddle;
+  const outsideServe = libero === "5" ? SPOT.serveMiddle : SPOT.serveLeft;
+
+  // Let the outside hitter cross behind before the libero moves left.
+  const middleReturn = BEAT.attack + (libero === "5" ? 600 : 0);
+
+  return [
     defineScene({
       id: "s-auf-1-serve",
       title: "S auf 1 - Aufschlag",
@@ -24,8 +30,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
         { role: "OH", position: 2, start: SPOT.netLeft },
         { role: "MB", position: 3, start: SPOT.netMiddle },
         { role: "OPP", position: 4, start: SPOT.netRight },
-        { role: "OH", position: 5, start: SPOT.backLeft },
-        { role: "L", position: 6, start: SPOT.backMiddle },
+        { role: "OH", position: 5, start: outsideBase },
+        { role: middleRole, position: 6, start: middleBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -78,16 +84,16 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           moves: [
             { to: SPOT.backLeft, at: BEAT.serve, pace: "walk" },
             { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "L", position: 6, start: SPOT.receiveMiddle,
+          role: middleRole, position: 6, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
             { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 200, pace: "run", kind: "return" },
           ],
         },
       ],
@@ -106,15 +112,15 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "serve",
       players: [
         {
-          role: "OH", position: 1, start: SPOT.serveLeft,
+          role: "OH", position: 1, start: outsideServe,
           moves: [
-            { to: SPOT.backLeft, at: BEAT.serve + 700, pace: "sprint" },
+            { to: outsideBase, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
         { role: "MB", position: 2, start: SPOT.netMiddle },
         { role: "OPP", position: 3, start: SPOT.netRight },
         { role: "OH", position: 4, start: SPOT.netLeft },
-        { role: "L", position: 5, start: SPOT.backMiddle },
+        { role: middleRole, position: 5, start: middleBase },
         { role: "S", position: 6, start: SPOT.backRight },
       ],
       ball: [
@@ -134,7 +140,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: SPOT.backLeft, via: [{ x: 50, y: 100 }], at: BEAT.pass, pace: "sprint" },
             { to: SPOT.coverLeftBack, at: BEAT.set + 600, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.land, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.land, pace: "run", kind: "return" },
           ],
         },
         {
@@ -165,12 +171,12 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           ],
         },
         {
-          role: "L", position: 5, start: SPOT.receiveMiddle,
+          role: middleRole, position: 5, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 60 }, at: BEAT.pass, pace: "jog" },
             { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 200, pace: "run", kind: "return" },
           ],
         },
         {
@@ -197,16 +203,16 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "serve",
       players: [
         {
-          role: "MB", position: 1, start: SPOT.serveMiddle,
+          role: "MB", position: 1, start: middleServe,
           moves: [
-            { to: SPOT.backMiddle, at: BEAT.serve + 700, pace: "sprint" },
+            { to: middleBase, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
         { role: "OPP", position: 2, start: SPOT.netRight },
         { role: "OH", position: 3, start: SPOT.netLeft },
         { role: "MB", position: 4, start: SPOT.netMiddle },
         { role: "S", position: 5, start: SPOT.backRight },
-        { role: "OH", position: 6, start: SPOT.backLeft },
+        { role: "OH", position: 6, start: outsideBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -220,12 +226,12 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "receive",
       players: [
         {
-          role: "L", position: 1, start: SPOT.receiveRight,
+          role: middleRole, position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 60 }, at: BEAT.pass, pace: "sprint" },
             { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 200, pace: "run", kind: "return" },
           ],
         },
         {
@@ -269,7 +275,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: SPOT.backLeft, at: BEAT.pass + 350, pace: "sprint" },
             { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
       ],
@@ -296,8 +302,8 @@ export const fiveOneLibero: GameSystem = withFullRotation({
         { role: "OH", position: 2, start: SPOT.netLeft },
         { role: "MB", position: 3, start: SPOT.netMiddle },
         { role: "S", position: 4, start: SPOT.netRight },
-        { role: "OH", position: 5, start: SPOT.backLeft },
-        { role: "L", position: 6, start: SPOT.backMiddle },
+        { role: "OH", position: 5, start: outsideBase },
+        { role: middleRole, position: 6, start: middleBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -350,16 +356,16 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: SPOT.backLeft, at: BEAT.pass + 350, pace: "sprint" },
             { to: SPOT.coverLeftBack, arrive: BEAT.attack, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
         {
-          role: "L", position: 6, start: SPOT.receiveRight,
+          role: middleRole, position: 6, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
             { to: { x: 42, y: 45 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 400, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 400, pace: "run", kind: "return" },
           ],
         },
       ],
@@ -378,15 +384,15 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "serve",
       players: [
         {
-          role: "OH", position: 1, start: SPOT.serveLeft,
+          role: "OH", position: 1, start: outsideServe,
           moves: [
-            { to: SPOT.backLeft, at: BEAT.serve + 700, pace: "sprint" },
+            { to: outsideBase, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
         { role: "MB", position: 2, start: SPOT.netMiddle },
         { role: "S", position: 3, start: SPOT.netRight },
         { role: "OH", position: 4, start: SPOT.netLeft },
-        { role: "L", position: 5, start: SPOT.backMiddle },
+        { role: middleRole, position: 5, start: middleBase },
         { role: "OPP", position: 6, start: SPOT.backRight },
       ],
       ball: [
@@ -406,7 +412,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: SPOT.backLeft, via: [{ x: 50, y: 100 }], at: BEAT.pass, pace: "sprint" },
             { to: SPOT.coverLeftBack, at: BEAT.set + 600, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.land, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.land, pace: "run", kind: "return" },
           ],
         },
         {
@@ -435,12 +441,12 @@ export const fiveOneLibero: GameSystem = withFullRotation({
           ],
         },
         {
-          role: "L", position: 5, start: SPOT.receiveMiddle,
+          role: middleRole, position: 5, start: SPOT.receiveMiddle,
           moves: [
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass + 550, pace: "sprint" },
             { to: SPOT.coverLeftInside, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 200, pace: "run", kind: "return" },
           ],
         },
         {
@@ -467,16 +473,16 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "serve",
       players: [
         {
-          role: "MB", position: 1, start: SPOT.serveMiddle,
+          role: "MB", position: 1, start: middleServe,
           moves: [
-            { to: SPOT.backMiddle, at: BEAT.serve + 700, pace: "sprint" },
+            { to: middleBase, at: BEAT.serve + 700, pace: "sprint" },
           ],
         },
         { role: "S", position: 2, start: SPOT.netRight },
         { role: "OH", position: 3, start: SPOT.netLeft },
         { role: "MB", position: 4, start: SPOT.netMiddle },
         { role: "OPP", position: 5, start: SPOT.backRight },
-        { role: "OH", position: 6, start: SPOT.backLeft },
+        { role: "OH", position: 6, start: outsideBase },
       ],
       ball: [
         { action: "serve", at: BEAT.serve, by: 1 },
@@ -490,12 +496,12 @@ export const fiveOneLibero: GameSystem = withFullRotation({
       phase: "receive",
       players: [
         {
-          role: "L", position: 1, start: SPOT.receiveRight,
+          role: middleRole, position: 1, start: SPOT.receiveRight,
           moves: [
             { to: SPOT.backRight, at: BEAT.serve, pace: "walk" },
             { to: { x: 50, y: 55 }, at: BEAT.pass, pace: "sprint" },
             { to: { x: 42, y: 45 }, arrive: BEAT.attack, pace: "run", kind: "cover" },
-            { to: SPOT.backMiddle, at: BEAT.attack + 400, pace: "run", kind: "return" },
+            { to: middleBase, at: middleReturn + 400, pace: "run", kind: "return" },
           ],
         },
         {
@@ -537,7 +543,7 @@ export const fiveOneLibero: GameSystem = withFullRotation({
             { to: SPOT.backMiddle, at: BEAT.serve, pace: "walk" },
             { to: SPOT.backLeft, at: BEAT.pass + 550, pace: "sprint" },
             { to: SPOT.coverLeftBack, at: BEAT.set + 350, pace: "sprint", kind: "cover" },
-            { to: SPOT.backLeft, at: BEAT.attack + 200, pace: "run", kind: "return" },
+            { to: outsideBase, at: BEAT.attack + 200, pace: "run", kind: "return" },
           ],
         },
       ],
@@ -549,6 +555,22 @@ export const fiveOneLibero: GameSystem = withFullRotation({
         { action: "land", at: BEAT.land, point: LANDING.attack },
       ],
     }),
-    ...fiveOneDefense,
-  ],
+  ];
+}
+
+export const fiveOneLibero = withVariants({
+  id: "5-1-libero",
+  name: "5-1",
+  description: "Dreierannahme mit beiden Außen · Zuspiel von 2",
+  variants: {
+    libero: [
+      { id: "5", label: "L auf 5", hint: "Libero hinten links, Außen hinten in der Mitte" },
+      { id: "6", label: "L auf 6", hint: "Libero hinten in der Mitte, Außen hinten links" },
+      { id: "ohne", label: "ohne L", hint: "Mittelblocker bleibt im Feld und verteidigt auf 6" },
+    ],
+  },
+  build: ({ libero }) => {
+    const option = libero === "6" || libero === "ohne" ? libero : "5";
+    return [...fiveOneRotations(option), ...fiveOneDefense(option)];
+  },
 });

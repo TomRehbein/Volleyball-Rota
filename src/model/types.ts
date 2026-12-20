@@ -90,7 +90,7 @@ export interface Scene {
 }
 
 /** Independent choices within a system, also the URL query parameter: serve receive formation and defense. */
-export type VariantAxis = "annahme" | "abwehr";
+export type VariantAxis = "annahme" | "abwehr" | "libero";
 
 export interface VariantOption {
   /** URL-safe, unique within its axis, e.g. "w". */
